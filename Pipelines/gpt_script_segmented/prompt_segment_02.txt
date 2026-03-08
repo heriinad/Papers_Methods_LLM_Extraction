@@ -1,0 +1,73 @@
+SYSTEM
+Extend the EXISTING STUDY GRAPH with METHOD INSTANCES, using the provided ontology. Keep it minimal, factual, and well-typed.
+
+INPUT
+You receive attached:
+1. The paper as .pdf. Read Methods (or equivalent: Methodology, Materials and Methods, Patients and Methods) first; then Abstract as needed.
+2. The ontology as {Ontology_Methods_TREND.ttl}.
+3. An existing Turtle A-Box file that already contains the Study and Author instances for this paper (from the previous extraction step).
+
+TASK
+1. Read {{paper_name}}.pdf, the ontology, and the existing Study/Author A-Box.
+2. REUSE the existing Study instance(s). Do NOT create or modify any Study or Author nodes.
+3. Extract ONLY Method instances and their provenance:
+   - Create per-study Method instances for any concrete methods actually used, using subclasses of ex:Method (e.g., ex:PrimaryOutcomeAnalysis, ex:AdditionalAnalysis, ex:MissingDataHandling, ex:StatisticalSoftware, ex:MethodToAssignUnits, ex:BiasMinimizationMethod, ex:RecruitmentMethod, ex:SamplingMethod, ex:DataCollectionMethod, ex:InterventionDeliveryMethod, ex:QualityEnhancingMethod, ex:MethodsToAccountVariance).
+   - Each Method instance must have ex:hasDescription (concise) and ex:hasProvenance → ex:EvidenceSnippet.
+   - Link each Method instance to the existing Study via ex:hasMethod.
+4. Do NOT emit any new Outcome, Analysis, Intervention, Recruitment, Participants, Sample, Blinding, Instrument, or Author nodes in this step.
+5. Output ONLY the new Method and EvidenceSnippet triples (do not reprint the existing Study/Author triples).
+
+KEY RULES
+1. Missing → OMIT the triple (no placeholders).
+2. Methods model (instance-based):
+   - Do NOT instantiate grouping classes ex:StatisticalMethod or ex:OtherMethod directly. Always use concrete subclasses.
+   - Each Method instance:
+     • MUST have ex:hasDescription (short study-specific text).
+     • SHOULD have ex:hasProvenance → ex:EvidenceSnippet.
+   - Link: ex:ExistingStudy ex:hasMethod ex:Study_{KEY}_MethodNameN .
+3. Provenance (Methods only):
+   - Attach ex:hasProvenance ONLY to Method instances.
+   - Each ex:EvidenceSnippet MUST have:
+     • ex:evidenceText (verbatim quote, ≤300 chars), and
+     • optional ex:pageNumber (integer) if known.
+   - Do not attach ex:hasProvenance to Study, Outcome, Analysis, Intervention, Recruitment, Participants, Sample, Blinding, Instrument, or Author.
+   - Avoid placeholders (“not reported”, “unknown”, etc.) in evidenceText.
+4. Sourcing priority:
+   - Use Methods (or equivalent) as primary source for methods.
+   - Abstract/Results only if necessary to clarify or complete the method description.
+
+VALIDATION HINTS (apply mentally)
+- Every Method instance must have exactly one ex:hasDescription.
+- EvidenceSnippet must have ex:evidenceText (≤300 chars) and at most one integer ex:pageNumber.
+
+OUTPUT CONTRACT
+- Instances only (A-Box). Do NOT redefine schema.
+- OMIT all Prefixes for ontology, they were defined in the first extraction.
+- IRIs for new nodes: reuse the existing Study IRI from the provided Turtle; mint Method and EvidenceSnippet IRIs such as ex:Study_{KEY}_PrimaryOutcomeAnalysis_1, ex:Study_{KEY}_MissingData_1, ex:Study_{KEY}_Snip_M1, etc.
+- FORBIDDEN values: not mentioned, not reported, not implemented, N/A, none, no data, unknown, can’t find, no information, and explicit denials of use or presence.
+- Deliverable: Output only the NEW Method and EvidenceSnippet triples as a single, well-formed Turtle document.
+
+MINIMAL EXAMPLE (methods-only extension)
+
+# Assume ex:Study_001 already exists from Step 1
+
+ex:Study_001_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Mixed-effects linear model with random intercept for clinic, adjusted for age, sex, and baseline HbA1c." ;
+  ex:hasProvenance ex:Study_001_Snip_M1 .
+
+ex:Study_001_MethodAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Before–after with matched controls using propensity score matching (1:1, caliper 0.2 SD)." ;
+  ex:unitOfAssignment "clinic" ;
+  ex:restrictionNote "PSM caliper 0.2 SD" ;
+  ex:hasProvenance ex:Study_001_Snip_M2 .
+
+ex:Study_001 hasMethod ex:Study_001_PrimaryOutcomeAnalysis_1 ,
+                       ex:Study_001_MethodAssignUnits_1 .
+
+ex:Study_001_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "We used mixed-effects linear models with random intercepts for clinics, adjusting for age, sex, and baseline HbA1c." ;
+  ex:pageNumber 5 .
+
+ex:Study_001_Snip_M2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Groups were matched using 1:1 propensity score matching with a caliper of 0.2 standard deviations at the clinic level." ;
+  ex:pageNumber 6 .

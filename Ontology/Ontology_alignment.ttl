@@ -1,0 +1,42 @@
+@prefix ex:      <http://example.com/ontology#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema:  <http://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+
+#################################################################
+# Alignment
+# (owl:equivalentProperty for matching semantics & range;
+#  rdfs:subPropertyOf for gentle alignment)
+# Can be expandable for the future needs
+#################################################################
+
+# Study title / names
+ex:hasStudyName      rdfs:subPropertyOf dcterms:title .
+ex:hasStudyName      rdfs:subPropertyOf schema:name .
+
+# Paper Identifiers
+ex:hasDOI            owl:equivalentProperty bibo:doi .
+ex:hasPMID           owl:equivalentProperty bibo:pmid .
+
+# Publisher / issued dates
+ex:hasPublisher      rdfs:subPropertyOf dcterms:publisher .
+ex:hasPublicationYear  rdfs:subPropertyOf dcterms:issued .
+ex:hasPublicationMonth rdfs:subPropertyOf dcterms:issued .
+
+# Study design
+ex:hasStudyDesign    rdfs:subPropertyOf schema:studyDesign .
+
+# Author linkage & names
+ex:hasAuthor         rdfs:subPropertyOf schema:author .
+ex:authorName        rdfs:subPropertyOf schema:name .
+
+# Instrument naming
+ex:instrumentName    rdfs:subPropertyOf schema:name .
+
+#################################################################
+# Author class alignment (authors as Person nodes)
+#################################################################
+ex:Author            rdfs:subClassOf schema:Person .

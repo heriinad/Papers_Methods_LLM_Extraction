@@ -1,0 +1,228 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study and basic metadata
+#################################################################
+
+ex:Study_004 a ex:Study ;
+  ex:hasStudyName "Using Mobile Technology to Provide Personalized Reminiscence for People Living With Dementia and Their Carers: Appraisal of Outcomes From a Quasi-Experimental Study" ;
+  ex:hasDOI "10.2196/mental.9684" ;
+  ex:hasPMID "30206053" ;
+  ex:hasPublisher "JMIR Publications" ;
+  ex:hasPublicationYear "2018"^^xsd:gYear ;
+  ex:hasPublicationMonth "--09"^^xsd:gMonth ;
+  ex:hasObjective "Measure the effect of technology-enabled personalized reminiscence on mutuality, quality of the carer–patient relationship, and subjective well-being among people living with dementia and their family carers." ;
+  ex:hasStudyDesign "Quasi-experimental feasibility study with repeated measures at baseline, midpoint, and 19-week endpoint in a single group of caregiving dyads (no control group)." ;
+  ex:hasAuthor ex:Study_004_Author1 ,
+               ex:Study_004_Author2 ,
+               ex:Study_004_Author3 ,
+               ex:Study_004_Author4 ,
+               ex:Study_004_Author5 ,
+               ex:Study_004_Author6 ,
+               ex:Study_004_Author7 ,
+               ex:Study_004_Author8 ,
+               ex:Study_004_Author9 ;
+  ex:hasOutcome ex:Study_004_Outcome1 ;
+  ex:hasAnalysis ex:Study_004_Analysis1 ;
+  ex:hasIntervention ex:Study_004_Intervention1 ;
+  ex:hasRecruitment ex:Study_004_Recruitment1 ;
+  ex:hasParticipants ex:Study_004_Participants1 ;
+  ex:hasSample ex:Study_004_Sample1 ;
+  ex:hasMethod ex:Study_004_MethodToAssignUnits1 ,
+               ex:Study_004_RecruitmentMethod1 ,
+               ex:Study_004_SamplingMethod1 ,
+               ex:Study_004_DataCollectionMethod1 ,
+               ex:Study_004_InterventionDeliveryMethod1 ,
+               ex:Study_004_PrimaryOutcomeAnalysis1 ,
+               ex:Study_004_AdditionalAnalysis1 ,
+               ex:Study_004_MissingDataHandling1 ,
+               ex:Study_004_StatisticalSoftware1 .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_004_Author1 a ex:Author ;
+  ex:authorName "Elizabeth A Laird" .
+
+ex:Study_004_Author2 a ex:Author ;
+  ex:authorName "Assumpta Ryan" .
+
+ex:Study_004_Author3 a ex:Author ;
+  ex:authorName "Claire McCauley" .
+
+ex:Study_004_Author4 a ex:Author ;
+  ex:authorName "Raymond B Bond" .
+
+ex:Study_004_Author5 a ex:Author ;
+  ex:authorName "Maurice D Mulvenna" .
+
+ex:Study_004_Author6 a ex:Author ;
+  ex:authorName "Kevin J Curran" .
+
+ex:Study_004_Author7 a ex:Author ;
+  ex:authorName "Brendan Bunting" .
+
+ex:Study_004_Author8 a ex:Author ;
+  ex:authorName "Finola Ferry" .
+
+ex:Study_004_Author9 a ex:Author ;
+  ex:authorName "Aideen Gibson" .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_004_Participants1 a ex:Participants ;
+  ex:hasEligibilityCriteria "Included people with a diagnosis of early to moderate dementia who could communicate, understand conversations, and were aware of their diagnosis, and family carers aged ≥18 years caring for such a relative and aware of the diagnosis; excluded individuals with major illness or disability hindering engagement." ;
+  ex:hasMinAge 31 ;
+  ex:hasMaxAge 94 ;
+  ex:hasAverageAge 73.0 ;
+  ex:hasAgeSD 13.0 .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_004_Recruitment1 a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Community mental health team for older people and cognitive rehabilitation team within a large UK health and social care trust." ;
+  ex:hasRecruitmentLocation "Region of the United Kingdom served by a large health and social care trust with a catchment population of about 300,000 people." .
+
+#################################################################
+# Intervention
+#################################################################
+
+ex:Study_004_Intervention1 a ex:Intervention ;
+  ex:hasContent "Home-based personalized reminiscence using the InspireD tablet app plus 5 reminiscence training sessions and 3 information technology training sessions for each caregiving dyad." ;
+  ex:hasExposureQuantity 5 ;
+  ex:hasActivitiesToIncreaseCompliance "User-friendly instruction booklet and telephone contact number for the IT trainer for support with technological issues." ;
+  ex:hasUnitOfDelivery "caregiving dyad (person living with dementia and family carer)" ;
+  ex:hasSetting "Participants’ homes within the catchment area of a large UK health and social care trust." ;
+  ex:hasTimeSpan "P19W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Reminiscence trainer from the Reminiscence Network Northern Ireland and an information technology assistant." .
+
+#################################################################
+# Outcome and instruments
+#################################################################
+
+ex:Study_004_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Mutuality between the person living with dementia and the family carer, measured with the 15-item Mutuality scale." ;
+  ex:hasSecondaryOutcome "Quality of the caregiving relationship measured using the 14-item Quality of Carer-Patient Relationship (QCPR) scale." ;
+  ex:hasSecondaryOutcome "Subjective emotional well-being measured using the WHO-Five Well-Being Index (WHO-5) with scores transformed to percentages for change over time." ;
+  ex:usesInstrument ex:Study_004_Instrument_Mutuality ,
+                   ex:Study_004_Instrument_QCPR ,
+                   ex:Study_004_Instrument_WHO5 .
+
+ex:Study_004_Instrument_Mutuality a ex:Instrument ;
+  ex:instrumentName "Mutuality scale (15 items assessing positive quality of the carer–care recipient relationship)" .
+
+ex:Study_004_Instrument_QCPR a ex:Instrument ;
+  ex:instrumentName "Quality of Carer-Patient Relationship (QCPR) scale (14-item relationship quality measure)" .
+
+ex:Study_004_Instrument_WHO5 a ex:Instrument ;
+  ex:instrumentName "World Health Organization–Five Well-Being Index (WHO-5) for subjective well-being" .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_004_Sample1 a ex:Sample ;
+  ex:hasSampleSize 60 ;
+  ex:hasSampleDetermination "Purposive recruitment of 30 caregiving dyads (30 people living with dementia and 30 carers); recommended feasibility sample of 40–50 was increased to 60 to allow for potential dropout in this older population." .
+
+#################################################################
+# Analysis
+#################################################################
+
+ex:Study_004_Analysis1 a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+#################################################################
+# Method instances with provenance
+#################################################################
+
+# Method to assign units / design
+
+ex:Study_004_MethodToAssignUnits1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Single-group quasi-experimental pretest–posttest design with repeated measurements at baseline, midpoint, and 19-week endpoint; all caregiving dyads received the home-based reminiscence intervention." ;
+  ex:unitOfAssignment "caregiving dyad" ;
+  ex:assignmentRestrictions "Single-arm feasibility study without a control group; all recruited dyads assigned to the same intervention condition." ;
+  ex:hasProvenance ex:Study_004_Snip1 .
+
+ex:Study_004_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "This paper reports on a feasibility study that incorporated a quasi-experimental design. An intervention of home-based personalized reminiscence, supported by a program of training and a novel iPad app, was examined for preliminary efficacy using 3 outcome measures." .
+
+# Recruitment method
+
+ex:Study_004_RecruitmentMethod1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Participants were recruited as caregiving dyads via a community mental health team for older people and a cognitive rehabilitation team within a large UK health and social care trust." ;
+  ex:hasProvenance ex:Study_004_Snip2 .
+
+ex:Study_004_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Recruitment was facilitated by the trust’s community mental health team for older people and through the trust’s cognitive rehabilitation team as engagement with the latter was indicative of a diagnosis of early to moderate dementia." .
+
+# Sampling method
+
+ex:Study_004_SamplingMethod1 a ex:SamplingMethod ;
+  ex:hasDescription "Purposive sampling of 30 caregiving dyads, each comprising a person living with dementia and a family carer, to participate in the feasibility study." ;
+  ex:hasProvenance ex:Study_004_Snip3 .
+
+ex:Study_004_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "A purposive sampling strategy was used to recruit 30 caregiving dyads (30 persons living with dementia and 30 carers)." .
+
+# Data collection method
+
+ex:Study_004_DataCollectionMethod1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Mutuality, QCPR, and WHO-5 outcome data were collected from each participant at baseline before training, at a 13-week midpoint, and at a 19-week endpoint following independent app use, using standardized scales and anonymized identification codes." ;
+  ex:hasProvenance ex:Study_004_Snip4 .
+
+ex:Study_004_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Outcome measurement data were collected at baseline, midpoint, and intervention closure." .
+
+# Intervention delivery method
+
+ex:Study_004_InterventionDeliveryMethod1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Five reminiscence training sessions and three IT training sessions were delivered face-to-face in participants’ homes by a reminiscence trainer and IT assistant, after which dyads were asked to use the InspireD app to reminisce at home three days per week for 12 weeks." ;
+  ex:hasProvenance ex:Study_004_Snip5 .
+
+ex:Study_004_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "A package of 5 reminiscence training sessions influenced by evidence-informed guidelines was delivered by a reminiscence trainer employed by the Reminiscence Network Northern Ireland. Three information technology (IT) training sessions were then provided by an IT assistant to support the participants." .
+
+# Primary outcome analysis
+
+ex:Study_004_PrimaryOutcomeAnalysis1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Mixed between-within subjects repeated measures ANOVA was used for Mutuality, QCPR, and WHO-5 scores with time (baseline, midpoint, endpoint) as the within-subject factor and dyad role (person with dementia vs carer) as the between-subject factor to assess intervention effects." ;
+  ex:hasProvenance ex:Study_004_Snip6 .
+
+ex:Study_004_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Mixed between-within subjects ANOVA was performed to assess the impact of the reminiscence intervention over time and between participants living with dementia and the carers." .
+
+# Additional analyses
+
+ex:Study_004_AdditionalAnalysis1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Descriptive statistics, chi-square tests, independent t tests, paired t tests, correlational analyses, and linear mixed models were used to describe participants, compare baseline scores, evaluate change over two time-points, explore associations, and estimate sample size for a future randomized controlled trial." ;
+  ex:hasProvenance ex:Study_004_Snip7 .
+
+ex:Study_004_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "We used descriptive statistics to describe and synthesize the data pertaining to the characteristics of the participants. We performed chi-square tests for analysis of nominal variables and independent ttests to compare measurement scores in Mutuality, QCPR, and WHO-5 across the dyad relationship." .
+
+# Missing data handling
+
+ex:Study_004_MissingDataHandling1 a ex:MissingDataHandling ;
+  ex:hasDescription "Missing Mutuality, QCPR, and WHO-5 scores were handled under an intention-to-treat approach using expectation-maximization imputation after assessing patterns of missingness." ;
+  ex:hasProvenance ex:Study_004_Snip8 .
+
+ex:Study_004_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "On an intention-to-treat basis, missing data for Mutuality, QCPR, and WHO-5 were managed using the expectation-maximization imputation approach." .
+
+# Statistical software
+
+ex:Study_004_StatisticalSoftware1 a ex:StatisticalSoftware ;
+  ex:hasDescription "IBM SPSS Statistics version 23 was used for data entry, management, and all statistical analyses." ;
+  ex:hasProvenance ex:Study_004_Snip9 .
+
+ex:Study_004_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "All data were uploaded to IBM SPSS version 23 using unique anonymized identification codes by the research assistant. The researcher responsible for analyzing the data and interpreting the results used that anonymized dataset." .

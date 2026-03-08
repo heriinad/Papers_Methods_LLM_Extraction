@@ -1,0 +1,155 @@
+ex:Study_002_MethodAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Quasi-experimental allocation of participants to intervention or usual-care groups according to which of two selected suburban communities they belonged to at baseline (community-level assignment, not randomized)." ;
+  ex:unitOfAssignment "community" ;
+  ex:assignmentRestrictions "Two selected suburban communities with similar demographic and socioeconomic characteristics; allocation depended on community at baseline screening." ;
+  ex:hasProvenance ex:Study_002_Snip_M1 .
+
+ex:Study_002_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Recruited adults from the general population via healthcare providers and presentations in community halls and mosques, plus radio, website, brochure, banner and poster announcements." ;
+  ex:hasProvenance ex:Study_002_Snip_M2 .
+
+ex:Study_002_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Screened residents of the two study communities at eight community health affairs between October 2011 and January 2012, following Ministry of Health screening guidelines." ;
+  ex:hasProvenance ex:Study_002_Snip_M3 .
+
+ex:Study_002_DataCollection_AnthroBP_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Trained personnel used calibrated equipment to measure weight, height, waist circumference and blood pressure, with a stadiometer and SECA digital scale for anthropometry and an automatic OMRON HEM-907 device for blood pressure." ;
+  ex:hasProvenance ex:Study_002_Snip_M4 .
+
+ex:Study_002_DataCollection_Biochem_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Biochemical measurements were obtained after an overnight fast; fasting and 2-hour post–75 g glucose levels were assayed using the GLUC method on the Dimension Clinical Chemistry System." ;
+  ex:hasProvenance ex:Study_002_Snip_M5 .
+
+ex:Study_002_DataCollection_PA_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Physical activity was assessed using the short form of the International Physical Activity Questionnaire (IPAQ) and summarised as weekly MET-minutes." ;
+  ex:hasProvenance ex:Study_002_Snip_M6 .
+
+ex:Study_002_DataCollection_Diet_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Dietary intake was measured with 24-hour diet recalls; participants recorded intake for three days (two weekdays and one weekend day) and the average was used to estimate usual energy intake." ;
+  ex:hasProvenance ex:Study_002_Snip_M7 .
+
+ex:Study_002_DataCollection_HRQOL_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Health-related quality of life was assessed using a bilingual, Malaysian-validated SF-36 questionnaire covering eight health domains and producing PCS and MCS summary scores." ;
+  ex:hasProvenance ex:Study_002_Snip_M8 .
+
+ex:Study_002_InterventionDelivery_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "The Co-HELP program was delivered as twelve 90-minute group-based sessions plus at least two individual counselling sessions, mostly on weekends at community halls or recreational parks." ;
+  ex:hasProvenance ex:Study_002_Snip_M9 .
+
+ex:Study_002_QualityEnhancing_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Community volunteers coordinated group sessions under researcher supervision and attended a two-day training workshop to standardise delivery and ensure fidelity of the lifestyle intervention." ;
+  ex:hasProvenance ex:Study_002_Snip_M10 .
+
+ex:Study_002_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Within- and between-group changes in primary outcomes at baseline, 6 and 12 months were analysed using repeated measures ANOVA under an intention-to-treat framework." ;
+  ex:hasProvenance ex:Study_002_Snip_M11 .
+
+ex:Study_002_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Differences between intervention and usual-care groups in SF-36 health-related quality of life domains were analysed using ANCOVA with Bonferroni correction." ;
+  ex:hasProvenance ex:Study_002_Snip_M12 .
+
+ex:Study_002_AdditionalAnalysis_2 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Sensitivity analyses repeated the main outcome comparisons using complete-case data only, to assess the impact of attrition and imputation." ;
+  ex:hasProvenance ex:Study_002_Snip_M13 .
+
+ex:Study_002_AdditionalAnalysis_3 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Analyses of lipid profiles and blood pressure included baseline lipid and blood pressure values, co-morbidities and medication use as covariates." ;
+  ex:hasProvenance ex:Study_002_Snip_M14 .
+
+ex:Study_002_MissingData_1 a ex:MissingDataHandling ;
+  ex:hasDescription "Missing follow-up outcome values were imputed using last observation carried forward within the intention-to-treat analysis." ;
+  ex:hasProvenance ex:Study_002_Snip_M15 .
+
+ex:Study_002_StatSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were carried out using SPSS (Statistical Package for the Social Sciences) software version 19." ;
+  ex:hasProvenance ex:Study_002_Snip_M16 .
+
+ex:Study_002_MethodsToAccountVariance_1 a ex:MethodsToAccountVariance ;
+  ex:hasDescription "Repeated measures ANOVA was used to account for within-participant correlation across baseline, 6- and 12-month measurements when comparing groups over time." ;
+  ex:hasProvenance ex:Study_002_Snip_M11 .
+
+ex:Study_002_BiasMinimizationMethod_1 a ex:BiasMinimizationMethod ;
+  ex:hasDescription "To limit selection bias in this quasi-experimental design, two communities with similar demographic and socioeconomic characteristics were chosen and group assignment was based on community." ;
+  ex:hasProvenance ex:Study_002_Snip_M1 .
+
+ex:Study_002 hasMethod
+  ex:Study_002_MethodAssignUnits_1 ,
+  ex:Study_002_RecruitmentMethod_1 ,
+  ex:Study_002_SamplingMethod_1 ,
+  ex:Study_002_DataCollection_AnthroBP_1 ,
+  ex:Study_002_DataCollection_Biochem_1 ,
+  ex:Study_002_DataCollection_PA_1 ,
+  ex:Study_002_DataCollection_Diet_1 ,
+  ex:Study_002_DataCollection_HRQOL_1 ,
+  ex:Study_002_InterventionDelivery_1 ,
+  ex:Study_002_QualityEnhancing_1 ,
+  ex:Study_002_PrimaryOutcomeAnalysis_1 ,
+  ex:Study_002_AdditionalAnalysis_1 ,
+  ex:Study_002_AdditionalAnalysis_2 ,
+  ex:Study_002_AdditionalAnalysis_3 ,
+  ex:Study_002_MissingData_1 ,
+  ex:Study_002_StatSoftware_1 ,
+  ex:Study_002_MethodsToAccountVariance_1 ,
+  ex:Study_002_BiasMinimizationMethod_1 .
+
+ex:Study_002_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Based on the 2010 reports [32–34], two communities i.e., Ampangan and Senawang with similar demographic and socioeconomic characteristics were selected. The study participants were allocated to the intervention or control group depending on which community they were enrolled at the time of the baseline screening." ;
+  ex:pageNumber 3 .
+
+ex:Study_002_Snip_M2 a ex:EvidenceSnippet ;
+  ex:evidenceText "The participants were recruited from the general population through healthcare providers and presentations at community-halls, mosques, as well as through media exposure like radio and Malaysian Diabetes Association’s website, brochures, banners and posters." ;
+  ex:pageNumber 4 .
+
+ex:Study_002_Snip_M3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Between October 2011 and January 2012, eight health affairs were conducted in the community to screen for eligible participants. The screening process was based on the guidelines by the Ministry of Health, Malaysia [38]." ;
+  ex:pageNumber 4 .
+
+ex:Study_002_Snip_M4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Anthropometric measurements, which included weight, height and waist circumference, and blood pressure, were taken by trained personnel, using calibrated measuring tools. Height and weight were taken using a stadiometer and SECA digital scale, to the nearest 0.1 cm and 0.1 kg, respectively." ;
+  ex:pageNumber 7 .
+
+ex:Study_002_Snip_M5 a ex:EvidenceSnippet ;
+  ex:evidenceText "All participants were required to fast overnight for a minimum of eight hours prior to each blood test. Plasma levels of fasting glucose and 2-hour post 75 g glucose load were assayed using the GLUC method for the Dimension Clinical Chemistry System (by Siemens, Newark, U.S.A)." ;
+  ex:pageNumber 7 .
+
+ex:Study_002_Snip_M6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Physical activity (PA) was measured using the short form of the International Physical Activity Questionnaire (IPAQ)." ;
+  ex:pageNumber 7 .
+
+ex:Study_002_Snip_M7 a ex:EvidenceSnippet ;
+  ex:evidenceText "The dietary intake was measured using the 24 hours diet recall. Participants’ were asked to record their dietary intake for three days (two week-days and one weekend) and the average measurement was taken." ;
+  ex:pageNumber 7 .
+
+ex:Study_002_Snip_M8 a ex:EvidenceSnippet ;
+  ex:evidenceText "The HRQOL of our participants was assessed using a bilingual version of short-form health survey (SF-36) questionnaire. The SF-36 was translated and validated in Malaysia [51] and the Malay version of the SF-36 has shown to be reliable and valid whereby the Cronbach alpha coefficients for all subscales exceeded the recommended 0.70 [52]." ;
+  ex:pageNumber 7 .
+
+ex:Study_002_Snip_M9 a ex:EvidenceSnippet ;
+  ex:evidenceText "In total, participants in the intervention group received twelve group-based sessions of 90 minutes each and minimum of two individual counselling sessions with the dietician and researcher to reinforce behavioural change. Most of the group sessions were held during weekends, at community hall or recreational park." .
+
+ex:Study_002_Snip_M10 a ex:EvidenceSnippet ;
+  ex:evidenceText "Group sessions were coordinated and facilitated by trained community volunteers with supervision from the researchers. To ensure the fidelity of the intervention, the community volunteers were trained in a two-day training workshop prior to the delivery of intervention." .
+
+ex:Study_002_Snip_M11 a ex:EvidenceSnippet ;
+  ex:evidenceText "Repeated measures ANOVA was conducted to examine the changes overtime within and between-groups." ;
+  ex:pageNumber 8 .
+
+ex:Study_002_Snip_M12 a ex:EvidenceSnippet ;
+  ex:evidenceText "Comparison of intervention groups across domains of HRQOL scores was carried out using the analysis of covariance (ANCOVA) with Bonferroni correction." ;
+  ex:pageNumber 8 .
+
+ex:Study_002_Snip_M13 a ex:EvidenceSnippet ;
+  ex:evidenceText "A sensitivity analysis using complete cases was performed to test the attrition or imputation bias." ;
+  ex:pageNumber 8 .
+
+ex:Study_002_Snip_M14 a ex:EvidenceSnippet ;
+  ex:evidenceText "The baseline value of lipid profiles, blood pressure, co-morbidities, and medication used were used as covariates in the analysis for lipid profiles and blood pressure measurements." ;
+  ex:pageNumber 8 .
+
+ex:Study_002_Snip_M15 a ex:EvidenceSnippet ;
+  ex:evidenceText "The analysis was performed according to the intention-to-treat (ITT) principle. The missing values were replaced by carrying forward the last readings." ;
+  ex:pageNumber 8 .
+
+ex:Study_002_Snip_M16 a ex:EvidenceSnippet ;
+  ex:evidenceText "Statistical package for the social sciences (SPSS) software version 19 was used for all analyses." ;
+  ex:pageNumber 8 .

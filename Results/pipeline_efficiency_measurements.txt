@@ -1,0 +1,47 @@
+ segmented high: **Total runtime for paperexample23: 237.15s | approx total tokens: 102731**
+llama:
+ Runtime: 25.12s | tokens: prompt=25730, completion=2048, total=27778
+ Runtime: 22.24s | tokens: prompt=34150, completion=2048, total=36198
+
+Log Fin Run:
+Direct:
+paperexample01: Runtime: 245.34s | tokens: input=24348, output=14907, total=39255
+paperexample02: Runtime: 237.84s | tokens: input=43112, output=15330, total=58442
+paperexample03: Runtime: 860.80s | tokens: input=23137, output=21506, total=44643
+paperexample04: Runtime: 210.70s | tokens: input=27225, output=13402, total=40627
+paperexample05: Runtime: 264.44s | tokens: input=25805, output=14912, total=40717
+paperexample06: Runtime: 268.96s | tokens: input=21145, output=15538, total=36683
+
+paperexample07: Runtime: 276.84s | tokens: input=25112, output=17831, total=42943
+paperexample08: Runtime: 191.06s | tokens: input=20285, output=16060, total=36345
+paperexample09: Runtime: 307.05s | tokens: input=20134, output=25036, total=45170
+paperexample10: Runtime: 199.20s | tokens: input=25397, output=16222, total=41619
+
+paperexample11: Runtime: 189.99s | tokens: input=15844, output=16582, total=32426
+paperexample12: Runtime: 148.80s | tokens: input=27157, output=14757, total=41914
+paperexample13: Runtime: 332.75s | tokens: input=20015, output=24794, total=44809
+paperexample14: Runtime: 153.58s | tokens: input=17121, output=13413, total=30534
+paperexample15: Runtime: 192.18s | tokens: input=19901, output=18352, total=38253
+paperexample16: Runtime: 242.22s | tokens: input=21589, output=22435, total=44024
+paperexample17: Runtime: 247.20s | tokens: input=24016, output=22987, total=47003
+paperexample18: Runtime: 224.59s | tokens: input=20807, output=25527, total=46334
+paperexample19: Runtime: 163.65s | tokens: input=17753, output=15465, total=33218
+
+quasi:
+paperexample20: Runtime: 145.11s | tokens: input=22704, output=13116, total=35820 (med_01)
+paperexample21: Runtime: 240.14s | tokens: input=25745, output=20488, total=46233 (med_04)
+paperexample22: Runtime: 165.83s | tokens: input=21995, output=20328, total=42323 (soc_02)
+paperexample23: Runtime: 141.55s | tokens: input=22203, output=15098, total=37301 (soc_03)
+
+Randomized Control Trial:
+paperexample24: Runtime: 200.30s | tokens: input=22403, output=19592, total=41995
+paperexample25: Runtime: 212.35s | tokens: input=29192, output=17672, total=46864
+paperexample26: Runtime: 179.44s | tokens: input=18124, output=18875, total=36999
+
+Segmented:
+paperexample01: 494.46s | approx total tokens: 102056
+paperexample02:  427.82s | approx total tokens: 159693
+paperexample03: 534.51s | approx total tokens: 101604
+paperexample04: 418.63s | approx total tokens: 109937
+paperexample05: 421.72s | approx total tokens: 106184
+paperexample06: 554.54s | approx total tokens: 95565

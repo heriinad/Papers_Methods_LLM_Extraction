@@ -1,0 +1,204 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study and core metadata
+ex:Study_015 a ex:Study ;
+  ex:hasStudyName "Virtual reality exposure therapy for adolescents with fear of public speaking: a non-randomized feasibility and pilot study" ;
+  ex:hasDOI "10.1186/s13034-019-0307-y" ;
+  ex:hasPublisher "Springer Nature" ;
+  ex:hasPublicationYear "2019"^^xsd:gYear ;
+  ex:hasPublicationMonth "--12"^^xsd:gMonth ;
+  ex:hasObjective "Investigate the feasibility and preliminary effects of a single-session 90-min virtual reality exposure therapy for adolescents (13–16 years) with public speaking anxiety, including moderators and physiological response." ;
+  ex:hasStudyDesign "Non-randomized feasibility and pilot study with pre, post and 1- and 3-month follow-ups." ;
+  ex:hasAuthor ex:Study_015_Author1 , ex:Study_015_Author2 , ex:Study_015_Author3 ;
+  ex:hasOutcome ex:Study_015_Outcome1 ;
+  ex:hasAnalysis ex:Study_015_Analysis ;
+  ex:hasIntervention ex:Study_015_Intervention ;
+  ex:hasRecruitment ex:Study_015_Recruitment ;
+  ex:hasParticipants ex:Study_015_Participants ;
+  ex:hasSample ex:Study_015_Sample ;
+  ex:hasMethod
+    ex:Study_015_AssignmentMethod ,
+    ex:Study_015_PrimaryOutcomeAnalysis_1 ,
+    ex:Study_015_AdditionalAnalysis_Moderators ,
+    ex:Study_015_AdditionalAnalysis_Followup ,
+    ex:Study_015_AdditionalAnalysis_Physiology ,
+    ex:Study_015_MissingDataHandling ,
+    ex:Study_015_StatisticalSoftware ,
+    ex:Study_015_RecruitmentMethod ,
+    ex:Study_015_SamplingMethod ,
+    ex:Study_015_DataCollectionMethod ,
+    ex:Study_015_InterventionDeliveryMethod ,
+    ex:Study_015_QualityEnhancingMethod .
+
+# Authors
+ex:Study_015_Author1 a ex:Author ;
+  ex:authorName "Smiti Kahlon" .
+
+ex:Study_015_Author2 a ex:Author ;
+  ex:authorName "Philip Lindner" .
+
+ex:Study_015_Author3 a ex:Author ;
+  ex:authorName "Tine Nordgreen" .
+
+# Outcome
+ex:Study_015_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Change in Public Speaking Anxiety symptoms measured by the 17-item Public Speaking Anxiety Scale (PSAS) from pre- to post-treatment and over 1- and 3-month follow-ups." ;
+  ex:hasSecondaryOutcome "Baseline generalized social anxiety symptoms measured by the Social Interaction Anxiety Scale (SIAS)." ;
+  ex:hasSecondaryOutcome "Self-reported sense of presence in the virtual reality environment using the Gatineau Presence Questionnaire at the end of the session." ;
+  ex:hasSecondaryOutcome "Physiological heart rate response during virtual reality exposure tasks compared with non-exposure lobby periods." ;
+  ex:usesInstrument ex:Study_015_Instrument_PSAS ,
+                   ex:Study_015_Instrument_SIAS ,
+                   ex:Study_015_Instrument_GatineauPresence ,
+                   ex:Study_015_Instrument_EmpaticaE4 .
+
+# Instruments
+ex:Study_015_Instrument_PSAS a ex:Instrument ;
+  ex:instrumentName "Public Speaking Anxiety Scale (PSAS)" ;
+  ex:hasReliabilityMeasure "Cronbach’s alpha at pretreatment was 0.76." .
+
+ex:Study_015_Instrument_SIAS a ex:Instrument ;
+  ex:instrumentName "Social Interaction Anxiety Scale (SIAS)" ;
+  ex:hasReliabilityMeasure "Cronbach’s alpha at screening was 0.86." .
+
+ex:Study_015_Instrument_GatineauPresence a ex:Instrument ;
+  ex:instrumentName "Gatineau Presence Questionnaire" .
+
+ex:Study_015_Instrument_EmpaticaE4 a ex:Instrument ;
+  ex:instrumentName "Empatica E4 wristband" .
+
+# Analysis
+ex:Study_015_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+# Intervention
+ex:Study_015_Intervention a ex:Intervention ;
+  ex:hasContent "Therapist-led single-session virtual reality exposure therapy for public speaking anxiety, including CBT-based psychoeducation, seven brief speech tasks in a virtual classroom, and relapse-prevention discussion." ;
+  ex:hasExposureQuantity 7 ;
+  ex:hasDuration "PT90M"^^xsd:duration ;
+  ex:hasTimeSpan "PT90M"^^xsd:duration ;
+  ex:hasActivitiesToIncreaseCompliance "Participants received a follow-up telephone call 2 weeks after the session with assessment of experiences and prompts to continue in vivo exposure." ;
+  ex:hasSetting "Hospital location in Bergen, Norway, using a virtual Norwegian classroom scenario delivered via smartphone-based VR headset." ;
+  ex:hasInterventionDeliverer "Clinical psychologists experienced in CBT for social anxiety disorder." .
+
+# Recruitment
+ex:Study_015_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Classrooms at two Norwegian high schools (8th to 10th grade), school health services, and online channels." ;
+  ex:hasRecruitmentLocation "Bergen, Norway." .
+
+# Participants
+ex:Study_015_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Adolescents aged 13–16 years, afraid of speaking in public, with symptoms of public speaking anxiety on the PSAS and functional impairment; excluded if in ongoing psychotherapy, using benzodiazepines, or lacking stereoscopic vision." ;
+  ex:hasMinAge 13 ;
+  ex:hasMaxAge 16 ;
+  ex:hasAverageAge 14.22 ;
+  ex:hasAgeSD 0.64 .
+
+# Sample
+ex:Study_015_Sample a ex:Sample ;
+  ex:hasSampleSize 27 ;
+  ex:hasSampleDetermination "Feasibility and pilot study with a sample of 27 adolescents recruited from two Norwegian high schools and online channels." .
+
+########################################################
+# Methods (with provenance)
+########################################################
+
+# Method to assign units (design/assignment)
+ex:Study_015_AssignmentMethod a ex:MethodToAssignUnits ;
+  ex:hasDescription "Non-randomized single-group design in which all eligible adolescents received the single-session VRET intervention and were assessed at pre, post, 1- and 3-month follow-ups." ;
+  ex:unitOfAssignment "individual" ;
+  ex:assignmentRestrictions "Inclusion restricted to adolescents aged 13–16 years with public speaking anxiety meeting PSAS-based screening and functional impairment criteria." ;
+  ex:hasProvenance ex:Study_015_Snip1 .
+
+ex:Study_015_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "This study is a non-randomized feasibility and pilot study with pre, post and 1- and 3-month follow-ups." .
+
+# Primary outcome analysis
+ex:Study_015_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Linear mixed-effects models with random intercepts and slopes and unstructured covariance were used to estimate pre- to post-treatment change in PSAS scores including all participants who began treatment." ;
+  ex:hasProvenance ex:Study_015_Snip2 .
+
+ex:Study_015_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Outcome data were analyzed using linear mixed effects models, modeling change on both individual and group level. The analysis included unstructured random effects covariance matrices, random slopes and intercept." .
+
+# Additional analysis – moderators
+ex:Study_015_AdditionalAnalysis_Moderators a ex:AdditionalAnalysis ;
+  ex:hasDescription "Moderator analyses used linear mixed-effects models with interaction terms between time (pre vs post) and binary high/low SIAS or high/low presence variables." ;
+  ex:hasProvenance ex:Study_015_Snip3 .
+
+ex:Study_015_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Moderation analyses were performed using the same time variable, a binary moderator, and the interaction thereof." .
+
+# Additional analysis – long-term follow-up
+ex:Study_015_AdditionalAnalysis_Followup a ex:AdditionalAnalysis ;
+  ex:hasDescription "A separate mixed-effects model of PSAS scores across post-treatment, 1-month, and 3-month follow-ups used a numeric months-since-treatment time variable." ;
+  ex:hasProvenance ex:Study_015_Snip4 .
+
+ex:Study_015_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "In the analysis of long-term effects, a separate mixed model was run using a new, numeric time variable corresponding to months since treatment (0=post, 1=1-month follow-up, 3=3-months follow-up)." .
+
+# Additional analysis – physiological heart rate
+ex:Study_015_AdditionalAnalysis_Physiology a ex:AdditionalAnalysis ;
+  ex:hasDescription "Physiological response was analyzed with mixed-effects models using period-average heart rate as the dependent variable and period (lobby vs full classroom exposure) as the independent variable." ;
+  ex:hasProvenance ex:Study_015_Snip5 .
+
+ex:Study_015_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Heart rate data were also analyzed using mixed models (random slopes and intercepts), with period-average heart rate as the dependent variable and period (lobby or full classroom) as independent variable." .
+
+# Missing data handling
+ex:Study_015_MissingDataHandling a ex:MissingDataHandling ;
+  ex:hasDescription "All participants who began treatment were included, and missing PSAS data were handled within the linear mixed-effects framework using restricted maximum likelihood estimation of random effects." ;
+  ex:hasProvenance ex:Study_015_Snip6 .
+
+ex:Study_015_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "All participants who began treatment were included in analyses, with missing data estimated using restricted maximum likelihood modeling of random effects." .
+
+# Statistical software
+ex:Study_015_StatisticalSoftware a ex:StatisticalSoftware ;
+  ex:hasDescription "SPSS Statistics version 24 was used for all statistical analyses, including mixed-effects models." ;
+  ex:hasProvenance ex:Study_015_Snip7 .
+
+ex:Study_015_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "SPSS Statistics version 24 was used to analyze data." .
+
+# Recruitment method
+ex:Study_015_RecruitmentMethod a ex:RecruitmentMethod ;
+  ex:hasDescription "Participants were recruited in spring and autumn 2018 via classroom presentations at two high schools, mailed information through schools and school health services, and Facebook posts linking to the study website." ;
+  ex:hasProvenance ex:Study_015_Snip8 .
+
+ex:Study_015_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "Recruitment was done in two periods: spring 2018 and autumn 2018. Information about the study was given in classrooms at two high schools and through Facebook." .
+
+# Sampling method
+ex:Study_015_SamplingMethod a ex:SamplingMethod ;
+  ex:hasDescription "Interested adolescents self-selected by accessing the study website and completing online PSAS and SIAS screening, followed by a telephone eligibility assessment." ;
+  ex:hasProvenance ex:Study_015_Snip9 .
+
+ex:Study_015_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "Interested participants accessed the study website and completed the online screening, including Public Speaking Anxiety Scale (PSAS) and Social Interaction Anxiety Scale (SIAS). After the initial screening eligible participants were contacted by phone." .
+
+# Data collection method
+ex:Study_015_DataCollectionMethod a ex:DataCollectionMethod ;
+  ex:hasDescription "Self-report questionnaires (PSAS, SIAS, presence) were administered at screening, pre-session, post-treatment, and 1- and 3-month follow-ups; SUD ratings were recorded after each VR task; heart rate was continuously recorded with an Empatica E4 wristband synchronized to VR log files." ;
+  ex:hasProvenance ex:Study_015_Snip10 .
+
+ex:Study_015_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "PSAS was administered at screening, at the beginning of the session, post-treatment and at 1 and 3-month follow-up. Heart rate data was collected continuously during the session using a wearable, wireless Empatica E4 wristband." .
+
+# Intervention delivery method
+ex:Study_015_InterventionDeliveryMethod a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "A single therapist-led session comprised brief psychoeducation (~15 min), about 60 min of VR public speaking exposure tasks in a virtual classroom, and a ~15 min summary with introduction to active maintenance and real-life practice." ;
+  ex:hasProvenance ex:Study_015_Snip11 .
+
+ex:Study_015_Snip11 a ex:EvidenceSnippet ;
+  ex:evidenceText "The session was therapist-led and consisted of three parts: brief psychoeducation (approx. 15 min), followed by exposure tasks (approx. 60 min) and ending with a summary and introduction to active maintenance (approx. 15 min)." .
+
+# Quality-enhancing method
+ex:Study_015_QualityEnhancingMethod a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Two clinical psychologists with CBT experience received 4 h of protocol-specific training and were supervised by a senior clinical psychologist throughout the treatment period." ;
+  ex:hasProvenance ex:Study_015_Snip12 .
+
+ex:Study_015_Snip12 a ex:EvidenceSnippet ;
+  ex:evidenceText "The sessions were conducted by two clinical psychologists with experience in CBT treatments of social anxiety disorder and received 4 h of protocol-specific training. The therapists were supervised by a senior clinical psychologist throughout the treatment period." .

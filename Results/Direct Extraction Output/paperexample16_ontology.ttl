@@ -1,0 +1,277 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_016 a ex:Study ;
+  ex:hasStudyName "Effect of transcutaneous auricular vagus nerve stimulation on major depressive disorder: A nonrandomized controlled pilot study" ;
+  ex:hasDOI "10.1016/j.jad.2016.02.031" ;
+  ex:hasPublisher "Elsevier B.V." ;
+  ex:hasPublicationYear "2016"^^xsd:gYear ;
+  ex:hasPublicationMonth "--02"^^xsd:gMonth ;
+  ex:hasObjective "Explore the effectiveness of transcutaneous auricular vagus nerve stimulation (taVNS) as a solo treatment for mild and moderate major depressive disorder." ;
+  ex:hasHypothesis "taVNS will produce greater improvement in depression patients as compared with sham taVNS." ;
+  ex:hasStudyDesign "nonrandomized controlled pilot study" ;
+  ex:hasAuthor ex:Study_016_Author1 ,
+              ex:Study_016_Author2 ,
+              ex:Study_016_Author3 ,
+              ex:Study_016_Author4 ,
+              ex:Study_016_Author5 ,
+              ex:Study_016_Author6 ,
+              ex:Study_016_Author7 ,
+              ex:Study_016_Author8 ,
+              ex:Study_016_Author9 ,
+              ex:Study_016_Author10 ,
+              ex:Study_016_Author11 ,
+              ex:Study_016_Author12 ,
+              ex:Study_016_Author13 ,
+              ex:Study_016_Author14 ,
+              ex:Study_016_Author15 ,
+              ex:Study_016_Author16 ;
+  ex:hasOutcome ex:Study_016_Outcome1 ;
+  ex:hasAnalysis ex:Study_016_Analysis ;
+  ex:hasIntervention ex:Study_016_Intervention ;
+  ex:hasRecruitment ex:Study_016_Recruitment ;
+  ex:hasParticipants ex:Study_016_Participants ;
+  ex:hasSample ex:Study_016_Sample ;
+  ex:hasBlinding ex:Study_016_Blinding ;
+  ex:hasMethod ex:Study_016_MethodToAssignUnits ,
+               ex:Study_016_PrimaryOutcomeAnalysis_1 ,
+               ex:Study_016_AdditionalAnalysis_1 ,
+               ex:Study_016_AdditionalAnalysis_2 ,
+               ex:Study_016_MissingDataHandling_1 ,
+               ex:Study_016_StatisticalSoftware_R ,
+               ex:Study_016_RecruitmentMethod_1 ,
+               ex:Study_016_DataCollectionMethod_1 ,
+               ex:Study_016_InterventionDeliveryMethod_1 ,
+               ex:Study_016_MethodsToAccountVariance_1 .
+
+#######################
+# Authors
+#######################
+
+ex:Study_016_Author1 a ex:Author ;
+  ex:authorName "Peijing Rong" .
+
+ex:Study_016_Author2 a ex:Author ;
+  ex:authorName "Jun Liu" .
+
+ex:Study_016_Author3 a ex:Author ;
+  ex:authorName "Liping Wang" .
+
+ex:Study_016_Author4 a ex:Author ;
+  ex:authorName "Rupeng Liu" .
+
+ex:Study_016_Author5 a ex:Author ;
+  ex:authorName "Jiliang Fang" .
+
+ex:Study_016_Author6 a ex:Author ;
+  ex:authorName "Jingjun Zhao" .
+
+ex:Study_016_Author7 a ex:Author ;
+  ex:authorName "Yufeng Zhao" .
+
+ex:Study_016_Author8 a ex:Author ;
+  ex:authorName "Honghong Wang" .
+
+ex:Study_016_Author9 a ex:Author ;
+  ex:authorName "Mark Vangel" .
+
+ex:Study_016_Author10 a ex:Author ;
+  ex:authorName "Sharon Sun" .
+
+ex:Study_016_Author11 a ex:Author ;
+  ex:authorName "Hui Ben" .
+
+ex:Study_016_Author12 a ex:Author ;
+  ex:authorName "Joel Park" .
+
+ex:Study_016_Author13 a ex:Author ;
+  ex:authorName "Shaoyuan Li" .
+
+ex:Study_016_Author14 a ex:Author ;
+  ex:authorName "Hong Meng" .
+
+ex:Study_016_Author15 a ex:Author ;
+  ex:authorName "Bing Zhu" .
+
+ex:Study_016_Author16 a ex:Author ;
+  ex:authorName "Jian Kong" .
+
+#######################
+# Participants
+#######################
+
+ex:Study_016_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Inclusion: ICD-10 depressive episode (mild: 2 typical + 2 other symptoms; moderate: 2 typical + 3 other symptoms); age 18–70 years; stopped antidepressive or other psychiatric medications 2 weeks before intervention; junior high or higher education; symptom duration 2 weeks to 2 years. Exclusion: ongoing drug or alcohol addiction, suicidal intent, bipolar disorder, organic mental disorder, drug-induced depression, seasonal affective disorder, severe medical disorders, pregnancy, postpartum depression, dementia or other cognitive disorders, or refusal to sign consent." ;
+  ex:hasMinAge 18 ;
+  ex:hasMaxAge 70 .
+
+#######################
+# Recruitment
+#######################
+
+ex:Study_016_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Three participating hospitals" ;
+  ex:hasRecruitmentLocation "Beijing, China" .
+
+#######################
+# Intervention
+#######################
+
+ex:Study_016_Intervention a ex:Intervention ;
+  ex:hasContent "Transcutaneous auricular vagus nerve stimulation (taVNS) delivered with an ear vagus nerve stimulator and special ear clips: real taVNS at auricular concha (vagus-innervated area) and sham at the superior scapha, using a 20 Hz continuous sinusoidal wave (0.2 ms pulse width) with intensity titrated from 0 mA to the highest level patients could tolerate (typically 4–6 mA)." ;
+  ex:hasDuration "PT30M"^^xsd:duration ;
+  ex:hasTimeSpan "P12W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Self-administered by patients at home after training by hospital staff" ;
+  ex:hasSetting "Training at three participating hospitals; home-based self-administration" ;
+  ex:hasUnitOfDelivery "individual patient" ;
+  ex:hasActivitiesToIncreaseCompliance "Patients completed daily diary booklets describing side effects temporally related to treatment; investigators checked the booklets at 4-week assessments to ensure compliance, and assistance was available by phone or site visits." .
+
+#######################
+# Outcome & Instruments
+#######################
+
+ex:Study_016_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "24-item Hamilton Depression Rating Scale (HAM-D-24) total scores measured at weeks 0, 4, 8, and 12." ;
+  ex:hasSecondaryOutcome "Self-rating Depression Scale (SDS) scores measured at weeks 0, 4, 8, and 12." ;
+  ex:hasSecondaryOutcome "Hamilton Anxiety Rating Scale, 17-item version (HAM-A-17) scores measured at weeks 0, 4, 8, and 12." ;
+  ex:hasSecondaryOutcome "Self-rating Anxiety Scale (SAS) scores measured at weeks 0, 4, 8, and 12." ;
+  ex:hasSecondaryOutcome "Treatment response status defined as a 50% or greater reduction in HAM-D-24 scores from baseline." ;
+  ex:hasSecondaryOutcome "Remission status defined as HAM-D-24 scores of 7 or less." ;
+  ex:usesInstrument ex:Study_016_Instrument_HAMD24 ,
+                   ex:Study_016_Instrument_SDS ,
+                   ex:Study_016_Instrument_HAMA17 ,
+                   ex:Study_016_Instrument_SAS .
+
+ex:Study_016_Instrument_HAMD24 a ex:Instrument ;
+  ex:instrumentName "Hamilton Depression Rating Scale, 24-item version (HAM-D-24)" .
+
+ex:Study_016_Instrument_SDS a ex:Instrument ;
+  ex:instrumentName "Self-rating Depression Scale (SDS)" .
+
+ex:Study_016_Instrument_HAMA17 a ex:Instrument ;
+  ex:instrumentName "Hamilton Anxiety Rating Scale, 17-item version (HAM-A-17)" .
+
+ex:Study_016_Instrument_SAS a ex:Instrument ;
+  ex:instrumentName "Self-rating Anxiety Scale (SAS)" .
+
+#######################
+# Sample
+#######################
+
+ex:Study_016_Sample a ex:Sample ;
+  ex:hasSampleSize 160 ;
+  ex:hasSampleDetermination "Planned sample of 91 patients in the taVNS group and 69 in the sham taVNS group, providing 80% power to detect an effect size of 0.45 in HAM-D-24 change at week 4 using a two-sample t-test at a significance level of 0.05." .
+
+#######################
+# Blinding
+#######################
+
+ex:Study_016_Blinding a ex:Blinding ;
+  ex:hasAssignmentOfBlinding "Trained interviewers who conducted clinical evaluations were blinded to treatment condition, and patients were not told whether ear stimulation was real or sham." ;
+  ex:hasAccomplishmentOfBlinding "Sham taVNS used identical-appearing ear clips and stimulation parameters at a non-vagus ear site; patients were told that the line and clips would be regularly changed to ensure reliability, concealing the switch from sham to real taVNS." .
+
+#######################
+# Analysis
+#######################
+
+ex:Study_016_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient" .
+
+#######################
+# Methods & Provenance
+#######################
+
+# Method to assign units (nonrandomized cohort assignment)
+
+ex:Study_016_MethodToAssignUnits a ex:MethodToAssignUnits ;
+  ex:hasDescription "Nonrandom cohort-based assignment at the individual patient level: the first cohort received 12 weeks of real taVNS, and the second cohort received 4 weeks of sham taVNS followed by 8 weeks of real taVNS." ;
+  ex:unitOfAssignment "individual patient" ;
+  ex:assignmentRestrictions "Cohort-based, nonrandom assignment due to ethical and safety concerns (cohort 1: real taVNS; cohort 2: sham taVNS then real taVNS)." ;
+  ex:hasProvenance ex:Study_016_Snip1 .
+
+# Primary outcome analysis (HAM-D-24 mixed-effects model)
+
+ex:Study_016_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Primary effect of taVNS on HAM-D-24 was estimated using mixed-model regression of week-4 versus baseline scores, with hospital, treatment group (real vs sham taVNS), and week as fixed effects and patient as a random effect; data from hospital H3 were omitted because all H3 patients received real taVNS." ;
+  ex:hasProvenance ex:Study_016_Snip2 .
+
+# Additional analysis 1: secondary outcomes (SDS, HAM-A-17, SAS)
+
+ex:Study_016_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Similar mixed-model regression analyses were conducted for secondary clinical outcomes including SDS, HAM-A-17, and SAS." ;
+  ex:hasProvenance ex:Study_016_Snip3 .
+
+# Additional analysis 2: response and remission outcomes
+
+ex:Study_016_AdditionalAnalysis_2 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Treatment response (50% or greater reduction in HAM-D-24) and remission (HAM-D-24 score of 7 or less) were defined and assessed between groups at weeks 4, 8, and 12 based on HAM-D-24 scores." ;
+  ex:hasProvenance ex:Study_016_Snip4 .
+
+# Missing data handling (complete-case at week 4)
+
+ex:Study_016_MissingDataHandling_1 a ex:MissingDataHandling ;
+  ex:hasDescription "Primary mixed-model analyses of HAM-D-24 were based on patients who completed the trial at week 4, corresponding to a complete-case analysis for week-4 outcomes." ;
+  ex:hasProvenance ex:Study_016_Snip5 .
+
+# Statistical software
+
+ex:Study_016_StatisticalSoftware_R a ex:StatisticalSoftware ;
+  ex:hasDescription "Statistical analyses were performed using R Version 3.1.0 with the lme4 and lmerTest packages." ;
+  ex:hasProvenance ex:Study_016_Snip6 .
+
+# Recruitment method
+
+ex:Study_016_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Patients with mild or moderate depressive symptoms were recruited from three participating hospitals through advertising and flyers, followed by physician pre-screening and informed consent." ;
+  ex:hasProvenance ex:Study_016_Snip7 .
+
+# Data collection method
+
+ex:Study_016_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Depression and anxiety rating scales (HAM-D-24, SDS, HAM-A-17, SAS) were administered by trained interviewers who were blind to treatment condition at scheduled assessment visits." ;
+  ex:hasProvenance ex:Study_016_Snip8 .
+
+# Intervention delivery method
+
+ex:Study_016_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "After training to use the taVNS or sham device, patients self-administered 30-minute stimulation sessions twice daily at home, with assistance available by phone or site visits if questions arose." ;
+  ex:hasProvenance ex:Study_016_Snip9 .
+
+# Methods to account for variance (mixed-effects structure)
+
+ex:Study_016_MethodsToAccountVariance_1 a ex:MethodsToAccountVariance ;
+  ex:hasDescription "Linear mixed-effects models accounted for clustering and repeated measures by including hospital, treatment group, and week as fixed effects and patient as a random effect." ;
+  ex:hasProvenance ex:Study_016_Snip2 .
+
+#######################
+# Evidence snippets
+#######################
+
+ex:Study_016_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Due to ethical and safety concerns, we recruited two cohorts of patients. The patients in the first cohort received only real taVNS to test the effectiveness of the treatment; the patients in the second cohort received sham taVNS only for one month before shifting to real taVNS treatment." .
+
+ex:Study_016_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "The effect of taVNS was estimated by comparing HAM-D-24 score differences between Week 4 and Week 0 using mixed-model regression with hospitals, group (real and sham taVNS), and week (Week 0 and Week 4) as fixed effects and patients as a random effect." .
+
+ex:Study_016_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Similar analyses were also performed on other clinical outcomes." .
+
+ex:Study_016_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "At the end of weeks 4, 8, and 12, we also assessed the differences in treatment response and remission rates between the two groups using HAM-D-24, where a response is defined as a 50% or greater reduction in HAM-D-24 scores and remission is defined as HAM-D-24 scores of 7 or less." .
+
+ex:Study_016_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "patients as a random effect on patients who completed the trial at week 4." .
+
+ex:Study_016_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "The analysis was performed using R Version 3.1.0, with the lme4 (http://CRAN.R-project.org/package=lme4) and lmerTest packages (http://CRAN.R-project.org/package=lmerTest)." .
+
+ex:Study_016_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "Investigators recruited patients with mild or moderate depressive symptoms from three participating hospitals through advertising and flyers." .
+
+ex:Study_016_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "Trained interviewers blind to treatment condition conducted the evaluations." .
+
+ex:Study_016_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "All subsequent treatments were self-administered by the patients at home, and assistance was available by phone or via site visits if patients had questions about treatment." .

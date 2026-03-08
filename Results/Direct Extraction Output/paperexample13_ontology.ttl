@@ -1,0 +1,198 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study
+ex:Study_013 a ex:Study ;
+  ex:hasStudyName "Hepatic artery infusion chemotherapy using mFOLFOX versus transarterial chemoembolization for massive unresectable hepatocellular carcinoma: a prospective non-randomized study" ;
+  ex:hasDOI "10.1186/s40880-017-0251-2" ;
+  ex:hasPublisher "BioMed Central" ;
+  ex:hasPublicationYear "2017"^^xsd:gYear ;
+  ex:hasPublicationMonth "--10"^^xsd:gMonth ;
+  ex:hasStudyDesign "prospective, non-randomized, phase II study" ;
+  ex:hasObjective "Compare the safety and efficacy of hepatic artery infusion chemotherapy with mFOLFOX versus transarterial chemoembolization in patients with massive unresectable hepatocellular carcinoma." ;
+  ex:hasAuthor ex:Study_013_Author1 ,
+              ex:Study_013_Author2 ,
+              ex:Study_013_Author3 ,
+              ex:Study_013_Author4 ,
+              ex:Study_013_Author5 ,
+              ex:Study_013_Author6 ,
+              ex:Study_013_Author7 ,
+              ex:Study_013_Author8 ;
+  ex:hasOutcome ex:Study_013_Outcome1 ;
+  ex:hasAnalysis ex:Study_013_Analysis ;
+  ex:hasIntervention ex:Study_013_Intervention ;
+  ex:hasRecruitment ex:Study_013_Recruitment ;
+  ex:hasParticipants ex:Study_013_Participants ;
+  ex:hasSample ex:Study_013_Sample ;
+  ex:hasBlinding ex:Study_013_Blinding ;
+  ex:hasMethod ex:Study_013_MethodToAssignUnits_1 ,
+              ex:Study_013_RecruitmentMethod_1 ,
+              ex:Study_013_SamplingMethod_1 ,
+              ex:Study_013_DataCollectionMethod_1 ,
+              ex:Study_013_InterventionDeliveryMethod_1 ,
+              ex:Study_013_PrimaryOutcomeAnalysis_1 ,
+              ex:Study_013_AdditionalAnalysis_1 ,
+              ex:Study_013_StatisticalSoftware_1 ,
+              ex:Study_013_QualityEnhancingMethod_1 .
+
+# Authors
+ex:Study_013_Author1 a ex:Author ;
+  ex:authorName "Min-Ke He" .
+
+ex:Study_013_Author2 a ex:Author ;
+  ex:authorName "Yong Le" .
+
+ex:Study_013_Author3 a ex:Author ;
+  ex:authorName "Qi-Jiong Li" .
+
+ex:Study_013_Author4 a ex:Author ;
+  ex:authorName "Zi-Shan Yu" .
+
+ex:Study_013_Author5 a ex:Author ;
+  ex:authorName "Shao-Hua Li" .
+
+ex:Study_013_Author6 a ex:Author ;
+  ex:authorName "Wei Wei" .
+
+ex:Study_013_Author7 a ex:Author ;
+  ex:authorName "Rong-Ping Guo" .
+
+ex:Study_013_Author8 a ex:Author ;
+  ex:authorName "Ming Shi" .
+
+# Participants
+ex:Study_013_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Adults 18–75 years with unresectable hepatocellular carcinoma with sum of lesion diameters >10 cm and largest lesion >7 cm, not amenable to surgical resection or other curative treatment, platelet count ≥75,000/μL, hemoglobin ≥8.5 g/dL, total bilirubin ≤30 mmol/L, serum albumin ≥32 g/L, and absence of cirrhosis or Child–Pugh A only; excluded if prior HCC treatment, vascular invasion or distant metastasis, severe cardiac or renal disease, or second primary malignancy." ;
+  ex:hasMinAge 18 ;
+  ex:hasMaxAge 75 .
+
+# Recruitment
+ex:Study_013_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Sun Yat-sen University Cancer Center hepatobiliary oncology service" ;
+  ex:hasRecruitmentLocation "Guangzhou, Guangdong, China" .
+
+# Intervention (study treatments: HAIC with mFOLFOX vs TACE)
+ex:Study_013_Intervention a ex:Intervention ;
+  ex:hasContent "HAIC arm: intra-arterial mFOLFOX (oxaliplatin 85 mg/m2, leucovorin 400 mg/m2, 5-fluorouracil 400 mg/m2 bolus plus 2400 mg/m2 continuous infusion over 46 h) every 3 weeks. TACE arm: epirubicin 50 mg, lobaplatin 50 mg, and mitomycin C 6 mg mixed with lipiodol followed by polyvinyl alcohol particle embolization every 6 weeks." ;
+  ex:hasDuration "PT46H"^^xsd:duration ;
+  ex:hasSetting "Sun Yat-sen University Cancer Center, Guangzhou, China" .
+
+# Outcome and instruments
+ex:Study_013_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Radiological tumor response (objective response rate and disease control rate) assessed by RECIST." ;
+  ex:hasSecondaryOutcome "Time to radiological progression (TTP) from first transcatheter therapy to disease progression." ;
+  ex:hasSecondaryOutcome "Treatment-related adverse events and serious adverse events graded by NCI-CTCAE v3.0." ;
+  ex:usesInstrument ex:Study_013_Instrument_RECIST ,
+                    ex:Study_013_Instrument_CTCAE ,
+                    ex:Study_013_Instrument_CT .
+
+ex:Study_013_Instrument_RECIST a ex:Instrument ;
+  ex:instrumentName "Response Evaluation Criteria in Solid Tumors (RECIST)" .
+
+ex:Study_013_Instrument_CTCAE a ex:Instrument ;
+  ex:instrumentName "National Cancer Institute Common Terminology Criteria for Adverse Events (NCI-CTCAE) version 3.0" .
+
+ex:Study_013_Instrument_CT a ex:Instrument ;
+  ex:instrumentName "Contrast-enhanced computed tomography (CT)" .
+
+# Sample
+ex:Study_013_Sample a ex:Sample ;
+  ex:hasSampleSize 79 ;
+  ex:hasSampleDetermination "Sample size computed using disease control rate as main endpoint: two-sided Fisher’s exact test (α=0.05, 80% power) to detect 80% DCR with HAIC vs 50% DCR with TACE, requiring 38 patients per group." .
+
+# Blinding
+ex:Study_013_Blinding a ex:Blinding ;
+  ex:hasAssignmentOfBlinding "Radiologists evaluating tumor responses and nurses monitoring adverse events were blinded to treatment allocation." ;
+  ex:hasAccomplishmentOfBlinding "Outcome assessments (tumor response and adverse events) were performed by staff not informed of whether patients received HAIC or TACE." .
+
+# Analysis
+ex:Study_013_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient" .
+
+# Methods
+
+## Method to assign units (non-random allocation)
+ex:Study_013_MethodToAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Non-random allocation of individual patients to HAIC or TACE based on each patient’s preference after multidisciplinary team discussion." ;
+  ex:unitOfAssignment "individual patient" ;
+  ex:assignmentRestrictions "Treatment arm chosen by the patient after detailed explanation of HAIC and TACE and discussion with a multidisciplinary team." ;
+  ex:hasProvenance ex:Study_013_Snip1 .
+
+## Recruitment method
+ex:Study_013_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Eligible unresectable HCC patients treated at Sun Yat-sen University Cancer Center between October 2015 and October 2016 were approached and enrolled after providing written informed consent." ;
+  ex:hasProvenance ex:Study_013_Snip2 .
+
+## Sampling method
+ex:Study_013_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Consecutive sampling of patients with unresectable hepatocellular carcinoma treated at a single tertiary cancer center." ;
+  ex:hasProvenance ex:Study_013_Snip3 .
+
+## Data collection method
+ex:Study_013_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Follow-up with contrast-enhanced CT every 6 weeks and blood tests including liver function and serum alpha-fetoprotein during each treatment period." ;
+  ex:hasProvenance ex:Study_013_Snip4 .
+
+## Intervention delivery method
+ex:Study_013_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Locoregional transarterial procedures: conventional TACE with chemolipiodolization plus polyvinyl alcohol particle embolization every 6 weeks, and HAIC via catheter-directed hepatic artery infusion of mFOLFOX every 3 weeks." ;
+  ex:hasProvenance ex:Study_013_Snip5 ,
+                  ex:Study_013_Snip6 .
+
+## Primary outcome analysis
+ex:Study_013_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Time to progression analysed using Kaplan–Meier curves with between-group comparison by log-rank test; patients without progression were censored." ;
+  ex:hasProvenance ex:Study_013_Snip7 .
+
+## Additional analyses
+ex:Study_013_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Student’s t test used for continuous variables and Chi-square test for categorical variables when comparing baseline characteristics and group differences in categorical outcomes." ;
+  ex:hasProvenance ex:Study_013_Snip8 .
+
+## Statistical software
+ex:Study_013_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were carried out using SPSS (Statistical Package for Social Sciences) version 13.0." ;
+  ex:hasProvenance ex:Study_013_Snip9 .
+
+## Quality-enhancing method (blinded outcome assessment and standardized AE grading)
+ex:Study_013_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Quality control through blinded outcome assessment by radiologists and nurses and standardized toxicity grading using NCI-CTCAE v3.0." ;
+  ex:hasProvenance ex:Study_013_Snip10 ,
+                  ex:Study_013_Snip11 .
+
+# Evidence snippets (provenance for methods)
+
+ex:Study_013_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "The treatment choice of either HAIC or TACE was made at the patients’ request after a full discussion with our multidisciplinary treatment team, which included radiologists, surgeons, hepatologists, and oncologists." .
+
+ex:Study_013_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Between October 1, 2015 and October 1, 2016, consecutive patients with unresectable HCC treated at our institution were enrolled. Patients had to provide signed informed consent before enrollment in the study." .
+
+ex:Study_013_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Between October 1, 2015 and October 1, 2016, consecutive patients with unresectable HCC treated at our institution were enrolled." .
+
+ex:Study_013_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Contrast-enhanced computed tomography (CT) was performed every 6 weeks. Blood tests, including liver function test and the serum alpha-fetoprotein (AFP) level test, were performed during each treatment period." .
+
+ex:Study_013_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Subsequently, embolization was performed with the injection of polyvinyl alcohol particles that were 300–500 μm in diameter through the catheter to reach stasis in the tumor-feeding artery. Repeated TACE was performed at intervals of 6 weeks." .
+
+ex:Study_013_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Then, the microcatheter was connected to the artery infusion pump to administer the following treatment: OXA, 85 mg/m2 intra-arterial infusion on day 1; LV, 400 mg/m2 intra-arterial infusion on day 1; and 5-FU, 400 mg/m2 bolus infusion on day 1 and 2400 mg/m2 continuous infusion over 46 h." .
+
+ex:Study_013_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "TTP was estimated using the Kaplan–Meier method and compared using the log-rank test. The patients without tumor progression were censored." .
+
+ex:Study_013_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "For comparisons of baseline variables, Student’s t test was used for continuous variables, and the Chi square test was used for categorical variables." .
+
+ex:Study_013_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "All statistical processing was performed using the Statistical Package for Social Sciences version 13.0 (SPSS Inc., Chicago, IL, USA)." .
+
+ex:Study_013_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "According to the Response Evaluation Criteria in Solid Tumors (RECIST) [33], tumor responses were evaluated by radiologists who were blinded to the treatment. AEs and serious adverse events (SAEs) were monitored and recorded by professional nurses who were blinded to the treatment." .
+
+ex:Study_013_Snip11 a ex:EvidenceSnippet ;
+  ex:evidenceText "Until study treatment was discontinued, AEs were assessed during and after each treatment procedure and at all follow-up visits and were graded according to the National Cancer Institute Common Terminology Criteria for Adverse Events (NCI-CTCAE) version 3.0 [34]." .

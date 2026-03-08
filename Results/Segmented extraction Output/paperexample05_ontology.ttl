@@ -1,0 +1,211 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_005 a ex:Study ;
+  ex:hasStudyName "The Usefulness of Virtual Reality in Symptom Management during Chemotherapy in Lung Cancer Patients: A Quasi-Experimental Study"^^xsd:string ;
+  ex:hasDOI "10.3390/jcm13154374"^^xsd:string ;
+  ex:hasPublisher "MDPI"^^xsd:string ;
+  ex:hasPublicationYear "2024"^^xsd:gYear ;
+  ex:hasPublicationMonth "--07"^^xsd:gMonth ;
+  ex:hasStudyDesign "quasi-experimental study with intervention and comparison group"^^xsd:string ;
+  ex:hasObjective "Assess the effectiveness of immersive virtual reality distraction technology in managing side effects among lung cancer patients during chemotherapy."^^xsd:string ;
+  ex:hasHypothesis "We hypothesize that immersive VR has the potential to significantly alleviate common symptoms associated with cancer and enhance the overall well-being and the experience of chemotherapy for lung cancer patients, with minimal to no adverse effects."^^xsd:string ;
+  ex:hasAuthor ex:Study_005_Author1,
+              ex:Study_005_Author2,
+              ex:Study_005_Author3,
+              ex:Study_005_Author4,
+              ex:Study_005_Author5,
+              ex:Study_005_Author6,
+              ex:Study_005_Author7,
+              ex:Study_005_Author8,
+              ex:Study_005_Author9,
+              ex:Study_005_Author10,
+              ex:Study_005_Author11,
+              ex:Study_005_Author12,
+              ex:Study_005_Author13,
+              ex:Study_005_Author14,
+              ex:Study_005_Author15 .
+
+ex:Study_005_Author1 a ex:Author ;
+  ex:authorName "Lucia Mitello"^^xsd:string .
+
+ex:Study_005_Author2 a ex:Author ;
+  ex:authorName "Flavio Marti"^^xsd:string .
+
+ex:Study_005_Author3 a ex:Author ;
+  ex:authorName "Lucia Mauro"^^xsd:string .
+
+ex:Study_005_Author4 a ex:Author ;
+  ex:authorName "Ludovica Siano"^^xsd:string .
+
+ex:Study_005_Author5 a ex:Author ;
+  ex:authorName "Antonello Pucci"^^xsd:string .
+
+ex:Study_005_Author6 a ex:Author ;
+  ex:authorName "Concetta Tarantino"^^xsd:string .
+
+ex:Study_005_Author7 a ex:Author ;
+  ex:authorName "Gennaro Rocco"^^xsd:string .
+
+ex:Study_005_Author8 a ex:Author ;
+  ex:authorName "Alessandro Stievano"^^xsd:string .
+
+ex:Study_005_Author9 a ex:Author ;
+  ex:authorName "Laura Iacorossi"^^xsd:string .
+
+ex:Study_005_Author10 a ex:Author ;
+  ex:authorName "Giuliano Anastasi"^^xsd:string .
+
+ex:Study_005_Author11 a ex:Author ;
+  ex:authorName "Rosaria Ferrara"^^xsd:string .
+
+ex:Study_005_Author12 a ex:Author ;
+  ex:authorName "Anna Rita Marucci"^^xsd:string .
+
+ex:Study_005_Author13 a ex:Author ;
+  ex:authorName "Giustino Varrassi"^^xsd:string .
+
+ex:Study_005_Author14 a ex:Author ;
+  ex:authorName "Diana Giannarelli"^^xsd:string .
+
+ex:Study_005_Author15 a ex:Author ;
+  ex:authorName "Roberto Latina"^^xsd:string .
+
+ex:Study_005_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Descriptive statistics with frequencies, percentages, means, SD and weighted means; chi-square tests for associations, independent Student’s t-tests for group comparisons, and Kolmogorov–Smirnov tests for normality with p < 0.05." ;
+  ex:hasProvenance ex:Study_005_Snip_M1 .
+
+ex:Study_005_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "Data were analysed using SPSS (Statistical Package for the Social Sciences) for Windows, version 20.0." ;
+  ex:hasProvenance ex:Study_005_Snip_M2 .
+
+ex:Study_005_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Non-probabilistic consecutive sampling of eligible lung cancer patients, allocating by oncology unit visit day until a target sample of 100 participants was reached." ;
+  ex:hasProvenance ex:Study_005_Snip_M3 .
+
+ex:Study_005_MethodAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Individual patients were non-randomly assigned to VR or control groups based on oncology unit visit day: even-numbered days to the intervention group and odd-numbered days to the control group." ;
+  ex:unitOfAssignment "individual patient" ;
+  ex:assignmentRestrictions "Allocation determined by even- versus odd-numbered days of oncology unit visits." ;
+  ex:hasProvenance ex:Study_005_Snip_M4 .
+
+ex:Study_005_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Consecutive recruitment of eligible adults with lung cancer attending the Pneumological Oncology Unit at A.O. San Camillo-Forlanini Hospital in Rome for their first chemotherapy session until 100 participants were enrolled." ;
+  ex:hasProvenance ex:Study_005_Snip_M5 .
+
+ex:Study_005_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Data collected at T0 (before chemotherapy) and T1 (after chemotherapy) using self-report questionnaires for socio-demographics, ESAS and VR feedback, plus nurse-completed checklists and multi-parameter monitoring of vital signs." ;
+  ex:hasProvenance ex:Study_005_Snip_M6 .
+
+ex:Study_005_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Single-session immersive VR distraction delivered during scheduled chemotherapy via head-mounted displays with audio and remote controls; oncology nurses trained for the study equipped patients, maintained hygiene, and supervised sessions." ;
+  ex:hasProvenance ex:Study_005_Snip_M7 .
+
+ex:Study_005_MissingDataHandling_1 a ex:MissingDataHandling ;
+  ex:hasDescription "Post-intervention analyses used available data only, excluding participants with missing vital signs or post-intervention assessments, resulting in 53 VR and 45 control patients analysed at T1." ;
+  ex:hasProvenance ex:Study_005_Snip_M8 .
+
+ex:Study_005_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Study design and reporting were guided by the TREND Statement checklist for non-randomized evaluations to enhance clarity and replicability of methods." ;
+  ex:hasProvenance ex:Study_005_Snip_M9 .
+
+ex:Study_005 ex:hasMethod
+  ex:Study_005_PrimaryOutcomeAnalysis_1 ,
+  ex:Study_005_StatisticalSoftware_1 ,
+  ex:Study_005_SamplingMethod_1 ,
+  ex:Study_005_MethodAssignUnits_1 ,
+  ex:Study_005_RecruitmentMethod_1 ,
+  ex:Study_005_DataCollectionMethod_1 ,
+  ex:Study_005_InterventionDeliveryMethod_1 ,
+  ex:Study_005_MissingDataHandling_1 ,
+  ex:Study_005_QualityEnhancingMethod_1 .
+
+ex:Study_005_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "The Chi-square test was employed to explore associations between variables, and the independent Student’s t-test was used to compare the intervention and control groups. The Kolmogorov–Smirnov test assessed the normality of the data distribution." .
+
+ex:Study_005_Snip_M2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Data analysis was performed using SPSS (Statistical Package for the Social Sciences) for Windows, version 20.0 (IBM Corp. Armonk, NY, USA)." .
+
+ex:Study_005_Snip_M3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Recruitment was based on a non-probabilistic consecutive sampling method, assigning individuals to the intervention group if they visited the oncology unit on even-numbered days and to the control group if they arrived on odd-numbered days." .
+
+ex:Study_005_Snip_M4 a ex:EvidenceSnippet ;
+  ex:evidenceText "assigning individuals to the intervention group if they visited the oncology unit on even-numbered days and to the control group if they arrived on odd-numbered days." .
+
+ex:Study_005_Snip_M5 a ex:EvidenceSnippet ;
+  ex:evidenceText "The recruitment process continued until the target sample size of 100 participants was reached, ultimately comprising 55 patients in the intervention group and 45 in the control group." .
+
+ex:Study_005_Snip_M6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Data collection occurred at two time points: before the start of the chemotherapy session (T0) and after the chemotherapy session (T1). At T0, socio-demographic characteristics, vital signs, and ESAS scores were collected from intervention and control group participants." .
+
+ex:Study_005_Snip_M7 a ex:EvidenceSnippet ;
+  ex:evidenceText "The intervention was a single session of immersive VR coinciding with the duration of scheduled chemotherapy treatment for participants in the intervention group." .
+
+ex:Study_005_Snip_M8 a ex:EvidenceSnippet ;
+  ex:evidenceText "53 patients from the intervention group and 45 from the comparison group were considered in the post-intervention analysis." .
+
+ex:Study_005_Snip_M9 a ex:EvidenceSnippet ;
+  ex:evidenceText "The study’s design and reporting were guided by the principles of the Transparent Reporting of Evaluations with Non-randomized Designs (TREND) Statement Checklist [62] to ensure the clarity and replicability of our methods (see Supplementary Materials)." .
+
+ex:Study_005
+  ex:hasOutcome ex:Study_005_Outcome1 ;
+  ex:hasAnalysis ex:Study_005_Analysis ;
+  ex:hasIntervention ex:Study_005_Intervention ;
+  ex:hasRecruitment ex:Study_005_Recruitment ;
+  ex:hasParticipants ex:Study_005_Participants ;
+  ex:hasSample ex:Study_005_Sample .
+
+ex:Study_005_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Differences between intervention and control groups in Edmonton Symptom Assessment Scale scores (pain, tiredness, nausea, depression, anxiety, drowsiness, appetite, well-being, shortness of breath) measured before and after chemotherapy."^^xsd:string ;
+  ex:hasPrimaryOutcome "Differences between intervention and control groups in vital signs (systolic and diastolic blood pressure, heart rate, respiratory rate, body temperature, oxygen saturation) measured before and after chemotherapy."^^xsd:string ;
+  ex:hasSecondaryOutcome "Perceived duration of the chemotherapy session in intervention and control groups."^^xsd:string ;
+  ex:hasSecondaryOutcome "Adherence to the immersive virtual reality intervention during chemotherapy."^^xsd:string ;
+  ex:hasSecondaryOutcome "Safety of the virtual reality intervention during chemotherapy, including monitoring for adverse events."^^xsd:string ;
+  ex:usesInstrument ex:Study_005_Instrument1 ,
+                   ex:Study_005_Instrument2 ,
+                   ex:Study_005_Instrument3 ,
+                   ex:Study_005_Instrument4 ,
+                   ex:Study_005_Instrument5 .
+
+ex:Study_005_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Edmonton Symptom Assessment Scale (ESAS)"^^xsd:string ;
+  ex:hasReliabilityMeasure "Italian version validated; translated instrument demonstrated strong reliability and validity."^^xsd:string .
+
+ex:Study_005_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Multi-parameter monitoring equipment for vital signs (systolic and diastolic blood pressure, heart rate, respiratory rate, body temperature, oxygen saturation)."^^xsd:string .
+
+ex:Study_005_Instrument3 a ex:Instrument ;
+  ex:instrumentName "Ad hoc self-report questionnaire for intervention-group virtual reality experience and perceived chemotherapy session duration."^^xsd:string .
+
+ex:Study_005_Instrument4 a ex:Instrument ;
+  ex:instrumentName "Single-item questionnaire for control-group perceived chemotherapy session duration."^^xsd:string .
+
+ex:Study_005_Instrument5 a ex:Instrument ;
+  ex:instrumentName "Structured checklist used by oncology nursing staff to record chemotherapy session start and end times, vital signs, and any adverse events during the virtual reality intervention."^^xsd:string .
+
+ex:Study_005_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient"^^xsd:string .
+
+ex:Study_005_Intervention a ex:Intervention ;
+  ex:hasContent "Single-session immersive virtual reality distraction during the first chemotherapy session using head-mounted displays with nature scenarios, ambient audio, and patient-controlled navigation."^^xsd:string ;
+  ex:hasExposureQuantity 1 ;
+  ex:hasUnitOfDelivery "individual patient"^^xsd:string ;
+  ex:hasSetting "Pneumological Oncology Unit, A.O. San Camillo-Forlanini Hospital, Rome, Italy."^^xsd:string ;
+  ex:hasInterventionDeliverer "Oncology nursing staff trained specifically for the study."^^xsd:string .
+
+ex:Study_005_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Pneumological Oncology Unit, A.O. San Camillo-Forlanini Hospital."^^xsd:string ;
+  ex:hasRecruitmentLocation "Rome, Italy."^^xsd:string .
+
+ex:Study_005_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Adults ≥18 years of either sex with any stage lung cancer, ECOG Performance Status ≤2, scheduled for their first chemotherapy session, proficient in Italian, willing to participate and able to provide informed consent; excluding patients receiving chemotherapy for palliative purposes, those with neurological, psychiatric or cognitive disorders, current use of analgesic, antipsychotic, sedative or psychoactive drugs, ECOG Performance Status >2, and visual or hearing impairments that could affect the virtual reality experience."^^xsd:string ;
+  ex:hasMinAge 49 ;
+  ex:hasMaxAge 81 ;
+  ex:hasAverageAge "67.3"^^xsd:decimal ;
+  ex:hasAgeSD "7.8"^^xsd:decimal .
+
+ex:Study_005_Sample a ex:Sample ;
+  ex:hasSampleSize 100 ;
+  ex:hasSampleDetermination "Target sample size of 100 lung cancer patients obtained through non-probabilistic consecutive sampling of eligible adults attending the oncology unit for their first chemotherapy session."^^xsd:string .

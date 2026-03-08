@@ -1,0 +1,161 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study and basic metadata
+ex:Study_019 a ex:Study ;
+  ex:hasStudyName "Effects of progressive relaxation on anxiety and quality of life in female students: A non-randomized controlled trial" ;
+  ex:hasDOI "10.1016/j.ctim.2011.06.002" ;
+  ex:hasPublisher "Elsevier Ltd." ;
+  ex:hasPublicationYear "2011"^^xsd:gYear ;
+  ex:hasPublicationMonth "--07"^^xsd:gMonth ;
+  ex:hasObjective "Assess the effects of relaxation techniques on anxiety and the quality of life of female dormitory students at Tehran University of Medical Sciences." ;
+  ex:hasStudyDesign "non-randomized controlled trial" ;
+  ex:hasAuthor ex:Study_019_Author1 , ex:Study_019_Author2 ;
+  ex:hasOutcome ex:Study_019_Outcome1 ;
+  ex:hasAnalysis ex:Study_019_Analysis1 ;
+  ex:hasIntervention ex:Study_019_Intervention1 ;
+  ex:hasParticipants ex:Study_019_Participants1 ;
+  ex:hasSample ex:Study_019_Sample1 ;
+  ex:hasRecruitment ex:Study_019_Recruitment1 ;
+  ex:hasMethod ex:Study_019_MethodToAssignUnits_1 ,
+            ex:Study_019_PrimaryOutcomeAnalysis_1 ,
+            ex:Study_019_AdditionalAnalysis_1 ,
+            ex:Study_019_StatisticalSoftware_1 ,
+            ex:Study_019_RecruitmentMethod_1 ,
+            ex:Study_019_SamplingMethod_1 ,
+            ex:Study_019_DataCollectionMethod_1 ,
+            ex:Study_019_InterventionDeliveryMethod_1 ,
+            ex:Study_019_QualityEnhancingMethod_1 .
+
+# Authors
+ex:Study_019_Author1 a ex:Author ;
+  ex:authorName "Nahid Dehghan-nayeri" .
+
+ex:Study_019_Author2 a ex:Author ;
+  ex:authorName "Mohsen Adib-Hajbaghery" .
+
+# Outcome and instruments
+ex:Study_019_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Anxiety score measured using the Farsi version of the Spielberger anxiety inventory." ;
+  ex:hasPrimaryOutcome "Quality of life scores (domain, overall, and total) measured using a modified Farsi version of the WHOQOL-100." ;
+  ex:usesInstrument ex:Study_019_Instrument1 , ex:Study_019_Instrument2 .
+
+ex:Study_019_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Spielberger anxiety inventory (Farsi version)" ;
+  ex:hasReliabilityMeasure "Cronbach’s alpha = 0.94 for overall anxiety score." .
+
+ex:Study_019_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Modified Farsi version of WHOQOL-100" ;
+  ex:hasReliabilityMeasure "Cronbach’s alpha = 0.95 for overall quality-of-life scores." .
+
+# Analysis
+ex:Study_019_Analysis1 a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+# Intervention
+ex:Study_019_Intervention1 a ex:Intervention ;
+  ex:hasContent "Relaxation training including simple relaxation, progressive muscular relaxation, and a combined technique, with instructions to practice relaxation 15–20 minutes daily for 8 weeks." ;
+  ex:hasDuration "PT30M"^^xsd:duration ;
+  ex:hasTimeSpan "P8W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "specialist in relaxation techniques" ;
+  ex:hasSetting "female dormitories of Tehran University of Medical Sciences" ;
+  ex:hasUnitOfDelivery "small groups of 5–8 students" ;
+  ex:hasActivitiesToIncreaseCompliance "Educational pamphlets and CD were provided; students received the researchers’ telephone number and were telephoned every two weeks to check compliance and problems." .
+
+# Participants
+ex:Study_019_Participants1 a ex:Participants ;
+  ex:hasEligibilityCriteria "Inclusion: female students living in a dormitory and agreeing to participate. Exclusion: under medical treatment for anxiety or depression, unwilling to participate or leaving the study, non-adherence to the educational program, or use of anxiolytics, antidepressants, acupressure or homeopathy during the study." .
+
+# Recruitment
+ex:Study_019_Recruitment1 a ex:Recruitment ;
+  ex:hasRecruitmentSetting "four female dormitories of Tehran University of Medical Sciences" ;
+  ex:hasRecruitmentLocation "Tehran, Iran" .
+
+# Sample
+ex:Study_019_Sample1 a ex:Sample ;
+  ex:hasSampleSize 200 ;
+  ex:hasSampleDetermination "Sample size was based on a pilot study of 20 nursing students whose anxiety scores decreased from 34.75±7.27 to 19.73±7.34 with relaxation; assuming zero change in controls, α = 0.05, β = 0.80 gave n = 197, and 200 students were recruited." .
+
+#################################################################
+# Method instances with provenance
+#################################################################
+
+# Method to assign units
+ex:Study_019_MethodToAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Four female dormitories were selected; two dormitories were randomly designated as intervention and two as control so that groups would not be in contact, and all inhabitants formed their respective groups." ;
+  ex:unitOfAssignment "dormitory" ;
+  ex:assignmentRestrictions "Dormitories were allocated so that intervention and control groups would not be in touch with each other." ;
+  ex:hasProvenance ex:Study_019_Snip1 .
+
+# Primary outcome analysis (ANCOVA)
+ex:Study_019_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Analysis of covariance (ANCOVA) was used to compare post-intervention anxiety and quality-of-life scores between groups, including baseline characteristics and parameters as covariates; p < 0.05 was considered significant." ;
+  ex:hasProvenance ex:Study_019_Snip2 .
+
+# Additional analyses (t-test, ANOVA, Chi-square, Fisher)
+ex:Study_019_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Independent t-tests compared baseline anxiety and QoL between groups; one-way ANOVA, Chi-square, and Fisher exact tests assessed group differences in demographic characteristics." ;
+  ex:hasProvenance ex:Study_019_Snip3 .
+
+# Statistical software
+ex:Study_019_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "Data analysis was performed using SPSS version 11.5." ;
+  ex:hasProvenance ex:Study_019_Snip4 .
+
+# Recruitment method
+ex:Study_019_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Female students living in four dormitories of Tehran University of Medical Sciences were enrolled, with inhabitants of two dormitories forming the intervention group and those of two dormitories forming the control group." ;
+  ex:hasProvenance ex:Study_019_Snip5 .
+
+# Sampling method
+ex:Study_019_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "The study sample consisted of 200 female students from four selected female dormitories at Tehran University of Medical Sciences, with 100 participants in the intervention group and 100 in the control group." ;
+  ex:hasProvenance ex:Study_019_Snip6 .
+
+# Data collection method
+ex:Study_019_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "A three-part self-administered questionnaire (demographics, Spielberger anxiety inventory, modified WHOQOL-100) was completed by both groups at baseline and again after approximately two months (8 weeks)." ;
+  ex:hasProvenance ex:Study_019_Snip7 .
+
+# Intervention delivery method
+ex:Study_019_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Relaxation training sessions were delivered in small groups of 5–8 students; an educational program covering simple, progressive muscular, and combined relaxation techniques was administered in each group by a specialist." ;
+  ex:hasProvenance ex:Study_019_Snip8 .
+
+# Quality-enhancing method (instrument translation and validation)
+ex:Study_019_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Spielberger anxiety inventory and WHOQOL-100 were translated into Farsi using standardized forward–backward translation; content validity was approved by 10 faculty members, and a 2-week test–retest with 10 nursing and medical students supported reliability." ;
+  ex:hasProvenance ex:Study_019_Snip9 .
+
+#################################################################
+# Evidence snippets
+#################################################################
+
+ex:Study_019_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "After choosing the four dormitories, (in the second half of the first month of educational semester) two were randomly designated for intervention and two for control. This way of group allocation allowed the two groups not to be in touch." .
+
+ex:Study_019_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Analysis of covariance (ANCOVA) was also used to include various subjects’ characteristics and baseline parameters as covariates, and to report adjusted group differences. A p-value of less than 0.05 was considered to be significant." .
+
+ex:Study_019_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Independent t-test was used to compare the groups’ baseline mean scores of anxiety and QoL. One-way ANOVA, Chi-square and Fisher exact test were used to evaluate the groups’ differences in demographic characteristics." .
+
+ex:Study_019_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Data analysis was performed by SPSS v11.5." .
+
+ex:Study_019_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "This is a non-randomized controlled trial study conducted on a sample of 200 students in four female dormitories of TUMS. The inhabitants of two dormitories were considered as intervention group and the second two ones as control group." .
+
+ex:Study_019_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "This is a non-randomized controlled trial study conducted on a sample of 200 students in four female dormitories of TUMS." .
+
+ex:Study_019_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "The Spielberger inventory and a modified version of WHO quality of life questionnaire were administered to both groups. Then the experimental group was taught to do the relaxation techniques for two months. A post-test conducted on both groups after two months." .
+
+ex:Study_019_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "The experimental group was then divided into small groups with 5—8 students in each. An educational program (simple relaxation, progressive muscular relaxation and combined technique) was administrated in each group. The educational sessions were delivered by a specialist." .
+
+ex:Study_019_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "The original versions of Spielberger inventory and WHOQOL-100 were translated into Farsi according to standardized guidelines. A native English speaker carried out back translation. Content validity was approved by 10 faculty members. The instruments were repeated in 10 students after two weeks for test–retest analysis." .

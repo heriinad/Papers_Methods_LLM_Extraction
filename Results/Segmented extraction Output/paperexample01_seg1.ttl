@@ -1,0 +1,34 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_01457 a ex:Study ;
+  ex:hasStudyName "The effects of cognitive behavioral therapy on health-related quality of life, anxiety, depression, illness perception, and in atrial fibrillation patients: a six-month longitudinal study" ;
+  ex:hasDOI "10.1186/s40359-023-01457-z" ;
+  ex:hasPublisher "BMC Psychology" ;
+  ex:hasPublicationYear "2023"^^xsd:gYear ;
+  ex:hasPublicationMonth "--12"^^xsd:gMonth ;
+  ex:hasStudyDesign "prospective, open, pseudo-randomized pretest–posttest study with 6-month follow-up" ;
+  ex:hasObjective "Examine the acute and post-acute efficacy and feasibility of cognitive behavioral therapy focused on anxiety symptoms in patients with paroxysmal atrial fibrillation, including 6-month outcomes for health-related quality of life and psychological distress." ;
+  ex:hasHypothesis "Cognitive behavioral therapy can correct patients’ distorted disease perception and increase their self-efficacy, leading them to focus less on symptoms and reduce avoidance behaviors." ;
+  ex:hasAuthor ex:Study_01457_Author1 ,
+              ex:Study_01457_Author2 ,
+              ex:Study_01457_Author3 ,
+              ex:Study_01457_Author4 ,
+              ex:Study_01457_Author5 .
+
+ex:Study_01457_Author1 a ex:Author ;
+  ex:authorName "Zheng Minjie" .
+
+ex:Study_01457_Author2 a ex:Author ;
+  ex:authorName "Xie Zhijuan" .
+
+ex:Study_01457_Author3 a ex:Author ;
+  ex:authorName "Shi Xinxin" .
+
+ex:Study_01457_Author4 a ex:Author ;
+  ex:authorName "Bai Xinzhu" .
+
+ex:Study_01457_Author5 a ex:Author ;
+  ex:authorName "Qu Shan" .

@@ -1,0 +1,183 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_01457 a ex:Study ;
+  ex:hasStudyName "The effects of cognitive behavioral therapy on health-related quality of life, anxiety, depression, illness perception, and in atrial fibrillation patients: a six-month longitudinal study" ;
+  ex:hasDOI "10.1186/s40359-023-01457-z" ;
+  ex:hasPublisher "BMC Psychology" ;
+  ex:hasPublicationYear "2023"^^xsd:gYear ;
+  ex:hasPublicationMonth "--12"^^xsd:gMonth ;
+  ex:hasStudyDesign "prospective, open, pseudo-randomized pretest–posttest study with 6-month follow-up" ;
+  ex:hasObjective "Examine the acute and post-acute efficacy and feasibility of cognitive behavioral therapy focused on anxiety symptoms in patients with paroxysmal atrial fibrillation, including 6-month outcomes for health-related quality of life and psychological distress." ;
+  ex:hasHypothesis "Cognitive behavioral therapy can correct patients’ distorted disease perception and increase their self-efficacy, leading them to focus less on symptoms and reduce avoidance behaviors." ;
+  ex:hasAuthor ex:Study_01457_Author1 ,
+              ex:Study_01457_Author2 ,
+              ex:Study_01457_Author3 ,
+              ex:Study_01457_Author4 ,
+              ex:Study_01457_Author5 .
+
+ex:Study_01457_Author1 a ex:Author ;
+  ex:authorName "Zheng Minjie" .
+
+ex:Study_01457_Author2 a ex:Author ;
+  ex:authorName "Xie Zhijuan" .
+
+ex:Study_01457_Author3 a ex:Author ;
+  ex:authorName "Shi Xinxin" .
+
+ex:Study_01457_Author4 a ex:Author ;
+  ex:authorName "Bai Xinzhu" .
+
+ex:Study_01457_Author5 a ex:Author ;
+  ex:authorName "Qu Shan" .
+
+ex:Study_01457 ex:hasMethod
+    ex:Study_01457_MethodAssignUnits_1 ,
+    ex:Study_01457_RecruitmentMethod_1 ,
+    ex:Study_01457_SamplingMethod_1 ,
+    ex:Study_01457_DataCollectionMethod_1 ,
+    ex:Study_01457_DataCollectionMethod_2 ,
+    ex:Study_01457_InterventionDeliveryMethod_1 ,
+    ex:Study_01457_PrimaryOutcomeAnalysis_1 ,
+    ex:Study_01457_AdditionalAnalysis_1 ,
+    ex:Study_01457_StatisticalSoftware_1 ,
+    ex:Study_01457_QualityEnhancingMethod_1 .
+
+ex:Study_01457_MethodAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Individual patients pseudo-randomly allocated to CBT or TAU according to enrollment period, with the first half of enrollees assigned to CBT and the second half to TAU." ;
+  ex:unitOfAssignment "individual patient" ;
+  ex:assignmentRestrictions "Assignment determined by order of enrollment (first vs second half of recruitment period)." ;
+  ex:hasProvenance ex:Study_01457_Snip_M1 .
+
+ex:Study_01457_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Participants recruited at a tertiary hospital cardiology and psychiatry department via cardiologist referrals and spontaneous responses to program flyers and posts." ;
+  ex:hasProvenance ex:Study_01457_Snip_M2 .
+
+ex:Study_01457_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Consecutive sampling of patients with paroxysmal atrial fibrillation, enrolling 102 consecutive patients." ;
+  ex:hasProvenance ex:Study_01457_Snip_M3 .
+
+ex:Study_01457_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Patient-reported HRQoL, anxiety, depression, AF symptoms and illness perception measured with SF-12, GAD-7, PHQ-9, AFSS and BIPQ scales." ;
+  ex:hasProvenance ex:Study_01457_Snip_M4 .
+
+ex:Study_01457_DataCollectionMethod_2 a ex:DataCollectionMethod ;
+  ex:hasDescription "Baseline socio-demographic information collected during a visit with administrative staff, with additional clinical data extracted from medical records." ;
+  ex:hasProvenance ex:Study_01457_Snip_M5 .
+
+ex:Study_01457_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "CBT delivered in ten weekly 60-minute sessions focusing on anxiety symptoms, with therapist-guided homework assignments over 10 weeks based on a cognitive-behavioral protocol." ;
+  ex:hasProvenance ex:Study_01457_Snip_M6 .
+
+ex:Study_01457_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Generalized Estimating Equations used to compare SF-12 HRQoL scores between CBT and TAU groups across three time points while adjusting for baseline covariates." ;
+  ex:hasProvenance ex:Study_01457_Snip_M7 .
+
+ex:Study_01457_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Baseline group differences analyzed with t tests for normally distributed continuous variables and chi-squared or Fisher's exact tests for categorical variables." ;
+  ex:hasProvenance ex:Study_01457_Snip_M8 .
+
+ex:Study_01457_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses performed using IBM SPSS Statistics version 26." ;
+  ex:hasProvenance ex:Study_01457_Snip_M9 .
+
+ex:Study_01457_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Study obtained ethics committee approval, written informed consent, retrospective ClinicalTrials.gov registration and followed the TREND checklist for nonrandomized interventions." ;
+  ex:hasProvenance ex:Study_01457_Snip_M10 .
+
+ex:Study_01457_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "We pseudo-randomized 102 enrolled patients with paroxysmal AF; in the first half of the enrollment period, all patients were assigned to the CBT group (n=51), whereas patients recruited in the second half comprised the Treatment as Usual (TAU) group (n=51)." .
+
+ex:Study_01457_Snip_M2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Potential participants were referred by a cardiologist, or presented spontaneously following our program flyers and post." .
+
+ex:Study_01457_Snip_M3 a ex:EvidenceSnippet ;
+  ex:evidenceText "A total of 102 consecutive patients diagnosed with paroxysmal AF were initially enrolled." .
+
+ex:Study_01457_Snip_M4 a ex:EvidenceSnippet ;
+  ex:evidenceText "We used the Patient Health Questionnaire-9 (PHQ-9) for assessing depressive symptoms, the Generalized Anxiety Disorder Questionnaire (GAD-7) for anxiety symptoms, the University of Toronto Atrial Fibrillation (AFSS) Symptom Subscale for AF symptoms, and the Brief Illness Perception Questionnaire (BIPQ) for evaluating illness perception." .
+
+ex:Study_01457_Snip_M5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Patients with PAF provided details on their age, sex, educational level, and employment status. The data collection was completed at a visit with administrative staff. Additionally, we extracted clinical data from medical records." .
+
+ex:Study_01457_Snip_M6 a ex:EvidenceSnippet ;
+  ex:evidenceText "The intervention group underwent Cognitive Behavioral Therapy (CBT) focused on anxiety symptoms in addition to their usual treatment. This included ten one-hour sessions over a 10-week period, with weekly homework assignments guided by a therapist." .
+
+ex:Study_01457_Snip_M7 a ex:EvidenceSnippet ;
+  ex:evidenceText "We evaluated the efficacy of CBT by examining the HRQoL score differences between the groups across three time points, taking into account baseline covariates, using Generalized Estimating Equations (GEE)." .
+
+ex:Study_01457_Snip_M8 a ex:EvidenceSnippet ;
+  ex:evidenceText "For baseline continuous variables withed a normal distribution, we used T tests to compare the CBT and TAU groups. We analyzed categorical data using the chi-squared test or Fisher's exact test." .
+
+ex:Study_01457_Snip_M9 a ex:EvidenceSnippet ;
+  ex:evidenceText "We employed IBM SPSS Statistics, version 26, for all analyses (IBM, Armonk, NY, USA)." .
+
+ex:Study_01457_Snip_M10 a ex:EvidenceSnippet ;
+  ex:evidenceText "Each participant provided written informed consent. This study, retrospectively registered with ClinicalTrials.gov (NCT05716828), obtained approval from the regional ethics review board of Peking University (2020PHB151), adhering to the TREND Statement checklist for nonrandomized interventions." .
+
+ex:Study_01457
+  ex:hasOutcome ex:Study_01457_Outcome1 ;
+  ex:hasAnalysis ex:Study_01457_Analysis ;
+  ex:hasIntervention ex:Study_01457_Intervention ;
+  ex:hasRecruitment ex:Study_01457_Recruitment ;
+  ex:hasParticipants ex:Study_01457_Participants ;
+  ex:hasSample ex:Study_01457_Sample .
+
+ex:Study_01457_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Change in health-related quality of life between CBT and TAU groups at 6-month follow-up, measured by the 12-item Short Form Health Survey (SF-12)." ;
+  ex:hasSecondaryOutcome "Changes in anxiety symptoms over time measured with the Generalized Anxiety Disorder Questionnaire (GAD-7)." ;
+  ex:hasSecondaryOutcome "Changes in depressive symptoms over time measured with the Patient Health Questionnaire-9 (PHQ-9)." ;
+  ex:hasSecondaryOutcome "Changes in atrial fibrillation symptom severity over time measured with the symptom component of the University of Toronto Atrial Fibrillation Severity Scale (AFSS)." ;
+  ex:hasSecondaryOutcome "Changes in illness perception over time measured with the Brief Illness Perception Questionnaire (BIPQ)." ;
+  ex:usesInstrument ex:Study_01457_Instrument1 ,
+                   ex:Study_01457_Instrument2 ,
+                   ex:Study_01457_Instrument3 ,
+                   ex:Study_01457_Instrument4 ,
+                   ex:Study_01457_Instrument5 .
+
+ex:Study_01457_Instrument1 a ex:Instrument ;
+  ex:instrumentName "12-item Short Form Health Survey (SF-12)" .
+
+ex:Study_01457_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Patient Health Questionnaire-9 (PHQ-9)" ;
+  ex:hasReliabilityMeasure "Chinese version: internal consistency Cronbach’s α = 0.82; 2-week test–retest reliability r = 0.76." .
+
+ex:Study_01457_Instrument3 a ex:Instrument ;
+  ex:instrumentName "Generalized Anxiety Disorder Questionnaire (GAD-7)" ;
+  ex:hasReliabilityMeasure "Internal consistency Cronbach’s α = 0.92; test–retest reliability intraclass correlation coefficient = 0.83." .
+
+ex:Study_01457_Instrument4 a ex:Instrument ;
+  ex:instrumentName "Brief Illness Perception Questionnaire (BIPQ)" ;
+  ex:hasReliabilityMeasure "Chinese version: Cronbach’s α = 0.77." .
+
+ex:Study_01457_Instrument5 a ex:Instrument ;
+  ex:instrumentName "University of Toronto Atrial Fibrillation Severity Scale (AFSS) symptom component" ;
+  ex:hasReliabilityMeasure "Internal consistency Cronbach’s α = 0.67 for health care usage, 0.94 for AF burden, and 0.72 for AF severity; 3‑month test–retest reliability r = 0.71, 0.75, and 0.64 respectively." .
+
+ex:Study_01457_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient" .
+
+ex:Study_01457_Intervention a ex:Intervention ;
+  ex:hasContent "Cognitive behavioral therapy focused on anxiety symptoms delivered in ten face-to-face sessions over 10 weeks, including psychoeducation about paroxysmal atrial fibrillation and CBT principles, self-awareness training, interoceptive and activity-based exposure, habitual reversal, cognitive restructuring, behavioral activation, anxiety management, relapse prevention, and review, supported by a patient handbook and weekly therapist-guided homework." ;
+  ex:hasExposureQuantity 10 ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasTimeSpan "P10W"^^xsd:duration ;
+  ex:hasActivitiesToIncreaseCompliance "Therapist-guided weekly homework assignments and telephone notification (approximately 10–15 minutes per person) before or during the course of treatment." ;
+  ex:hasUnitOfDelivery "individual (one-to-one) sessions" ;
+  ex:hasSetting "Face-to-face sessions conducted at the Department of Cardiology and Psychiatry of a comprehensive tertiary hospital in China." ;
+  ex:hasInterventionDeliverer "Two trained psychologists with at least two years of CBT clinical experience." .
+
+ex:Study_01457_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Department of Cardiology and Psychiatry at a comprehensive tertiary hospital." ;
+  ex:hasRecruitmentLocation "Peking University People’s Hospital, Beijing, China." .
+
+ex:Study_01457_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Inclusion: adults aged 18–75 years; atrial fibrillation diagnosed per 2020 ESC Guidelines, confirmed by 12-lead ECG and cardiologist examination; paroxysmal atrial fibrillation with spontaneous return to sinus rhythm within one week; ability to read and write Chinese. Exclusion: severe complications such as unstable coronary artery disease, severe systolic dysfunction with heart failure (ejection fraction ≤35%), recent thoracic surgery, terminal or malignant disease with 1‑year survival limitation, psychiatric conditions inhibiting participation, regular psychological therapy, participation in another study, or cognitive impairment impeding involvement." ;
+  ex:hasMinAge 18 ;
+  ex:hasMaxAge 75 .
+
+ex:Study_01457_Sample a ex:Sample ;
+  ex:hasSampleSize 90 ;
+  ex:hasSampleDetermination "Determined a required sample size of 60 patients to detect a significant difference in the primary HRQoL outcome between control and intervention groups; anticipating a 10% dropout rate, this was increased to 67 participants (34 per group), and 90 patients were ultimately enrolled and allocated (45 per group)." .

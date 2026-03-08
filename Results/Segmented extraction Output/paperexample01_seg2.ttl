@@ -1,0 +1,83 @@
+ex:Study_01457 ex:hasMethod
+    ex:Study_01457_MethodAssignUnits_1 ,
+    ex:Study_01457_RecruitmentMethod_1 ,
+    ex:Study_01457_SamplingMethod_1 ,
+    ex:Study_01457_DataCollectionMethod_1 ,
+    ex:Study_01457_DataCollectionMethod_2 ,
+    ex:Study_01457_InterventionDeliveryMethod_1 ,
+    ex:Study_01457_PrimaryOutcomeAnalysis_1 ,
+    ex:Study_01457_AdditionalAnalysis_1 ,
+    ex:Study_01457_StatisticalSoftware_1 ,
+    ex:Study_01457_QualityEnhancingMethod_1 .
+
+ex:Study_01457_MethodAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Individual patients pseudo-randomly allocated to CBT or TAU according to enrollment period, with the first half of enrollees assigned to CBT and the second half to TAU." ;
+  ex:unitOfAssignment "individual patient" ;
+  ex:assignmentRestrictions "Assignment determined by order of enrollment (first vs second half of recruitment period)." ;
+  ex:hasProvenance ex:Study_01457_Snip_M1 .
+
+ex:Study_01457_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Participants recruited at a tertiary hospital cardiology and psychiatry department via cardiologist referrals and spontaneous responses to program flyers and posts." ;
+  ex:hasProvenance ex:Study_01457_Snip_M2 .
+
+ex:Study_01457_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Consecutive sampling of patients with paroxysmal atrial fibrillation, enrolling 102 consecutive patients." ;
+  ex:hasProvenance ex:Study_01457_Snip_M3 .
+
+ex:Study_01457_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Patient-reported HRQoL, anxiety, depression, AF symptoms and illness perception measured with SF-12, GAD-7, PHQ-9, AFSS and BIPQ scales." ;
+  ex:hasProvenance ex:Study_01457_Snip_M4 .
+
+ex:Study_01457_DataCollectionMethod_2 a ex:DataCollectionMethod ;
+  ex:hasDescription "Baseline socio-demographic information collected during a visit with administrative staff, with additional clinical data extracted from medical records." ;
+  ex:hasProvenance ex:Study_01457_Snip_M5 .
+
+ex:Study_01457_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "CBT delivered in ten weekly 60-minute sessions focusing on anxiety symptoms, with therapist-guided homework assignments over 10 weeks based on a cognitive-behavioral protocol." ;
+  ex:hasProvenance ex:Study_01457_Snip_M6 .
+
+ex:Study_01457_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Generalized Estimating Equations used to compare SF-12 HRQoL scores between CBT and TAU groups across three time points while adjusting for baseline covariates." ;
+  ex:hasProvenance ex:Study_01457_Snip_M7 .
+
+ex:Study_01457_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Baseline group differences analyzed with t tests for normally distributed continuous variables and chi-squared or Fisher's exact tests for categorical variables." ;
+  ex:hasProvenance ex:Study_01457_Snip_M8 .
+
+ex:Study_01457_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses performed using IBM SPSS Statistics version 26." ;
+  ex:hasProvenance ex:Study_01457_Snip_M9 .
+
+ex:Study_01457_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Study obtained ethics committee approval, written informed consent, retrospective ClinicalTrials.gov registration and followed the TREND checklist for nonrandomized interventions." ;
+  ex:hasProvenance ex:Study_01457_Snip_M10 .
+
+ex:Study_01457_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "We pseudo-randomized 102 enrolled patients with paroxysmal AF; in the first half of the enrollment period, all patients were assigned to the CBT group (n=51), whereas patients recruited in the second half comprised the Treatment as Usual (TAU) group (n=51)." .
+
+ex:Study_01457_Snip_M2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Potential participants were referred by a cardiologist, or presented spontaneously following our program flyers and post." .
+
+ex:Study_01457_Snip_M3 a ex:EvidenceSnippet ;
+  ex:evidenceText "A total of 102 consecutive patients diagnosed with paroxysmal AF were initially enrolled." .
+
+ex:Study_01457_Snip_M4 a ex:EvidenceSnippet ;
+  ex:evidenceText "We used the Patient Health Questionnaire-9 (PHQ-9) for assessing depressive symptoms, the Generalized Anxiety Disorder Questionnaire (GAD-7) for anxiety symptoms, the University of Toronto Atrial Fibrillation (AFSS) Symptom Subscale for AF symptoms, and the Brief Illness Perception Questionnaire (BIPQ) for evaluating illness perception." .
+
+ex:Study_01457_Snip_M5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Patients with PAF provided details on their age, sex, educational level, and employment status. The data collection was completed at a visit with administrative staff. Additionally, we extracted clinical data from medical records." .
+
+ex:Study_01457_Snip_M6 a ex:EvidenceSnippet ;
+  ex:evidenceText "The intervention group underwent Cognitive Behavioral Therapy (CBT) focused on anxiety symptoms in addition to their usual treatment. This included ten one-hour sessions over a 10-week period, with weekly homework assignments guided by a therapist." .
+
+ex:Study_01457_Snip_M7 a ex:EvidenceSnippet ;
+  ex:evidenceText "We evaluated the efficacy of CBT by examining the HRQoL score differences between the groups across three time points, taking into account baseline covariates, using Generalized Estimating Equations (GEE)." .
+
+ex:Study_01457_Snip_M8 a ex:EvidenceSnippet ;
+  ex:evidenceText "For baseline continuous variables withed a normal distribution, we used T tests to compare the CBT and TAU groups. We analyzed categorical data using the chi-squared test or Fisher's exact test." .
+
+ex:Study_01457_Snip_M9 a ex:EvidenceSnippet ;
+  ex:evidenceText "We employed IBM SPSS Statistics, version 26, for all analyses (IBM, Armonk, NY, USA)." .
+
+ex:Study_01457_Snip_M10 a ex:EvidenceSnippet ;
+  ex:evidenceText "Each participant provided written informed consent. This study, retrospectively registered with ClinicalTrials.gov (NCT05716828), obtained approval from the regional ethics review board of Peking University (2020PHB151), adhering to the TREND Statement checklist for nonrandomized interventions." .

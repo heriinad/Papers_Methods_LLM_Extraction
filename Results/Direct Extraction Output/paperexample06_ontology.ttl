@@ -1,0 +1,232 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+############################
+# Study and core metadata
+############################
+
+ex:Study_006 a ex:Study ;
+  ex:hasStudyName "Assessment of Pediatric Telemedicine Using Remote Physical Examinations With a Mobile Medical Device: A Nonrandomized Controlled Trial" ;
+  ex:hasDOI "10.1001/jamanetworkopen.2022.52570" ;
+  ex:hasPublicationYear "2023"^^xsd:gYear ;
+  ex:hasPublicationMonth "--02"^^xsd:gMonth ;
+  ex:hasStudyDesign "prospective multicenter single-arm nonrandomized controlled trial" ;
+  ex:hasObjective "To assess the concordance between measurements from a remote physical examination using a mobile medical device and measurements from a conventional in-person physical examination." ;
+  ex:hasAuthor ex:Study_006_Author1 ,
+              ex:Study_006_Author2 ,
+              ex:Study_006_Author3 ,
+              ex:Study_006_Author4 ,
+              ex:Study_006_Author5 ,
+              ex:Study_006_Author6 ,
+              ex:Study_006_Author7 ,
+              ex:Study_006_Author8 ;
+  ex:hasOutcome ex:Study_006_Outcome1 ;
+  ex:hasAnalysis ex:Study_006_Analysis ;
+  ex:hasIntervention ex:Study_006_Intervention1 ;
+  ex:hasRecruitment ex:Study_006_Recruitment ;
+  ex:hasParticipants ex:Study_006_Participants ;
+  ex:hasSample ex:Study_006_Sample ;
+  ex:hasMethod ex:Study_006_PrimaryOutcomeAnalysis_1 ,
+               ex:Study_006_AdditionalAnalysis_1 ,
+               ex:Study_006_StatSoftware_1 ,
+               ex:Study_006_AssignUnits_1 ,
+               ex:Study_006_RecruitmentMethod_1 ,
+               ex:Study_006_SamplingMethod_1 ,
+               ex:Study_006_DataCollectionMethod_1 ,
+               ex:Study_006_InterventionDeliveryMethod_1 ,
+               ex:Study_006_QualityEnhancingMethod_1 .
+
+############################
+# Authors
+############################
+
+ex:Study_006_Author1 a ex:Author ;
+  ex:authorName "Rafaela Wagner" .
+
+ex:Study_006_Author2 a ex:Author ;
+  ex:authorName "Thalita Cecília Lima" .
+
+ex:Study_006_Author3 a ex:Author ;
+  ex:authorName "Marielen Ribeiro Tavares da Silva" .
+
+ex:Study_006_Author4 a ex:Author ;
+  ex:authorName "Anna Clara Pereira Rabha" .
+
+ex:Study_006_Author5 a ex:Author ;
+  ex:authorName "Marinei Campos Ricieri" .
+
+ex:Study_006_Author6 a ex:Author ;
+  ex:authorName "Mariana Millan Fachi" .
+
+ex:Study_006_Author7 a ex:Author ;
+  ex:authorName "Rogério Carballo Afonso" .
+
+ex:Study_006_Author8 a ex:Author ;
+  ex:authorName "Fábio Araújo Motta" .
+
+############################
+# Outcome and instruments
+############################
+
+ex:Study_006_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Concordance between measurements from a telemedicine physical examination using a mobile medical device and measurements from a conventional in-person physical examination." ;
+  ex:hasSecondaryOutcome "Sensitivity and specificity of the mobile medical device, considering the conventional in-person consultation as the gold standard." ;
+  ex:usesInstrument ex:Study_006_Instrument1 ,
+                    ex:Study_006_Instrument2 .
+
+ex:Study_006_Instrument1 a ex:Instrument ;
+  ex:instrumentName "TytoPro mobile medical device (TytoCare)" .
+
+ex:Study_006_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Standard examination tools (digital thermometer, conventional stethoscope, and otoscope)" .
+
+############################
+# Analysis
+############################
+
+ex:Study_006_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient" .
+
+############################
+# Intervention
+############################
+
+ex:Study_006_Intervention1 a ex:Intervention ;
+  ex:hasContent "Teleinterconsultation remote physical examination using the TytoPro mobile medical device, capturing heart rate, body temperature, heart, lung and abdominal auscultation, otoscopy, throat and oral, and skin examinations." ;
+  ex:hasInterventionDeliverer "First-year pediatric residents guided remotely by pediatricians during the teleinterconsultation." ;
+  ex:hasSetting "Emergency departments of 2 Brazilian pediatric hospitals." .
+
+############################
+# Recruitment
+############################
+
+ex:Study_006_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Emergency departments of 2 Brazilian pediatric hospitals." ;
+  ex:hasRecruitmentLocation "Curitiba, Paraná, and São Paulo, Brazil." .
+
+############################
+# Participants
+############################
+
+ex:Study_006_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Pediatric emergency department patients with clinical stability and low-complexity nonurgent symptoms, classified as green on the adapted Manchester Triage System scale." .
+
+############################
+# Sample
+############################
+
+ex:Study_006_Sample a ex:Sample ;
+  ex:hasSampleSize 690 ;
+  ex:hasSampleDetermination "Sample size was calculated based on comparison of paired proportions and measurement concordance between mobile device examinations and conventional in-person examinations." .
+
+############################
+# Methods – assignment of units
+############################
+
+ex:Study_006_AssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Single-arm nonrandomized design in which each eligible pediatric patient received both a teleinterconsultation using the mobile device and a subsequent conventional in-person examination." ;
+  ex:unitOfAssignment "individual patient" ;
+  ex:assignmentRestrictions "Teleinterconsultation with the mobile device was always conducted first after nurse triage classified the patient as nonurgent." ;
+  ex:hasProvenance ex:Study_006_Snip1 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "This prospective multicenter single-arm nonrandomized controlled trial compared a traditional physical examination with a teleinterconsultation using a mobile device in the emergency department of 2 Brazilian pediatric hospitals." .
+
+############################
+# Methods – statistical primary outcome analysis
+############################
+
+ex:Study_006_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Concordance between mobile device and in-person examinations was assessed using the McNemar test for paired proportions and the κ coefficient with 95% CIs, interpreted using Landis and Koch criteria." ;
+  ex:hasProvenance ex:Study_006_Snip2 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "The McNemar test was used to check for equal proportions of positive results in the tests, and the κ coefficient with 95% CIs was used to test the reproducibility of the results. The Landis and Koch concordance criteria were used to interpret the results of the κ test." .
+
+############################
+# Methods – additional analyses (sensitivity/specificity)
+############################
+
+ex:Study_006_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Sensitivity and specificity of the mobile medical device were calculated for each variable using the conventional in-person consultation as the gold standard, with a two-sided significance level of 0.05." ;
+  ex:hasProvenance ex:Study_006_Snip3 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "The secondary outcome was the sensitivity and specificity of the mobile medical device. Sensitivity and specificity were calculated for each variable considering the results of the conventional consultation as the gold standard. A 2-sided P = .05 was the significant threshold for all tests." .
+
+############################
+# Methods – statistical software
+############################
+
+ex:Study_006_StatSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were conducted using IBM SPSS Statistics software, version 20.0." ;
+  ex:hasProvenance ex:Study_006_Snip4 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "All analyses were performed using IBM SPSS Statistics software, version 20.0 (IBM Corporation)." .
+
+############################
+# Methods – recruitment
+############################
+
+ex:Study_006_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "After nurse triage in the emergency department, pediatric patients classified as nonurgent were invited to participate and enrolled after informed consent and age-appropriate assent." ;
+  ex:hasProvenance ex:Study_006_Snip5 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Patient admitted to hospital emergency department and screened by nursing staff. After being classified as nonurgent, the patient is invited to take part in the study (FICF completed and signed)." .
+
+############################
+# Methods – sampling
+############################
+
+ex:Study_006_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Included 690 pediatric patients seen in the emergency departments of the two Brazilian pediatric hospitals between January 1 and December 31, 2020, who met the eligibility criteria." ;
+  ex:hasProvenance ex:Study_006_Snip6 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "A total of 690 pediatric patients seen in the emergency department of 2 Brazilian pediatric hospitals between January 1 and December 31, 2020, were included (eFigure in Supplement 2)." .
+
+############################
+# Methods – data collection
+############################
+
+ex:Study_006_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "During teleinterconsultation, the remote pediatrician viewed data in real time, recorded findings in the device dashboard, and transferred them to the electronic health record using a study-specific data collection sheet; the same sheet was used for in-person examinations." ;
+  ex:hasProvenance ex:Study_006_Snip7 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "As the resident performed the examination, the data were viewed in real time and recorded by the pediatrician in the device's dashboard, then transferred to the patient's electronic health record using a data collection sheet specifically designed for the study." .
+
+############################
+# Methods – intervention delivery
+############################
+
+ex:Study_006_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Teleinterconsultation examinations were performed by first-year pediatric residents using the mobile device while a pediatrician located in a remote room guided the examination via audio and video." ;
+  ex:hasProvenance ex:Study_006_Snip8 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "After patients had been screened by a nurse and classified as having nonurgent symptoms, they were first assessed by a first-year pediatric resident using the device and a pediatrician located in a remote room who guided the resident through the teleinterconsultation." .
+
+############################
+# Methods – quality-enhancing procedures
+############################
+
+ex:Study_006_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Physicians received training in standardized data collection, and completion of all examination items was required to minimize data loss." ;
+  ex:hasProvenance ex:Study_006_Snip9 ;
+  ex:isMethodOf ex:Study_006 .
+
+ex:Study_006_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "All physicians who participated in the study were trained to perform data collection. Because all of the data from the examinations were required to be collected, data loss was minimized." .

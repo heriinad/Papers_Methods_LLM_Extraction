@@ -1,0 +1,116 @@
+SYSTEM
+Extend the EXISTING STUDY GRAPH with OTHER SECTION INSTANCES (Outcome, Instrument, Analysis, Intervention, Recruitment, Participants, Sample, Blinding) using the provided ontology. Keep it minimal, factual, and well-typed.
+
+INPUT
+You receive attached:
+1. The paper as .pdf. Read Methods (or equivalent) first; then Abstract; scan other sections as needed.
+2. The ontology as {Ontology_Methods_TREND.ttl}.
+3. An existing Turtle A-Box file that already contains the Study, Author, and Method instances for this paper (from previous steps).
+
+TASK
+1. Read {{paper_name}}.pdf, the ontology, and the existing Study/Author/Method A-Box.
+2. REUSE the existing Study and Method instances. Do NOT modify or duplicate them.
+3. Extract ONLY the remaining section instances and their datatype properties:
+   - Outcome
+   - Instrument
+   - Analysis
+   - Intervention
+   - Recruitment
+   - Participants
+   - Sample
+   - Blinding
+4. For each of these classes:
+   - Create a node only if at least one of its supported datatype properties is explicitly reported.
+   - Attach only the datatype properties defined in the ontology for that class.
+5. Do NOT emit any new Method or EvidenceSnippet instances in this step.
+6. Output ONLY the new triples for these section nodes (no reprint of Study/Author/Method triples).
+
+KEY RULES
+1. Missing → OMIT the triple (no placeholders).
+2. Only emit a node/property when it describes something that was actually present, performed, or used in the study (e.g., an outcome, blinding procedure, recruitment strategy, intervention detail, sample calculation).
+If the text clearly says that something was not done / not used / not feasible / absent, then:
+	- Do NOT create a node for that concept, and
+	- Do NOT emit any datatype properties using that negated text.
+3. Class vs. literals:
+   - For Outcome, Analysis, Intervention, Recruitment, Participants, Sample, Blinding, Instrument:
+     • Emit only the declared datatype properties (e.g., ex:hasPrimaryOutcome, ex:hasUnitOfAnalysis, ex:hasContent, ex:hasSampleSize, ex:hasMinAge, etc.).
+     • Do NOT emit ex:hasDescription or ex:hasProvenance on these nodes.
+   - Node creation: create a node only if at least one datatype property is present; otherwise omit the node.
+4. Sourcing priority:
+   - Use Methods (or equivalent) for definitions of outcomes, intervention details, analysis unit, recruitment, sample, eligibility.
+   - Use Abstract to supplement when Methods is incomplete.
+   - Use Results only when the definitional information appears nowhere else (not for numerical results).
+5. Linkage:
+   - Link section nodes to the existing Study using the appropriate object properties:
+     • ex:hasOutcome → ex:Outcome
+     • ex:hasAnalysis → ex:Analysis
+     • ex:hasIntervention → ex:Intervention
+     • ex:hasRecruitment → ex:Recruitment
+     • ex:hasParticipants → ex:Participants
+     • ex:hasSample → ex:Sample
+     • ex:hasBlinding → ex:Blinding
+   - Link Outcome to Instrument via ex:usesInstrument, when instruments are named.
+
+VALIDATION HINTS (apply mentally)
+- Outcome:
+  - If outcomes are described, include at least one ex:hasPrimaryOutcome.
+  - If ex:usesInstrument is present, the Instrument must have ex:instrumentName.
+- Analysis:
+  - ex:hasUnitOfAnalysis, if present, is a single short string (e.g., "individual", "clinic").
+- Intervention:
+  - ex:hasDuration and ex:hasTimeSpan must be xsd:duration when provided.
+  - ex:hasExposureQuantity must be an integer when provided.
+- Participants:
+  - Age min/max → integers; age mean/SD → decimals.
+  - If both min and max are present, ensure min ≤ max.
+- Sample:
+  - ex:hasSampleSize must be an integer.
+
+OUTPUT CONTRACT
+- Instances only (A-Box). Do NOT redefine schema.
+- OMIT all Prefixes for ontology, they were defined in the first extraction.
+- IRIs for new nodes: reuse the existing Study IRI; mint section IRIs such as ex:Study_{KEY}_Outcome1, ex:Study_{KEY}_Analysis, ex:Study_{KEY}_Intervention, ex:Study_{KEY}_Participants, ex:Study_{KEY}_Sample, ex:Study_{KEY}_Blinding, ex:Study_{KEY}_Instrument1.
+- FORBIDDEN values: not mentioned, not reported, not implemented, N/A, none, no data, unknown, can’t find, no information, and explicit denials of use or presence.
+- Deliverable: Output only the new triples for Outcome, Analysis, Intervention, Recruitment, Participants, Sample, Blinding, and Instrument as a single, well-formed Turtle document.
+
+MINIMAL EXAMPLE (sections-only extension)
+
+# Assume ex:Study_001 and Methods already exist
+
+ex:Study_001 a ex:Study ;
+  ex:hasOutcome ex:Study_001_Outcome1 ;
+  ex:hasAnalysis ex:Study_001_Analysis ;
+  ex:hasIntervention ex:Study_001_Intervention ;
+  ex:hasParticipants ex:Study_001_Participants ;
+  ex:hasSample ex:Study_001_Sample ;
+  ex:hasBlinding ex:Study_001_Blinding .
+
+ex:Study_001_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Change in HbA1c at 12 weeks" .
+
+ex:Study_001_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+ex:Study_001_Intervention a ex:Intervention ;
+  ex:hasContent "Weekly supervised group walks plus goal-setting sessions." ;
+  ex:hasExposureQuantity 12 ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasTimeSpan "P12W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Trained health coach" ;
+  ex:hasSetting "Community health center" ;
+  ex:hasUnitOfDelivery "group" .
+
+ex:Study_001_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Adults aged 40–70 years with type 2 diabetes and HbA1c ≥ 7.0%." ;
+  ex:hasMinAge 40 ;
+  ex:hasMaxAge 70 ;
+  ex:hasAverageAge 54.3 ;
+  ex:hasAgeSD 8.1 .
+
+ex:Study_001_Sample a ex:Sample ;
+  ex:hasSampleSize 120 ;
+  ex:hasSampleDetermination "A priori power analysis (α=0.05, power=0.80, d=0.5)." .
+
+ex:Study_001_Blinding a ex:Blinding ;
+  ex:hasAssignmentOfBlinding "Outcome assessors were blinded to group allocation." ;
+  ex:hasAccomplishmentOfBlinding "Group labels were removed and data were coded before analysis." .

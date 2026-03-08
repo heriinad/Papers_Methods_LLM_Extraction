@@ -1,0 +1,38 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_003 a ex:Study ;
+  ex:hasStudyName "Evaluation of the Effects of Skin-to-Skin Contact on Newborn Sucking, and Breastfeeding Abilities: A Quasi-Experimental Study Design" ;
+  ex:hasDOI "10.3390/nu14091846" ;
+  ex:hasPublisher "MDPI" ;
+  ex:hasPublicationYear "2022"^^xsd:gYear ;
+  ex:hasPublicationMonth "--04"^^xsd:gMonth ;
+  ex:hasStudyDesign "single-centre study using a quasi-experimental intervention design" ;
+  ex:hasObjective "Evaluate the impact of different skin-to-skin contact regimens on newborn breastfeeding outcomes in Taiwan." ;
+  ex:hasHypothesis "Immediate onset of SSC and longer duration may promote the later breastfeeding ability in neonates." ;
+  ex:hasAuthor ex:Study_003_Author1,
+               ex:Study_003_Author2,
+               ex:Study_003_Author3,
+               ex:Study_003_Author4,
+               ex:Study_003_Author5,
+               ex:Study_003_Author6 .
+
+ex:Study_003_Author1 a ex:Author ;
+  ex:authorName "Jia-Zhen Huang" .
+
+ex:Study_003_Author2 a ex:Author ;
+  ex:authorName "Chi-Nien Chen" .
+
+ex:Study_003_Author3 a ex:Author ;
+  ex:authorName "Chih-Ping Lee" .
+
+ex:Study_003_Author4 a ex:Author ;
+  ex:authorName "Chien-Huei Kao" .
+
+ex:Study_003_Author5 a ex:Author ;
+  ex:authorName "Heng-Cheng Hsu" .
+
+ex:Study_003_Author6 a ex:Author ;
+  ex:authorName "An-Kuo Chou" .

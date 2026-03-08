@@ -1,0 +1,67 @@
+ex:Study_002
+  ex:hasOutcome ex:Study_002_Outcome1 ;
+  ex:hasAnalysis ex:Study_002_Analysis ;
+  ex:hasIntervention ex:Study_002_Intervention ;
+  ex:hasRecruitment ex:Study_002_Recruitment ;
+  ex:hasParticipants ex:Study_002_Participants ;
+  ex:hasSample ex:Study_002_Sample .
+
+ex:Study_002_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Fasting plasma glucose, 2-hour post–75 g glucose (2-hour plasma glucose), and HbA1C levels in adults with prediabetes, measured at baseline, 6 and 12 months (primary assessment at 6 months)." ;
+  ex:hasSecondaryOutcome "Body weight" ;
+  ex:hasSecondaryOutcome "Body mass index (BMI)" ;
+  ex:hasSecondaryOutcome "Waist circumference" ;
+  ex:hasSecondaryOutcome "Total cholesterol" ;
+  ex:hasSecondaryOutcome "Triglyceride" ;
+  ex:hasSecondaryOutcome "Low-density lipoprotein (LDL) cholesterol" ;
+  ex:hasSecondaryOutcome "High-density lipoprotein (HDL) cholesterol" ;
+  ex:hasSecondaryOutcome "Systolic blood pressure" ;
+  ex:hasSecondaryOutcome "Diastolic blood pressure" ;
+  ex:hasSecondaryOutcome "Physical activity level (weekly MET-minutes)" ;
+  ex:hasSecondaryOutcome "Dietary energy intake" ;
+  ex:hasSecondaryOutcome "Health-related quality of life (HRQOL; SF-36 domains and PCS/MCS summary scores)" ;
+  ex:usesInstrument ex:Study_002_Instrument1 ,
+                   ex:Study_002_Instrument2 ,
+                   ex:Study_002_Instrument3 ,
+                   ex:Study_002_Instrument4 .
+
+ex:Study_002_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Dimension Clinical Chemistry System (Siemens) using the GLUC method for fasting and 2-hour post–75 g glucose assays" .
+
+ex:Study_002_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Bio-Rad D-10 Haemoglobin A1C program system using ion-exchange high performance liquid chromatography (HPLC)" .
+
+ex:Study_002_Instrument3 a ex:Instrument ;
+  ex:instrumentName "International Physical Activity Questionnaire (IPAQ), short form (Malay-language version)" .
+
+ex:Study_002_Instrument4 a ex:Instrument ;
+  ex:instrumentName "Short Form-36 (SF-36) health survey, bilingual Malaysian version" ;
+  ex:hasReliabilityMeasure "Malay SF-36 version validated in Malaysia; Cronbach alpha coefficients for all subscales exceeded 0.70." .
+
+ex:Study_002_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+ex:Study_002_Intervention a ex:Intervention ;
+  ex:hasContent "Community-based healthy lifestyle intervention program (Co-HELP) for adults with prediabetes, combining diet, physical activity and behaviour-modification education in 12 structured group sessions plus at least two individual counselling sessions over 12 months." ;
+  ex:hasExposureQuantity 12 ;
+  ex:hasDuration "PT90M"^^xsd:duration ;
+  ex:hasTimeSpan "P12M"^^xsd:duration ;
+  ex:hasUnitOfDelivery "group sessions (large groups of about 20 or smaller groups of 5–8 participants) plus individual counselling" ;
+  ex:hasSetting "Community halls and recreational parks within the intervention community" ;
+  ex:hasInterventionDeliverer "Trained community volunteers coordinated and facilitated sessions under researcher supervision; a dietician and researcher provided individual counselling." ;
+  ex:hasActivitiesToIncreaseCompliance "Participant self-monitoring diaries for weight, biochemical results, diet and physical activity; pedometers and group walking on a marked 6 km track with motivational banners; telephone calls and home visits for follow-up and for missed sessions; attendance monitoring by community volunteers; provision of educational hand-outs, pamphlets and booklets; pre- and post-tests after educational sessions." .
+
+ex:Study_002_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "General population recruitment via healthcare providers, community-hall and mosque presentations, community health fairs, and media announcements (radio, Malaysian Diabetes Association website, brochures, banners and posters)." ;
+  ex:hasRecruitmentLocation "Ampangan and Senawang suburban communities in Seremban, Negeri Sembilan, Malaysia." .
+
+ex:Study_002_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Adults aged 18–65 years living or working in the selected communities, able to read and understand Malay or English, with prediabetes defined as fasting blood glucose 5.6–6.9 mmol/L and/or 2-hour 75 g oral glucose tolerance test 7.8–11.0 mmol/L, BMI 23–39 kg/m2, and no contraindications to weight management or physical activity; exclusions included existing or newly diagnosed diabetes, participation in other weight management programs, use of herbal weight-loss medications, recent cardiovascular disease, advanced arthritis, uncontrolled hypertension, active cancers requiring treatment, pregnancy, and psychological or physical conditions that could interfere with participation." ;
+  ex:hasMinAge 18 ;
+  ex:hasMaxAge 65 ;
+  ex:hasAverageAge 52.7 ;
+  ex:hasAgeSD 7.6 .
+
+ex:Study_002_Sample a ex:Sample ;
+  ex:hasSampleSize 268 ;
+  ex:hasSampleDetermination "Sample size was based on PREDIAS trial results, targeting detection of 2.4 kg weight loss, 6.1 mg/dL fasting blood glucose change and 28.7 minutes/week change in physical activity with 80% power at α = 0.05; allowing for 30% dropout, 244 participants (122 per group) were required." .

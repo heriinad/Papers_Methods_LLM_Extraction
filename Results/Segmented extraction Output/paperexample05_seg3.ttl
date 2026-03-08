@@ -1,0 +1,60 @@
+ex:Study_005
+  ex:hasOutcome ex:Study_005_Outcome1 ;
+  ex:hasAnalysis ex:Study_005_Analysis ;
+  ex:hasIntervention ex:Study_005_Intervention ;
+  ex:hasRecruitment ex:Study_005_Recruitment ;
+  ex:hasParticipants ex:Study_005_Participants ;
+  ex:hasSample ex:Study_005_Sample .
+
+ex:Study_005_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Differences between intervention and control groups in Edmonton Symptom Assessment Scale scores (pain, tiredness, nausea, depression, anxiety, drowsiness, appetite, well-being, shortness of breath) measured before and after chemotherapy."^^xsd:string ;
+  ex:hasPrimaryOutcome "Differences between intervention and control groups in vital signs (systolic and diastolic blood pressure, heart rate, respiratory rate, body temperature, oxygen saturation) measured before and after chemotherapy."^^xsd:string ;
+  ex:hasSecondaryOutcome "Perceived duration of the chemotherapy session in intervention and control groups."^^xsd:string ;
+  ex:hasSecondaryOutcome "Adherence to the immersive virtual reality intervention during chemotherapy."^^xsd:string ;
+  ex:hasSecondaryOutcome "Safety of the virtual reality intervention during chemotherapy, including monitoring for adverse events."^^xsd:string ;
+  ex:usesInstrument ex:Study_005_Instrument1 ,
+                   ex:Study_005_Instrument2 ,
+                   ex:Study_005_Instrument3 ,
+                   ex:Study_005_Instrument4 ,
+                   ex:Study_005_Instrument5 .
+
+ex:Study_005_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Edmonton Symptom Assessment Scale (ESAS)"^^xsd:string ;
+  ex:hasReliabilityMeasure "Italian version validated; translated instrument demonstrated strong reliability and validity."^^xsd:string .
+
+ex:Study_005_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Multi-parameter monitoring equipment for vital signs (systolic and diastolic blood pressure, heart rate, respiratory rate, body temperature, oxygen saturation)."^^xsd:string .
+
+ex:Study_005_Instrument3 a ex:Instrument ;
+  ex:instrumentName "Ad hoc self-report questionnaire for intervention-group virtual reality experience and perceived chemotherapy session duration."^^xsd:string .
+
+ex:Study_005_Instrument4 a ex:Instrument ;
+  ex:instrumentName "Single-item questionnaire for control-group perceived chemotherapy session duration."^^xsd:string .
+
+ex:Study_005_Instrument5 a ex:Instrument ;
+  ex:instrumentName "Structured checklist used by oncology nursing staff to record chemotherapy session start and end times, vital signs, and any adverse events during the virtual reality intervention."^^xsd:string .
+
+ex:Study_005_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient"^^xsd:string .
+
+ex:Study_005_Intervention a ex:Intervention ;
+  ex:hasContent "Single-session immersive virtual reality distraction during the first chemotherapy session using head-mounted displays with nature scenarios, ambient audio, and patient-controlled navigation."^^xsd:string ;
+  ex:hasExposureQuantity 1 ;
+  ex:hasUnitOfDelivery "individual patient"^^xsd:string ;
+  ex:hasSetting "Pneumological Oncology Unit, A.O. San Camillo-Forlanini Hospital, Rome, Italy."^^xsd:string ;
+  ex:hasInterventionDeliverer "Oncology nursing staff trained specifically for the study."^^xsd:string .
+
+ex:Study_005_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Pneumological Oncology Unit, A.O. San Camillo-Forlanini Hospital."^^xsd:string ;
+  ex:hasRecruitmentLocation "Rome, Italy."^^xsd:string .
+
+ex:Study_005_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Adults ≥18 years of either sex with any stage lung cancer, ECOG Performance Status ≤2, scheduled for their first chemotherapy session, proficient in Italian, willing to participate and able to provide informed consent; excluding patients receiving chemotherapy for palliative purposes, those with neurological, psychiatric or cognitive disorders, current use of analgesic, antipsychotic, sedative or psychoactive drugs, ECOG Performance Status >2, and visual or hearing impairments that could affect the virtual reality experience."^^xsd:string ;
+  ex:hasMinAge 49 ;
+  ex:hasMaxAge 81 ;
+  ex:hasAverageAge "67.3"^^xsd:decimal ;
+  ex:hasAgeSD "7.8"^^xsd:decimal .
+
+ex:Study_005_Sample a ex:Sample ;
+  ex:hasSampleSize 100 ;
+  ex:hasSampleDetermination "Target sample size of 100 lung cancer patients obtained through non-probabilistic consecutive sampling of eligible adults attending the oncology unit for their first chemotherapy session."^^xsd:string .

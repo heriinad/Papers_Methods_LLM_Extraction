@@ -1,0 +1,227 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study and basic metadata
+#################################################################
+
+ex:Study_002 a ex:Study ;
+  ex:hasStudyName "The effects of cognitive behavioral therapy on health-related quality of life, anxiety, depression, illness perception, and in atrial fibrillation patients: a six-month longitudinal study" ;
+  ex:hasDOI "10.1186/s40359-023-01457-z" ;
+  ex:hasPublisher "BMC Psychology" ;
+  ex:hasPublicationYear "2023"^^xsd:gYear ;
+  ex:hasPublicationMonth "--12"^^xsd:gMonth ;
+  ex:hasObjective "Evaluate the long-term effectiveness of cognitive behavioral therapy in enhancing health-related quality of life and reducing psychological distress among patients with paroxysmal atrial fibrillation." ;
+  ex:hasHypothesis "Cognitive behavioral therapy would correct distorted illness perceptions and increase self-efficacy in atrial fibrillation patients, reducing symptom focus and avoidance behaviors." ;
+  ex:hasStudyDesign "Prospective, open, pseudo-randomized pretest–posttest study with 6-month follow-up." ;
+  ex:hasAuthor ex:Study_002_Author1 ,
+               ex:Study_002_Author2 ,
+               ex:Study_002_Author3 ,
+               ex:Study_002_Author4 ,
+               ex:Study_002_Author5 ;
+  ex:hasOutcome ex:Study_002_Outcome ;
+  ex:hasAnalysis ex:Study_002_Analysis ;
+  ex:hasIntervention ex:Study_002_Intervention ;
+  ex:hasRecruitment ex:Study_002_Recruitment ;
+  ex:hasParticipants ex:Study_002_Participants ;
+  ex:hasSample ex:Study_002_Sample ;
+  ex:hasMethod ex:Study_002_AssignmentMethod ,
+               ex:Study_002_PrimaryOutcomeAnalysis ,
+               ex:Study_002_SecondaryOutcomeAnalysis ,
+               ex:Study_002_StatSoftware ,
+               ex:Study_002_RecruitmentMethod ,
+               ex:Study_002_SamplingMethod ,
+               ex:Study_002_DataCollectionMethod ,
+               ex:Study_002_InterventionDeliveryMethod ,
+               ex:Study_002_BiasMinimizationMethod .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_002_Author1 a ex:Author ;
+  ex:authorName "Zheng Minjie" .
+
+ex:Study_002_Author2 a ex:Author ;
+  ex:authorName "Xie Zhijuan" .
+
+ex:Study_002_Author3 a ex:Author ;
+  ex:authorName "Shi Xinxin" .
+
+ex:Study_002_Author4 a ex:Author ;
+  ex:authorName "Bai Xinzhu" .
+
+ex:Study_002_Author5 a ex:Author ;
+  ex:authorName "Qu Shan" .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_002_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Inclusion: age 18–75 years; atrial fibrillation diagnosed per the 2020 ESC Guidelines, confirmed by 12-lead ECG and cardiologist examination; paroxysmal AF with spontaneous return to sinus rhythm within a week; ability to read and write Chinese. Exclusion: unstable coronary artery disease, severe systolic dysfunction with heart failure (ejection fraction ≤35%), recent thoracic surgery, terminal illness or malignancy with 1-year survival, psychiatric conditions inhibiting participation, regular psychological therapy, participation in another study, and cognitive impairment impeding involvement." ;
+  ex:hasMinAge 18 ;
+  ex:hasMaxAge 75 .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_002_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Department of Cardiology and Psychiatry, comprehensive tertiary hospital" ;
+  ex:hasRecruitmentLocation "Peking University People’s Hospital, Beijing, China" .
+
+#################################################################
+# Intervention
+#################################################################
+
+ex:Study_002_Intervention a ex:Intervention ;
+  ex:hasContent "Individual cognitive behavioral therapy focused on anxiety symptoms in addition to usual treatment, including psychoeducation about paroxysmal atrial fibrillation, self-awareness training, exposure exercises, habit reversal, cognitive restructuring, behavioral activation, anxiety management, relapse prevention, and review." ;
+  ex:hasExposureQuantity 10 ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasTimeSpan "P10W"^^xsd:duration ;
+  ex:hasActivitiesToIncreaseCompliance "Participant handbook with CBT outline plus weekly homework assignments to record AF-related sensations, emotions, thoughts, and behaviors." ;
+  ex:hasUnitOfDelivery "individual face-to-face sessions" ;
+  ex:hasSetting "Department of Cardiology and Psychiatry, tertiary hospital in China" ;
+  ex:hasInterventionDeliverer "Two trained psychologists with at least two years of CBT clinical experience." .
+
+#################################################################
+# Outcome and Instruments
+#################################################################
+
+ex:Study_002_Outcome a ex:Outcome ;
+  ex:hasPrimaryOutcome "Change in health-related quality of life (SF-12 physical and mental component scores) between CBT and treatment-as-usual groups at 6-month follow-up." ;
+  ex:hasSecondaryOutcome "Change in depressive symptoms measured by the Patient Health Questionnaire-9 (PHQ-9)." ;
+  ex:hasSecondaryOutcome "Change in anxiety symptoms measured by the Generalized Anxiety Disorder-7 (GAD-7)." ;
+  ex:hasSecondaryOutcome "Change in atrial fibrillation symptom severity measured by the University of Toronto Atrial Fibrillation Severity Scale (AFSS) symptom subscale." ;
+  ex:hasSecondaryOutcome "Change in illness perception measured by the Brief Illness Perception Questionnaire (BIPQ)." ;
+  ex:usesInstrument ex:Study_002_Instrument_SF12 ,
+                   ex:Study_002_Instrument_PHQ9 ,
+                   ex:Study_002_Instrument_GAD7 ,
+                   ex:Study_002_Instrument_AFSS ,
+                   ex:Study_002_Instrument_BIPQ .
+
+# Instruments
+
+ex:Study_002_Instrument_SF12 a ex:Instrument ;
+  ex:instrumentName "12-item Short Form Health Survey (SF-12)" .
+
+ex:Study_002_Instrument_PHQ9 a ex:Instrument ;
+  ex:instrumentName "Patient Health Questionnaire-9 (PHQ-9)" ;
+  ex:hasReliabilityMeasure "Chinese version: internal consistency Cronbach’s α = 0.82; 2-week test–retest reliability = 0.76." .
+
+ex:Study_002_Instrument_GAD7 a ex:Instrument ;
+  ex:instrumentName "Generalized Anxiety Disorder-7 (GAD-7)" ;
+  ex:hasReliabilityMeasure "Internal consistency Cronbach’s α = 0.92; test–retest reliability intraclass correlation = 0.83." .
+
+ex:Study_002_Instrument_BIPQ a ex:Instrument ;
+  ex:instrumentName "Brief Illness Perception Questionnaire (BIPQ)" ;
+  ex:hasReliabilityMeasure "Chinese version Cronbach’s α = 0.77." .
+
+ex:Study_002_Instrument_AFSS a ex:Instrument ;
+  ex:instrumentName "University of Toronto Atrial Fibrillation Severity Scale (AFSS) – Symptom Subscale" ;
+  ex:hasReliabilityMeasure "Cronbach’s α = 0.67 for health care usage, 0.94 for AF burden, 0.72 for AF severity; 3‑month test–retest reliability r = 0.71, 0.75, and 0.64 respectively." .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_002_Sample a ex:Sample ;
+  ex:hasSampleSize 90 ;
+  ex:hasSampleDetermination "Sample size calculation targeted 60 participants to detect a significant difference in HRQoL between control and intervention groups; assuming a 10% dropout rate, the required sample was adjusted to 67 (34 per group)." .
+
+#################################################################
+# Analysis
+#################################################################
+
+ex:Study_002_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+#################################################################
+# Method instances with provenance
+#################################################################
+
+# Method to assign units (pseudo-randomization)
+
+ex:Study_002_AssignmentMethod a ex:MethodToAssignUnits ;
+  ex:hasDescription "Non-random assignment by enrollment period: consecutively enrolled individuals in the first half were allocated to CBT and those in the second half to treatment as usual." ;
+  ex:unitOfAssignment "individual" ;
+  ex:assignmentRestrictions "Assignment was determined by whether participants were recruited in the first or second half of the enrollment period." ;
+  ex:hasProvenance ex:Study_002_Snip1 .
+
+ex:Study_002_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "We pseudo-randomized 102 enrolled patients with paroxysmal AF; in the first half of the enrollment period, all patients were assigned to the CBT group, whereas patients recruited in the second half comprised the Treatment as Usual (TAU) group." .
+
+# Primary outcome analysis (HRQoL)
+
+ex:Study_002_PrimaryOutcomeAnalysis a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Generalized estimating equation models compared SF-12 physical and mental component scores between CBT and TAU across three time points, accounting for baseline covariates." ;
+  ex:hasProvenance ex:Study_002_Snip2 .
+
+ex:Study_002_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "We evaluated the efficacy of CBT by examining the HRQoL score differences between the groups across three time points, taking into account baseline covariates, using Generalized Estimating Equations (GEE)." .
+
+# Additional analyses (secondary outcomes)
+
+ex:Study_002_SecondaryOutcomeAnalysis a ex:AdditionalAnalysis ;
+  ex:hasDescription "GEE models were applied to GAD-7, PHQ-9, BIPQ, AFSS scores and individual BIPQ items to estimate time and group effects on secondary outcomes." ;
+  ex:hasProvenance ex:Study_002_Snip3 .
+
+ex:Study_002_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Secondary outcomes included emotional symptom changes, AF symptom alterations, and shifts in illness perception. We explored the effectiveness of CBT using Generalized Estimating Equations (GEE)." .
+
+# Statistical software
+
+ex:Study_002_StatSoftware a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were conducted using IBM SPSS Statistics version 26." ;
+  ex:hasProvenance ex:Study_002_Snip4 .
+
+ex:Study_002_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "We employed IBM SPSS Statistics, version 26, for all analyses (IBM, Armonk, NY, USA)." .
+
+# Recruitment method
+
+ex:Study_002_RecruitmentMethod a ex:RecruitmentMethod ;
+  ex:hasDescription "Participants were recruited through cardiologist referrals and self-referral in response to program flyers and posts." ;
+  ex:hasProvenance ex:Study_002_Snip5 .
+
+ex:Study_002_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Potential participants were referred by a cardiologist, or presented spontaneously following our program flyers and post." .
+
+# Sampling method
+
+ex:Study_002_SamplingMethod a ex:SamplingMethod ;
+  ex:hasDescription "Consecutive patients with paroxysmal atrial fibrillation were enrolled before allocation to CBT or treatment as usual." ;
+  ex:hasProvenance ex:Study_002_Snip6 .
+
+ex:Study_002_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Employing a prospective, open design with pseudo-randomization, this study encompassed pre-tests, post-treatment evaluations, and a 6-month follow-up. A total of 102 consecutive patients diagnosed with paroxysmal AF were initially enrolled." .
+
+# Data collection method
+
+ex:Study_002_DataCollectionMethod a ex:DataCollectionMethod ;
+  ex:hasDescription "Self-report questionnaires assessing HRQoL, mood, AF symptoms, and illness perception were administered at pre-treatment, post-treatment, and 6-month follow-up; sociodemographic data were collected in-person and clinical data extracted from medical records." ;
+  ex:hasProvenance ex:Study_002_Snip7 .
+
+ex:Study_002_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "These assessments were conducted at pre-treatment, post-treatment, and at the 6-month follow-up mark. Patients with PAF provided details on their age, sex, educational level, and employment status… Additionally, we extracted clinical data from medical records." .
+
+# Intervention delivery method
+
+ex:Study_002_InterventionDeliveryMethod a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Ten weekly 60-minute individual CBT sessions were delivered face-to-face by two trained psychologists, with a participant handbook and weekly therapist-guided homework." ;
+  ex:hasProvenance ex:Study_002_Snip8 .
+
+ex:Study_002_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "The intervention group underwent Cognitive Behavioral Therapy (CBT)… ten one-hour sessions over a 10-week period, with weekly homework assignments guided by a therapist… Therapy was delivered face-to-face by two trained psychologists with at least two years of CBT clinical experience." .
+
+# Bias minimization method (covariate adjustment)
+
+ex:Study_002_BiasMinimizationMethod a ex:BiasMinimizationMethod ;
+  ex:hasDescription "GEE models adjusted for baseline age, gender, education, monthly income, employment status, and initial SF-12 MCS scores to control for baseline differences between CBT and TAU groups." ;
+  ex:hasProvenance ex:Study_002_Snip9 .
+
+ex:Study_002_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "After adjusting for baseline covariates such as age, gender, education, monthly income, employment status and the initial SF-12 MCS scores, the generalized estimating equation indicated a significant increase over time in both SF-12 PCS and SF-12 MCS." .

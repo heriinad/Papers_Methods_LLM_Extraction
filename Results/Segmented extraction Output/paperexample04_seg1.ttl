@@ -1,0 +1,50 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_004 a ex:Study ;
+  ex:hasStudyName "Using Mobile Technology to Provide Personalized Reminiscence for People Living With Dementia and Their Carers: Appraisal of Outcomes From a Quasi-Experimental Study" ;
+  ex:hasDOI "10.2196/mental.9684" ;
+  ex:hasPMID "30206053" ;
+  ex:hasPublisher "JMIR Mental Health" ;
+  ex:hasPublicationYear "2018"^^xsd:gYear ;
+  ex:hasPublicationMonth "--09"^^xsd:gMonth ;
+  ex:hasStudyDesign "feasibility study incorporating a quasi-experimental design" ;
+  ex:hasObjective "Measure the effect of technology-enabled reminiscence on mutuality, quality of the carer-patient relationship, and subjective well-being among people living with dementia and their family carers." ;
+  ex:hasAuthor ex:Study_004_Author1,
+              ex:Study_004_Author2,
+              ex:Study_004_Author3,
+              ex:Study_004_Author4,
+              ex:Study_004_Author5,
+              ex:Study_004_Author6,
+              ex:Study_004_Author7,
+              ex:Study_004_Author8,
+              ex:Study_004_Author9 .
+
+ex:Study_004_Author1 a ex:Author ;
+  ex:authorName "Elizabeth A Laird" .
+
+ex:Study_004_Author2 a ex:Author ;
+  ex:authorName "Assumpta Ryan" .
+
+ex:Study_004_Author3 a ex:Author ;
+  ex:authorName "Claire McCauley" .
+
+ex:Study_004_Author4 a ex:Author ;
+  ex:authorName "Raymond B Bond" .
+
+ex:Study_004_Author5 a ex:Author ;
+  ex:authorName "Maurice D Mulvenna" .
+
+ex:Study_004_Author6 a ex:Author ;
+  ex:authorName "Kevin J Curran" .
+
+ex:Study_004_Author7 a ex:Author ;
+  ex:authorName "Brendan Bunting" .
+
+ex:Study_004_Author8 a ex:Author ;
+  ex:authorName "Finola Ferry" .
+
+ex:Study_004_Author9 a ex:Author ;
+  ex:authorName "Aideen Gibson" .

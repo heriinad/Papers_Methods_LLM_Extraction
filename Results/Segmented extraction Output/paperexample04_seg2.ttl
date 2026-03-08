@@ -1,0 +1,110 @@
+ex:Study_004 hasMethod
+    ex:Study_004_RecruitmentMethod_1 ,
+    ex:Study_004_SamplingMethod_1 ,
+    ex:Study_004_DataCollectionMethod_1 ,
+    ex:Study_004_DataCollectionMethod_2 ,
+    ex:Study_004_InterventionDeliveryMethod_1 ,
+    ex:Study_004_StatisticalSoftware_1 ,
+    ex:Study_004_PrimaryOutcomeAnalysis_1 ,
+    ex:Study_004_AdditionalAnalysis_1 ,
+    ex:Study_004_AdditionalAnalysis_2 ,
+    ex:Study_004_MissingDataHandling_1 ,
+    ex:Study_004_QualityEnhancingMethod_1 ,
+    ex:Study_004_BiasMinimizationMethod_1 .
+
+ex:Study_004_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Recruitment of 30 caregiving dyads via the trust’s community mental health team for older people and cognitive rehabilitation team within a UK health and social care trust." ;
+  ex:hasProvenance ex:Study_004_Snip_M1 .
+
+ex:Study_004_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Purposive sampling of 30 caregiving dyads (30 people living with dementia and 30 family carers) for this feasibility study." ;
+  ex:hasProvenance ex:Study_004_Snip_M2 .
+
+ex:Study_004_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Repeated-measures collection of Mutuality, QCPR and WHO-5 questionnaire data at baseline, week 13 midpoint, and week 19 endpoint." ;
+  ex:hasProvenance ex:Study_004_Snip_M3 .
+
+ex:Study_004_DataCollectionMethod_2 a ex:DataCollectionMethod ;
+  ex:hasDescription "Automatic logging by the InspireD app of entry, admin, reminiscing, EMA question and exit events, with usage data sent securely for analysis." ;
+  ex:hasProvenance ex:Study_004_Snip_M4 .
+
+ex:Study_004_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Home-based delivery of five reminiscence training and three IT training sessions using a tablet with the InspireD app, followed by 12 weeks of app-based reminiscing three days per week with booklet and phone support." ;
+  ex:hasProvenance ex:Study_004_Snip_M5 .
+
+ex:Study_004_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All data were analyzed in IBM SPSS version 23 using anonymized identification codes." ;
+  ex:hasProvenance ex:Study_004_Snip_M6 .
+
+ex:Study_004_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Primary outcomes were analyzed using paired t tests for changes between time-points and mixed between-within repeated measures ANOVA with time and dyad role factors." ;
+  ex:hasProvenance ex:Study_004_Snip_M7 .
+
+ex:Study_004_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Chi-square tests for nominal variables, independent t tests for baseline comparisons of Mutuality, QCPR and WHO-5 by dyad role and gender, and correlation analyses among continuous variables." ;
+  ex:hasProvenance ex:Study_004_Snip_M8 .
+
+ex:Study_004_AdditionalAnalysis_2 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Linear mixed model for two-way repeated measures ANOVA used to estimate power and required sample size for a future randomized controlled trial based on mutuality outcomes." ;
+  ex:hasProvenance ex:Study_004_Snip_M9 .
+
+ex:Study_004_MissingDataHandling_1 a ex:MissingDataHandling ;
+  ex:hasDescription "Missing outcome data were examined and handled under an intention-to-treat approach using expectation-maximization imputation." ;
+  ex:hasProvenance ex:Study_004_Snip_M10 .
+
+ex:Study_004_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Study reporting followed the TREND statement for evaluations with nonrandomized designs to enhance transparency and quality." ;
+  ex:hasProvenance ex:Study_004_Snip_M11 .
+
+ex:Study_004_BiasMinimizationMethod_1 a ex:BiasMinimizationMethod ;
+  ex:hasDescription "Inclusion and exclusion criteria for people with dementia and carers were specified to reduce recruitment bias in enrolling caregiving dyads." ;
+  ex:hasProvenance ex:Study_004_Snip_M12 .
+
+
+ex:Study_004_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Recruitment was facilitated by the trust’s community mental health team for older people and through the trust’s cognitive rehabilitation team as engagement with the latter was indicative of a diagnosis of early to moderate dementia." ;
+  ex:pageNumber 4 .
+
+ex:Study_004_Snip_M2 a ex:EvidenceSnippet ;
+  ex:evidenceText "A purposive sampling strategy was used to recruit 30 caregiving dyads (30 persons living with dementia and 30 carers)." ;
+  ex:pageNumber 4 .
+
+ex:Study_004_Snip_M3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Data were collected at baseline, midpoint, and intervention close. Table 1 outlines the intervention activities and data collection time-points." ;
+  ex:pageNumber 4 .
+
+ex:Study_004_Snip_M4 a ex:EvidenceSnippet ;
+  ex:evidenceText "The InspireD app incorporates a logging facility for 5 canonical events. These are entry (logging in), admin (adding a photo, deleting an audio, etc), reminiscing (viewing a video, viewing a photo, etc), ecological momentary assessment (EMA) questions, and exit (logging out)." ;
+  ex:pageNumber 3 .
+
+ex:Study_004_Snip_M5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Participating dyads were provided with a new touch screen tablet device that hosted the novel InspireD reminiscence app. A package of 5 reminiscence training sessions influenced by evidence-informed guidelines [40,41] was delivered by a reminiscence trainer employed by the Reminiscence Network Northern Ireland." ;
+  ex:pageNumber 5 .
+
+ex:Study_004_Snip_M6 a ex:EvidenceSnippet ;
+  ex:evidenceText "All data were uploaded to IBM SPSS version 23 [54] using unique anonymized identification codes by the research assistant." ;
+  ex:pageNumber 5 .
+
+ex:Study_004_Snip_M7 a ex:EvidenceSnippet ;
+  ex:evidenceText "Paired t tests were performed to investigate the differences in scores across 2 time-points. Furthermore, we performed within and between repeated measures analysis of variance (ANOVA) to investigate the impact of the intervention over time." ;
+  ex:pageNumber 5 .
+
+ex:Study_004_Snip_M8 a ex:EvidenceSnippet ;
+  ex:evidenceText "We performed chi-square tests for analysis of nominal variables and independent ttests to compare measurement scores in Mutuality, QCPR, and WHO-5 across the dyad relationship (people living with dementia and their carers) and across gender at baseline; chi-square tests were not performed when numbers in categories were less than 5." ;
+  ex:pageNumber 5 .
+
+ex:Study_004_Snip_M9 a ex:EvidenceSnippet ;
+  ex:evidenceText "A linear mixed model for a 2-way repeated measures ANOVA (fixed effects) was used to analyze the data. The between effect was dyad role, that is, participants living with dementia versus carers." ;
+  ex:pageNumber 8 .
+
+ex:Study_004_Snip_M10 a ex:EvidenceSnippet ;
+  ex:evidenceText "On an intention-to-treat basis [55,56], missing data for Mutuality, QCPR, and WHO-5 were managed using the expectation-maximization imputation approach." ;
+  ex:pageNumber 5 .
+
+ex:Study_004_Snip_M11 a ex:EvidenceSnippet ;
+  ex:evidenceText "As a measure of quality, the reporting of this study adheres to the Transparent Reporting of Evaluations with Nonrandomized Designs (TREND) statement [42]." ;
+  ex:pageNumber 4 .
+
+ex:Study_004_Snip_M12 a ex:EvidenceSnippet ;
+  ex:evidenceText "Inclusion and exclusion criteria were developed to minimize the potential for bias in the recruitment process." ;
+  ex:pageNumber 4 .

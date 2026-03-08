@@ -1,0 +1,539 @@
+@prefix ex:   <http://example.com/ontology#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+#################################################################
+# Ontology header
+#################################################################
+
+ex:StudyOntology a owl:Ontology ;
+  rdfs:label "Ontology for extracting methods and metadata from non-randomized / quasi-experimental studies. "@en ;
+  rdfs:comment "Ontology is based on TREND checklist for reporting methodological data."@en .
+
+#################################################################
+# Core class Study
+#################################################################
+
+ex:Study a owl:Class ;
+  rdfs:label "Study"@en ;
+  rdfs:comment "A single empirical study described in the source article. Attach bibliographic IDs (DOI/PMID), aim/design, and links to section nodes (Analysis, Outcome, Intervention, Recruitment, Participants, Sample, Blinding). Prefer evidence from Methods section (or equivalent, e.g., Methodology / Materials and Methods); Abstract acceptable when Methods is missing."@en .
+
+# Author class for modeling each author as separate person
+
+ex:Author a owl:Class ;
+  rdfs:label "Author"@en ;
+  rdfs:comment "A person listed as an author of the study/article. Keep one Author node per person."@en .
+
+#################################################################
+# Main classes according to topics in TREND checklist
+#################################################################
+
+ex:Participants a owl:Class ;
+  rdfs:label "Participants"@en ;
+  rdfs:comment "Participants characteristics and eligibility criteria (inclusion/exclusion). Include age range, mean/SD when explicitly reported. Do not compute values; extract only what is stated."@en .
+
+ex:Recruitment a owl:Class ;
+  rdfs:label "Recruitment"@en ;
+  rdfs:comment "Recruitment context and process used to enroll participants. Include setting/location and recruitment/sampling approaches (as method instances). Usually found under Participants/Recruitment in Methods."@en .
+
+ex:Intervention a owl:Class ;
+  rdfs:label "Intervention"@en ;
+  rdfs:comment "Intervention content, dose, timing, and delivery context. Include session duration (xsd:duration), overall time span (xsd:duration), exposure quantity (integer), deliverer, setting, and adherence activities if stated."@en .
+
+ex:Outcome a owl:Class ;
+  rdfs:label "Outcome"@en ;
+  rdfs:comment "Outcome definitions and measurements used in the study. Provide brief text for primary and optional secondary outcomes; link instruments if specified. Prefer Methods for canonical definitions."@en .
+
+# Dedicated instrument class for modelling individual instruments
+ex:Instrument a owl:Class ;
+  rdfs:label "Instrument"@en ;
+  rdfs:comment "Measurement instrument used to collect outcome data (test, survey, device). Record the instrument name and reliability/validity metrics when reported."@en .
+
+ex:Sample a owl:Class ;
+  rdfs:label "Sample"@en ;
+  rdfs:comment "Sample size and how it was determined (e.g., power analysis, convenience). Include interim analyses/stopping rules if described."@en .
+
+ex:Blinding a owl:Class ;
+  rdfs:label "Blinding"@en ;
+  rdfs:comment "Blinding procedures undertaken in the study, if any (who was blinded, how it was accomplished). If not reported, omit; do not write placeholders."@en .
+
+ex:Analysis a owl:Class ;
+  rdfs:label "Analysis"@en ;
+  rdfs:comment "The study’s analysis section. Capture the unit of analysis (e.g., individual/clinic)."@en .
+
+#################################################################
+# Methods: superclass and families
+#################################################################
+
+ex:Method a owl:Class ;
+  rdfs:label "Method (generic)"@en ;
+  rdfs:comment "Superclass for per-study method instances. Create study-specific instances (e.g., ex:Study_001_PrimaryOutcomeAnalysis) and attach ex:hasDescription and ex:hasProvenance. Subclasses inherit these patterns."@en .
+
+ex:StatisticalMethod a owl:Class ;
+  rdfs:subClassOf ex:Method ;
+  rdfs:label "Statistical Method"@en ;
+  rdfs:comment "Grouping class for statistical method instances used in analysis (e.g., primary model, additional analyses, handling of missing data, software)."@en .
+
+ex:OtherMethod a owl:Class ;
+  rdfs:subClassOf ex:Method ;
+  rdfs:label "Other Method"@en ;
+  rdfs:comment "Grouping class for additional methods outside statistics and assignment (e.g., recruitment, sampling, data collection, intervention delivery, quality-enhancing procedures, variance accounting, bias minimization)."@en .
+
+# Assignment method
+
+ex:MethodToAssignUnits a owl:Class ;
+  rdfs:subClassOf ex:Method ;
+  rdfs:label "Method to Assign Units"@en ;
+  rdfs:comment "Non-random assignment approach as used in the study (e.g., 'before–after with matched controls', 'PSM 1:1, caliper=0.2 SD'). Include key qualifiers in ex:hasDescription; use ex:unitOfAssignment and ex:assignmentRestrictions for structured add-ons."@en .
+
+# Concrete statistical method types
+
+ex:PrimaryOutcomeAnalysis a owl:Class ;
+  rdfs:subClassOf ex:StatisticalMethod ;
+  rdfs:label "Primary Outcome Analysis"@en ;
+  rdfs:comment "Statistical approach used to test the primary outcome(s). Example: “Mixed-effects linear model with random intercept for clinic; adjusted for age, sex, baseline.” Keep concise; prefer Methods."@en .
+
+ex:AdditionalAnalysis a owl:Class ;
+  rdfs:subClassOf ex:StatisticalMethod ;
+  rdfs:label "Additional Analysis"@en ;
+  rdfs:comment "Secondary/sensitivity/ancillary analyses. Example: “ANCOVA sensitivity analysis adjusting for baseline outcome; per-protocol analysis.” Create separate instances for distinct analyses."@en .
+
+ex:MissingDataHandling a owl:Class ;
+  rdfs:subClassOf ex:StatisticalMethod ;
+  rdfs:label "Missing Data Handling"@en ;
+  rdfs:comment "Approach to missing data. Example: “Multiple imputation by chained equations (m=20)” or “Complete case analysis.” Extract only if explicitly stated."@en .
+
+ex:StatisticalSoftware a owl:Class ;
+  rdfs:subClassOf ex:StatisticalMethod ;
+  rdfs:label "Statistical Software"@en ;
+  rdfs:comment "Software/platform used for analysis. Example: “R 4.3.0”, “Stata 17”. Record as a method instance when explicitly mentioned."@en .
+
+# Other method types
+
+ex:RecruitmentMethod a owl:Class ;
+  rdfs:subClassOf ex:OtherMethod ;
+  rdfs:label "Recruitment Method"@en ;
+  rdfs:comment "How participants were recruited. Example: “Clinic physician referrals during routine visits”, “Online advertisement.”"@en .
+
+ex:SamplingMethod a owl:Class ;
+  rdfs:subClassOf ex:OtherMethod ;
+  rdfs:label "Sampling Method"@en ;
+  rdfs:comment "Sampling approach. Example: “Convenience sample from two outpatient clinics,” “Stratified sampling by school.”"@en .
+
+ex:DataCollectionMethod a owl:Class ;
+  rdfs:subClassOf ex:OtherMethod ;
+  rdfs:label "Data Collection Method"@en ;
+  rdfs:comment "How data were collected. Example: “Self-administered online questionnaires,” “Wearable accelerometer for 7 days.”"@en .
+
+ex:InterventionDeliveryMethod a owl:Class ;
+  rdfs:subClassOf ex:OtherMethod ;
+  rdfs:label "Intervention Delivery Method"@en ;
+  rdfs:comment "How the intervention was delivered. Example: “Weekly in-person group sessions led by a trained coach,” “Telehealth video calls.”"@en .
+
+ex:QualityEnhancingMethod a owl:Class ;
+  rdfs:subClassOf ex:OtherMethod ;
+  rdfs:label "Quality-Enhancing Method"@en ;
+  rdfs:comment "Approaches to improve internal validity/quality. Example: “Robust (clustered) standard errors,” “Pre-registration adherence checks.”"@en .
+
+ex:MethodsToAccountVariance a owl:Class ;
+  rdfs:subClassOf ex:OtherMethod ;
+  rdfs:label "Methods to Account Variance"@en ;
+  rdfs:comment "Approaches to address clustering/correlation. Example: “Cluster-robust SEs,” “Multilevel model with random intercepts.”"@en .
+
+ex:BiasMinimizationMethod a owl:Class ;
+  rdfs:subClassOf ex:OtherMethod ;
+  rdfs:label "Bias Minimization Method"@en ;
+  rdfs:comment "Procedures to reduce selection/confounding bias (e.g., propensity score matching/weighting, trimming). Keep a concise study-specific description and provenance."@en .
+
+#################################################################
+# Object properties (structure & links)
+#################################################################
+
+ex:hasAuthor a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Author ;
+  rdfs:label "has author"@en ;
+  rdfs:comment "Link from Study to an Author node. Create one triple per author."@en .
+
+ex:hasMethod a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Method ;
+  rdfs:label "has method"@en ;
+  rdfs:comment "Attach any per-study method instance (Statistical, Other, or MethodToAssignUnits) to the Study. Use multiple triples for multiple methods. Each method instance should carry ex:hasDescription and ex:hasProvenance."@en .
+
+ex:isMethodOf a owl:ObjectProperty ;
+  owl:inverseOf ex:hasMethod ;
+  rdfs:label "is method of"@en ;
+  rdfs:comment "Inverse of ex:hasMethod. Enables navigation from a Method instance to its Study."@en .
+
+ex:hasAnalysis a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Analysis ;
+  rdfs:label "has analysis"@en ;
+  rdfs:comment "Link Study to Analysis node that represents the smallest unit is being analysed"@en .
+
+ex:hasRecruitment a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Recruitment ;
+  rdfs:label "has recruitment"@en ;
+  rdfs:comment "Link Study to Recruitment node that holds context (setting/location) and associated recruitment/sampling method instances."@en .
+
+ex:hasOutcome a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Outcome ;
+  rdfs:label "has outcome"@en ;
+  rdfs:comment "Link Study to Outcome node that carries primary/secondary outcome definitions and instrument links."@en .
+
+ex:hasIntervention a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Intervention ;
+  rdfs:label "has intervention"@en ;
+  rdfs:comment "Link Study to Intervention node that captures content, dose, delivery, and adherence activities."@en .
+
+ex:hasBlinding a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Blinding ;
+  rdfs:label "has blinding"@en ;
+  rdfs:comment "Link Study to Blinding node describing who was blinded and how."@en .
+
+ex:hasParticipants a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Participants ;
+  rdfs:label "has participants"@en ;
+  rdfs:comment "Link Study to Participants node that records eligibility and age statistics when provided."@en .
+
+ex:hasSample a owl:ObjectProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  ex:Sample ;
+  rdfs:label "has sample"@en ;
+  rdfs:comment "Link Study to Sample node that records sample size, determination approach, and interim analysis rules if present."@en .
+
+ex:usesInstrument a owl:ObjectProperty ;
+  rdfs:domain ex:Outcome ;
+  rdfs:range  ex:Instrument ;
+  rdfs:label "uses instrument"@en ;
+  rdfs:comment "Link Outcome to Instrument used to measure the outcome. Use one triple per instrument if multiple are reported."@en .
+
+# Provenance linkage
+
+ex:hasProvenance a owl:ObjectProperty ;
+  rdfs:domain owl:Thing ;
+  rdfs:range  ex:EvidenceSnippet ;
+  rdfs:label "has provenance"@en ;
+  rdfs:comment "Link only Method instances (subclasses of ex:Method) to an EvidenceSnippet that stores the supporting quote."@en .
+
+#################################################################
+# Datatype properties (bibliographic & study design)
+#################################################################
+
+ex:hasStudyName a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Study Title"@en ;
+  rdfs:comment "Full study/article title as a string. Extract from title page/metadata. Example: “Community walking program to reduce HbA1c: a quasi-experimental study.”"@en .
+
+ex:hasDOI a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:string ;
+  rdfs:label "DOI"@en ;
+  rdfs:comment "Digital Object Identifier as a normalized string (no URL). Example: “10.1000/j.jebo.2025.00123”. Prefer DOI when available; may coexist with PMID."@en .
+
+ex:hasPMID a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:string ;
+  rdfs:label "PMID"@en ;
+  rdfs:comment "PubMed identifier as a plain string. Example: “39284756”. Provide when present."@en .
+
+ex:hasPublisher a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Publisher"@en ;
+  rdfs:comment "Publisher/imprint as a string. Example: “Elsevier”, “PLOS”, “Springer Nature”."@en .
+
+ex:hasPublicationYear a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:gYear ;
+  rdfs:label "Publication Year"@en ;
+  rdfs:comment "Year component as xsd:gYear. Example: “2024”^^xsd:gYear. Only extract if explicitly available (do not infer from citation year if ambiguous)."@en .
+
+ex:hasPublicationMonth a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:gMonth ;
+  rdfs:label "Publication Month"@en ;
+  rdfs:comment "Month component as xsd:gMonth. Example: “--05”^^xsd:gMonth for May. Use only if the month is stated or unambiguous in metadata."@en .
+
+ex:hasObjective a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Objective"@en ;
+  rdfs:comment "High-level objective/aim of the study. Short, factual phrase. Example: “Evaluate effect of a walking program on HbA1c at 12 weeks.”"@en .
+
+ex:hasHypothesis a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Hypothesis"@en ;
+  rdfs:comment "Stated hypothesis if present. Example: “The intervention will reduce HbA1c by ≥0.5% compared with usual care.”"@en .
+
+ex:hasStudyDesign a owl:DatatypeProperty ;
+  rdfs:domain ex:Study ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Study Design"@en ;
+  rdfs:comment "Design label as stated by the authors. When possible, normalize to a common label (e.g., non-randomized, quasi-experimental, before–after, pretest–posttest, interrupted time series, difference-in-differences). If none fits cleanly, use the article’s exact phrase. Do not invent categories; omit if not reported."@en .
+
+#################################################################
+# Datatype properties (Author)
+#################################################################
+
+ex:authorName a owl:DatatypeProperty ;
+  rdfs:domain ex:Author ;
+  rdfs:range  xsd:string ;
+  rdfs:label "author name"@en ;
+  rdfs:comment "Full author name as it appears in the paper. Example: \"Jane Q. Smith\"."@en .
+
+#################################################################
+# Datatype properties (Intervention)
+#################################################################
+
+ex:hasContent a owl:DatatypeProperty ;
+  rdfs:domain ex:Intervention ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Intervention Content"@en ;
+  rdfs:comment "Short description of intervention activities/materials. Example: “12 supervised group walks and goal-setting.”"@en .
+
+ex:hasExposureQuantity a owl:DatatypeProperty ;
+  rdfs:domain ex:Intervention ;
+  rdfs:range  xsd:integer ;
+  rdfs:label "Exposure Quantity"@en ;
+  rdfs:comment "Number of sessions/exposures as integer. Example: 12. Only extract if explicitly stated."@en .
+
+ex:hasDuration a owl:DatatypeProperty ;
+  rdfs:domain ex:Intervention ;
+  rdfs:range  xsd:duration ;
+  rdfs:label "Session Duration"@en ;
+  rdfs:comment "Per-session duration in xsd:duration. Example: “PT60M”^^xsd:duration (60 minutes). Prefer explicit durations in Methods."@en .
+
+ex:hasActivitiesToIncreaseCompliance a owl:DatatypeProperty ;
+  rdfs:domain ex:Intervention ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Adherence Activities"@en ;
+  rdfs:comment "Activities to improve adherence/compliance. Example: “SMS reminders”, “Attendance tracking and feedback.”"@en .
+
+ex:hasUnitOfDelivery a owl:DatatypeProperty ;
+  rdfs:domain ex:Intervention ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Unit of Delivery"@en ;
+  rdfs:comment "Unit to which the intervention is delivered (e.g., group, class, clinic). Example: “group sessions.”"@en .
+
+ex:hasSetting a owl:DatatypeProperty ;
+  rdfs:domain ex:Intervention ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Setting"@en ;
+  rdfs:comment "Delivery setting/location. Example: “Outpatient diabetes clinic”, “Community center”, “Online.”"@en .
+
+ex:hasTimeSpan a owl:DatatypeProperty ;
+  rdfs:domain ex:Intervention ;
+  rdfs:range  xsd:duration ;
+  rdfs:label "Overall Time Span"@en ;
+  rdfs:comment "Overall intervention length as xsd:duration. Example: “P12W”^^xsd:duration for 12 weeks."@en .
+
+ex:hasInterventionDeliverer a owl:DatatypeProperty ;
+  rdfs:domain ex:Intervention ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Intervention Deliverer"@en ;
+  rdfs:comment "Who delivered the intervention. Example: “Trained health coach”, “Physical therapist”, “Teacher.”"@en .
+
+#################################################################
+# Datatype properties (Analysis)
+#################################################################
+
+ex:hasUnitOfAnalysis a owl:DatatypeProperty ;
+  rdfs:domain ex:Analysis ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Unit of Analysis"@en ;
+  rdfs:comment "Unit used in statistical analysis (not assignment): e.g., individual, class, clinic, community. Example: “individual”. If ambiguous, prefer a short label and provide the exact phrase in ex:evidenceText on the provenance node."@en .
+
+#################################################################
+# Datatype properties (Recruitment)
+#################################################################
+
+ex:hasRecruitmentSetting a owl:DatatypeProperty ;
+  rdfs:domain ex:Recruitment ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Recruitment Setting"@en ;
+  rdfs:comment "Where recruitment occurred. Example: “Hospital outpatient clinics”, “District public schools”."@en .
+
+ex:hasRecruitmentLocation a owl:DatatypeProperty ;
+  rdfs:domain ex:Recruitment ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Recruitment Location"@en ;
+  rdfs:comment "Geographical/organizational location for recruitment. Example: “Vienna, Austria”."@en .
+
+#################################################################
+# Datatype properties (Outcome & Instrument)
+#################################################################
+
+ex:hasPrimaryOutcome a owl:DatatypeProperty ;
+  rdfs:domain ex:Outcome ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Primary Outcome"@en ;
+  rdfs:comment "Brief definition of the primary outcome as stated. Example: “Change in HbA1c at 12 weeks.” Keep concise; do not add results here."@en .
+
+ex:hasSecondaryOutcome a owl:DatatypeProperty ;
+  rdfs:domain ex:Outcome ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Secondary Outcome"@en ;
+  rdfs:comment "Brief definition(s) of secondary outcomes if stated. Emit separate triples for distinct secondary outcomes."@en .
+
+ex:instrumentName a owl:DatatypeProperty ;
+  rdfs:domain ex:Instrument ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Instrument Name"@en ;
+  rdfs:comment "Name of the measurement instrument. Example: “Yale Physical Activity Survey (YPAS)” or a device model name."@en .
+
+ex:hasReliabilityMeasure a owl:DatatypeProperty ;
+  rdfs:domain ex:Instrument ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Reliability/Validity Measure"@en ;
+  rdfs:comment "Reported psychometric/statistical quality metric. Example: “Cronbach’s α = 0.86”, “ICC = 0.78”."@en .
+
+#################################################################
+# Datatype properties (Blinding)
+#################################################################
+
+ex:hasAccomplishmentOfBlinding a owl:DatatypeProperty ;
+  rdfs:domain ex:Blinding ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Accomplishment of Blinding"@en ;
+  rdfs:comment "How blinding was achieved or evaluated, if reported."@en .
+
+ex:hasAssignmentOfBlinding a owl:DatatypeProperty ;
+  rdfs:domain ex:Blinding ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Assignment of Blinding"@en ;
+  rdfs:comment "Who was blinded (e.g., participants, assessors) and at what stage, if reported."@en .
+
+#################################################################
+# Datatype properties (Participants)
+#################################################################
+
+ex:hasMinAge a owl:DatatypeProperty ;
+  rdfs:domain ex:Participants ;
+  rdfs:range  xsd:integer ;
+  rdfs:label "Minimum Age (years)"@en ;
+  rdfs:comment "Minimum participant age as integer (years). Example: 18."@en .
+
+ex:hasMaxAge a owl:DatatypeProperty ;
+  rdfs:domain ex:Participants ;
+  rdfs:range  xsd:integer ;
+  rdfs:label "Maximum Age (years)"@en ;
+  rdfs:comment "Maximum participant age as integer (years). Example: 70."@en .
+
+ex:hasAverageAge a owl:DatatypeProperty ;
+  rdfs:domain ex:Participants ;
+  rdfs:range  xsd:decimal ;
+  rdfs:label "Average Age (years)"@en ;
+  rdfs:comment "Mean participant age as decimal in years. Example: 54.3. Extract only if explicitly reported."@en .
+
+ex:hasAgeSD a owl:DatatypeProperty ;
+  rdfs:domain ex:Participants ;
+  rdfs:range  xsd:decimal ;
+  rdfs:label "Age Standard Deviation (years)"@en ;
+  rdfs:comment "Standard deviation of age as decimal in years. Example: 8.1. Extract only if explicitly reported."@en .
+
+ex:hasEligibilityCriteria a owl:DatatypeProperty ;
+  rdfs:domain ex:Participants ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Eligibility Criteria"@en ;
+  rdfs:comment "Inclusion/exclusion criteria as stated. Example: “Adults aged 40–70 with T2D; HbA1c ≥ 7.0%.”"@en .
+
+#################################################################
+# Datatype properties (Sample)
+#################################################################
+
+ex:hasSampleSize a owl:DatatypeProperty ;
+  rdfs:domain ex:Sample ;
+  rdfs:range  xsd:integer ;
+  rdfs:label "Sample Size"@en ;
+  rdfs:comment "Total analyzed sample size as integer. Example: 268. Prefer Methods/Results."@en .
+
+ex:hasSampleDetermination a owl:DatatypeProperty ;
+  rdfs:domain ex:Sample ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Sample Size Determination"@en ;
+  rdfs:comment "How sample size was determined. Example: “A priori power analysis (α=0.05, power=0.80, effect size d=0.4).”"@en .
+
+ex:hasExplanationInterimAnalyses a owl:DatatypeProperty ;
+  rdfs:domain ex:Sample ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Interim Analyses / Stopping Rule"@en ;
+  rdfs:comment "Explanation of interim analyses and stopping rule, if any. Omit if not reported."@en .
+
+#################################################################
+# Datatype properties (Methods - shared)
+#################################################################
+
+ex:hasDescription a owl:DatatypeProperty ;
+  rdfs:domain ex:Method ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Method description"@en ;
+  rdfs:comment "Concise summary of how this method was applied in the study. Keep it brief and factual; include key qualifiers (e.g., model terms, matching caliper, weighting approach)."@en .
+
+# Properties specific to MethodToAssignUnits
+
+ex:unitOfAssignment a owl:DatatypeProperty ;
+  rdfs:domain ex:MethodToAssignUnits ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Unit of Assignment"@en ;
+  rdfs:comment "What entity was assigned to conditions: e.g., 'individual', 'classroom', 'clinic', 'school', 'community'. Prefer a short label; keep exact phrasing in evidence."@en .
+
+ex:assignmentRestrictions a owl:DatatypeProperty ;
+  rdfs:domain ex:MethodToAssignUnits ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Restrictions"@en ;
+  rdfs:comment "Brief description of any assignment constraints (e.g., 'block by clinic', 'PSM caliper=0.2 SD', 'stratified by grade')."@en .
+
+#################################################################
+# Provenance (datatype properties)
+#################################################################
+
+ex:evidenceText a owl:DatatypeProperty ;
+  rdfs:subPropertyOf prov:value ;
+  rdfs:domain ex:EvidenceSnippet ;
+  rdfs:range  xsd:string ;
+  rdfs:label "Evidence Text (verbatim snippet)"@en ;
+  rdfs:comment "Short verbatim quote supporting a method description. Attach to an EvidenceSnippet that is linked from a Method via ex:hasProvenance. Keep concise (≤ ~300 chars) and well-typed."@en .
+
+ex:pageNumber a owl:DatatypeProperty ;
+  rdfs:domain ex:EvidenceSnippet ;
+  rdfs:range  xsd:integer ;
+  rdfs:label "Page Number"@en ;
+  rdfs:comment "Optional page index (integer) where the evidence snippet appears in the source document. Example: 5. If unknown, omit this property."@en .
+
+#################################################################
+# PROV-O adoption
+#################################################################
+
+ex:EvidenceSnippet a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Evidence Snippet"@en ;
+  rdfs:comment "A minimal provenance entity carrying a verbatim snippet and optional page index for a method description. Attach directly to a Method instance via ex:hasProvenance."@en ;
+     rdfs:subClassOf
+       [ a owl:Restriction ;
+         owl:onProperty     ex:pageNumber ;
+         owl:maxCardinality "1"^^xsd:nonNegativeInteger
+       ] .
+
+#################################################################
+# Axioms - disjointness
+#################################################################
+
+# Disjointness for method families
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:StatisticalMethod ex:OtherMethod ex:MethodToAssignUnits ) .
+
+# Disjointness for core section classes
+[] a owl:AllDisjointClasses ;
+   owl:members ( ex:Analysis ex:Recruitment ex:Outcome ex:Intervention ex:Blinding ex:Participants ex:Sample ex:Instrument ) .

@@ -1,0 +1,193 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study and basic metadata
+ex:Study_009 a ex:Study ;
+  ex:hasStudyName "Effect of nutrition education intervention on nutrition knowledge, attitude, and diet quality among school-going adolescents: a quasi-experimental study" ;
+  ex:hasDOI "10.1186/s40795-024-00850-0" ;
+  ex:hasPublisher "BMC Nutrition" ;
+  ex:hasPublicationYear "2024"^^xsd:gYear ;
+  ex:hasPublicationMonth "--02"^^xsd:gMonth ;
+  ex:hasStudyDesign "school-based quasi-experimental study" ;
+  ex:hasObjective "Assess the effect of a school-based nutrition education intervention on nutrition knowledge, attitude, and diet quality among school-going adolescents in private schools in Nepal." ;
+  ex:hasAuthor ex:Study_009_Author1 ,
+               ex:Study_009_Author2 ,
+               ex:Study_009_Author3 ,
+               ex:Study_009_Author4 ,
+               ex:Study_009_Author5 ,
+               ex:Study_009_Author6 ;
+  ex:hasOutcome ex:Study_009_Outcome1 ;
+  ex:hasAnalysis ex:Study_009_Analysis ;
+  ex:hasIntervention ex:Study_009_Intervention ;
+  ex:hasRecruitment ex:Study_009_Recruitment ;
+  ex:hasParticipants ex:Study_009_Participants ;
+  ex:hasSample ex:Study_009_Sample ;
+  ex:hasMethod ex:Study_009_MethodToAssignUnits ,
+               ex:Study_009_PrimaryOutcomeAnalysis_1 ,
+               ex:Study_009_AdditionalAnalysis_1 ,
+               ex:Study_009_StatisticalSoftware_1 ,
+               ex:Study_009_RecruitmentMethod_1 ,
+               ex:Study_009_SamplingMethod_1 ,
+               ex:Study_009_DataCollectionMethod_1 ,
+               ex:Study_009_InterventionDeliveryMethod_1 ,
+               ex:Study_009_QualityEnhancingMethod_1 .
+
+# Authors
+ex:Study_009_Author1 a ex:Author ;
+  ex:authorName "Sagar Raut" .
+
+ex:Study_009_Author2 a ex:Author ;
+  ex:authorName "Dirghayu KC" .
+
+ex:Study_009_Author3 a ex:Author ;
+  ex:authorName "Devendra Raj Singh" .
+
+ex:Study_009_Author4 a ex:Author ;
+  ex:authorName "Raja Ram Dhungana" .
+
+ex:Study_009_Author5 a ex:Author ;
+  ex:authorName "Pranil Man Singh Pradhan" .
+
+ex:Study_009_Author6 a ex:Author ;
+  ex:authorName "Dev Ram Sunuwar" .
+
+# Participants
+ex:Study_009_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "School-going adolescents aged 12–19 years in grades 6–10 who were present and able to answer the questionnaire; excluded if they had physical or psychological medical conditions, were unwilling, or absent on program days." ;
+  ex:hasMinAge 12 ;
+  ex:hasMaxAge 19 ;
+  ex:hasAverageAge 14.8 ;
+  ex:hasAgeSD 1.2 .
+
+# Recruitment
+ex:Study_009_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Two private secondary schools (grades 6–10) in Banepa Municipality." ;
+  ex:hasRecruitmentLocation "Banepa Municipality, Kavrepalanchok district, Nepal." .
+
+# Outcome and instruments
+ex:Study_009_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Change in nutrition knowledge score after the 12-week nutrition education intervention." ;
+  ex:hasSecondaryOutcome "Change in nutrition attitude (emotional eating, uncontrolled eating, cognitive restraint of eating) after the intervention." ;
+  ex:hasSecondaryOutcome "Change in diet quality score based on the pro-Healthy Diet Index (pHDI) after the intervention." ;
+  ex:usesInstrument ex:Study_009_Instrument1 ,
+                   ex:Study_009_Instrument2 ,
+                   ex:Study_009_Instrument3 .
+
+ex:Study_009_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Nutrition knowledge questionnaire (18 items, Q1–Q18)." ;
+  ex:hasReliabilityMeasure "Cronbach’s α = 0.62 for the Nepali version." .
+
+ex:Study_009_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Three-Factor Eating Questionnaire (TFEQ10, simplified from TFEQ13)." ;
+  ex:hasReliabilityMeasure "Cronbach’s α = 0.72 for the Nepali version." .
+
+ex:Study_009_Instrument3 a ex:Instrument ;
+  ex:instrumentName "Short Form Food Frequency Questionnaire for Polish Children (SF-FFQ4PolishChildren)." ;
+  ex:hasReliabilityMeasure "Cronbach’s α = 0.61 for the Nepali version." .
+
+# Intervention
+ex:Study_009_Intervention a ex:Intervention ;
+  ex:hasContent "School-based nutrition education package on healthy eating habits, adolescent eating disorders, food labels, balanced diet, macro- and micronutrient roles, recommended intake for teenagers, and MyPlate principles." ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasTimeSpan "P12W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Trained nutritionists/dietitians" ;
+  ex:hasSetting "Classrooms of two private secondary schools in Banepa Municipality, Nepal." ;
+  ex:hasUnitOfDelivery "Classroom groups by grade (grades 6–10)" ;
+  ex:hasActivitiesToIncreaseCompliance "Follow-up visits every four weeks to support progression of healthy eating habits and understanding of nutrition." .
+
+# Sample
+ex:Study_009_Sample a ex:Sample ;
+  ex:hasSampleSize 226 ;
+  ex:hasSampleDetermination "Sample size of 226 (113 per group) calculated for difference in mean nutrition knowledge between two independent groups (α=0.05, power=90%), based on Fahlman et al. (2008) and allowing 10% non-response." .
+
+# Analysis
+ex:Study_009_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+########################################################
+# Method instances with provenance
+########################################################
+
+# Method to assign units (assignment of intervention/control)
+ex:Study_009_MethodToAssignUnits a ex:MethodToAssignUnits ;
+  ex:hasDescription "Two purposively selected private schools were assigned to intervention or control by coin flip; all eligible students in grades 6–10 within each school received the corresponding condition." ;
+  ex:unitOfAssignment "school" ;
+  ex:assignmentRestrictions "Two of 20 private schools were purposively selected; intervention and control status were determined by flipping a coin." ;
+  ex:hasProvenance ex:Study_009_Snip1 .
+
+ex:Study_009_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "The allocation of the intervention and control groups among the two schools was determined through the use of flipping a coin(Fig. 2)." .
+
+# Primary outcome analysis (DID)
+ex:Study_009_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Difference-in-differences analysis using linear regression compared changes in nutrition knowledge, nutrition attitude, and diet quality between intervention and control groups from baseline to 12 weeks." ;
+  ex:hasProvenance ex:Study_009_Snip2 .
+
+ex:Study_009_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "To estimate changes between the control and intervention groups at baseline and follow-up, the Difference in Differences (DID) analysis was performed [31, 32]." .
+
+# Additional analyses (chi-square and t-tests)
+ex:Study_009_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Chi-squared tests assessed baseline socio-demographic differences between groups, and student’s two-sample t-tests compared post-intervention outcome scores between intervention and control groups." ;
+  ex:hasProvenance ex:Study_009_Snip3 ,
+                   ex:Study_009_Snip4 .
+
+ex:Study_009_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "The Chi-squared test was used to compare socio-demographic factors in the intervention and control groups at baseline." .
+
+ex:Study_009_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "The student’s two-sample t-test was used to compare post-intervention magnitude of changes in nutrition knowledge, nutrition attitude, and diet quality scores between the intervention and control groups." .
+
+# Statistical software
+ex:Study_009_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "Data entry was performed using EpiData 3.1, and statistical analyses, including sample size calculation and DID models, were conducted in Stata/MP version 14.1." ;
+  ex:hasProvenance ex:Study_009_Snip5 .
+
+ex:Study_009_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "The collected data were entered into EpiData software 3.1v and transferred into Stata/MP version 14.1 (StataCorp LP, College Station, Texas) for statistical analysis." .
+
+# Recruitment method
+ex:Study_009_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Within each selected school, all students in grades 6–10 who were willing to participate and met eligibility criteria were individually enrolled into the intervention or control group." ;
+  ex:hasProvenance ex:Study_009_Snip6 .
+
+ex:Study_009_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "All students in grades 6 to 10 who were willing to participate in the study were enrolled individually from the two schools for both the intervention (n=113) and control (n=113) groups." .
+
+# Sampling method
+ex:Study_009_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "From a list of 20 private schools in Banepa Municipality, two schools were purposively selected because their adolescent enrolment could meet the required sample size." ;
+  ex:hasProvenance ex:Study_009_Snip7 .
+
+ex:Study_009_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "Of 20 schools, only two private schools were chosen purposively chosen because the adolescent students in the two schools were adequate to meet the required sample size." .
+
+# Data collection method
+ex:Study_009_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Postgraduate MSc Nutrition and Dietetics students collected baseline and 12-week follow-up data via face-to-face interviews using pre-tested, semi-structured questionnaires in Nepali." ;
+  ex:hasProvenance ex:Study_009_Snip8 ,
+                   ex:Study_009_Snip9 .
+
+ex:Study_009_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "Data was collected by postgraduate (MSc. Nutrition and Dietetics) students who were provided with three days of training that included the objective of the study, data collection procedure, sampling method, ethical aspects of the study, and data entry techniques." .
+
+ex:Study_009_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "Face-to-face interviews were conducted using pre-tested semi-structured questionnaires." .
+
+# Intervention delivery method
+ex:Study_009_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Trained nutritionists and dietitians delivered approximately one-hour classroom nutrition education sessions over 12 weeks using posters, leaflets, pamphlets, videos, PowerPoint, mini-lectures, and interactive discussions." ;
+  ex:hasProvenance ex:Study_009_Snip10 .
+
+ex:Study_009_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "Over 12 weeks, students in the intervention group received one hour of nutrition education in the form of mini-lectures and interactive discussions, whilst students in the control group received no education." .
+
+# Quality-enhancing method
+ex:Study_009_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Questionnaires were translated into Nepali, back-translated into English, reviewed by a multidisciplinary expert group, and pre-tested with 28 students to enhance validity and reliability." ;
+  ex:hasProvenance ex:Study_009_Snip11 .
+
+ex:Study_009_Snip11 a ex:EvidenceSnippet ;
+  ex:evidenceText "The tools were translated into the Nepali language and back translated into English to ensure the validity (and reliability) of the tool. Pretesting of the tools was carried out among 28 students from the neighboring school of Banepa Municipality." .

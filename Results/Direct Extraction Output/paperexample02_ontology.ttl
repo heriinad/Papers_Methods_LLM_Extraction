@@ -1,0 +1,225 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study and basic metadata
+ex:Study_002 a ex:Study ;
+  ex:hasStudyName "Effects of a Community-Based Healthy Lifestyle Intervention Program (Co-HELP) among Adults with Prediabetes in a Developing Country: A Quasi-Experimental Study" ;
+  ex:hasDOI "10.1371/journal.pone.0167123" ;
+  ex:hasPublisher "PLOS ONE" ;
+  ex:hasPublicationYear "2016"^^xsd:gYear ;
+  ex:hasPublicationMonth "--12"^^xsd:gMonth ;
+  ex:hasStudyDesign "quasi-experimental study with repeated measures" ;
+  ex:hasObjective "Determine the effects of a community-based lifestyle intervention for adults with prediabetes on diabetes risk factors and health-related quality of life compared with usual care." ;
+  ex:hasHypothesis "A community-based approach to lifestyle modification is more effective than usual care for patients with prediabetes." ;
+  ex:hasAuthor ex:Study_002_Author1 , ex:Study_002_Author2 , ex:Study_002_Author3 , ex:Study_002_Author4 , ex:Study_002_Author5 ;
+  ex:hasOutcome ex:Study_002_Outcome1 ;
+  ex:hasIntervention ex:Study_002_Intervention1 ;
+  ex:hasRecruitment ex:Study_002_Recruitment1 ;
+  ex:hasParticipants ex:Study_002_Participants1 ;
+  ex:hasSample ex:Study_002_Sample1 ;
+  ex:hasMethod ex:Study_002_AssignmentMethod ,
+              ex:Study_002_PrimaryOutcomeAnalysis_1 ,
+              ex:Study_002_AdditionalAnalysis_1 ,
+              ex:Study_002_AdditionalAnalysis_2 ,
+              ex:Study_002_MissingDataHandling_1 ,
+              ex:Study_002_StatisticalSoftware_1 ,
+              ex:Study_002_RecruitmentMethod_1 ,
+              ex:Study_002_SamplingMethod_1 ,
+              ex:Study_002_DataCollectionMethod_AnthroBP ,
+              ex:Study_002_DataCollectionMethod_Biochem ,
+              ex:Study_002_DataCollectionMethod_SelfReport ,
+              ex:Study_002_InterventionDeliveryMethod_1
+  .
+
+# Authors
+ex:Study_002_Author1 a ex:Author ;
+  ex:authorName "Norliza Ibrahim" .
+
+ex:Study_002_Author2 a ex:Author ;
+  ex:authorName "Foong Ming Moy" .
+
+ex:Study_002_Author3 a ex:Author ;
+  ex:authorName "Intan Attikah Nur Awalludin" .
+
+ex:Study_002_Author4 a ex:Author ;
+  ex:authorName "Zainudin Mohd Ali" .
+
+ex:Study_002_Author5 a ex:Author ;
+  ex:authorName "Ikram Shah Ismail" .
+
+# Outcome
+ex:Study_002_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Fasting plasma glucose" ;
+  ex:hasPrimaryOutcome "2-hour post-load plasma glucose" ;
+  ex:hasPrimaryOutcome "HbA1c" ;
+  ex:hasSecondaryOutcome "Body weight" ;
+  ex:hasSecondaryOutcome "Body mass index (BMI)" ;
+  ex:hasSecondaryOutcome "Waist circumference" ;
+  ex:hasSecondaryOutcome "Total cholesterol" ;
+  ex:hasSecondaryOutcome "Triglyceride" ;
+  ex:hasSecondaryOutcome "Low-density lipoprotein (LDL) cholesterol" ;
+  ex:hasSecondaryOutcome "High-density lipoprotein (HDL) cholesterol" ;
+  ex:hasSecondaryOutcome "Systolic blood pressure" ;
+  ex:hasSecondaryOutcome "Diastolic blood pressure" ;
+  ex:hasSecondaryOutcome "Physical activity" ;
+  ex:hasSecondaryOutcome "Dietary intake" ;
+  ex:hasSecondaryOutcome "Health-related quality of life (HRQOL)" ;
+  ex:usesInstrument ex:Study_002_Instrument_Dimension ,
+                   ex:Study_002_Instrument_BioRadD10 ,
+                   ex:Study_002_Instrument_IPAQ ,
+                   ex:Study_002_Instrument_SF36 ,
+                   ex:Study_002_Instrument_Omron .
+
+# Instruments
+ex:Study_002_Instrument_Dimension a ex:Instrument ;
+  ex:instrumentName "Dimension Clinical Chemistry System (Siemens, Newark, USA)" .
+
+ex:Study_002_Instrument_BioRadD10 a ex:Instrument ;
+  ex:instrumentName "Bio-Rad D-10 Haemoglobin A1C program (ion-exchange HPLC)" .
+
+ex:Study_002_Instrument_IPAQ a ex:Instrument ;
+  ex:instrumentName "International Physical Activity Questionnaire (IPAQ), short form" .
+
+ex:Study_002_Instrument_SF36 a ex:Instrument ;
+  ex:instrumentName "Short Form-36 Health Survey (SF-36), bilingual Malay/English version" ;
+  ex:hasReliabilityMeasure "Cronbach’s alpha for all SF-36 subscales exceeded 0.70 in Malaysian validation." .
+
+ex:Study_002_Instrument_Omron a ex:Instrument ;
+  ex:instrumentName "OMRON HEM-907 automatic digital blood pressure monitor" .
+
+# Intervention
+ex:Study_002_Intervention1 a ex:Intervention ;
+  ex:hasContent "Community-based healthy lifestyle program (Co-HELP) incorporating diet counselling, physical activity promotion and behaviour modification." ;
+  ex:hasExposureQuantity 12 ;
+  ex:hasDuration "PT90M"^^xsd:duration ;
+  ex:hasTimeSpan "P12M"^^xsd:duration ;
+  ex:hasActivitiesToIncreaseCompliance "Attendance monitoring, telephone calls and home visits during maintenance, encouragement of self-monitoring diaries and walking groups." ;
+  ex:hasUnitOfDelivery "Group sessions (around 20 or 5–8 participants) plus individual counselling." ;
+  ex:hasSetting "Community halls and recreational parks in two sub-urban communities in Seremban, Negeri Sembilan, Malaysia." ;
+  ex:hasInterventionDeliverer "Trained community volunteers coordinated sessions; dietician and researcher provided individual counselling." .
+
+# Recruitment
+ex:Study_002_Recruitment1 a ex:Recruitment ;
+  ex:hasRecruitmentSetting "General population recruitment via healthcare providers, community-hall and mosque presentations, media announcements, and community health fairs." ;
+  ex:hasRecruitmentLocation "Ampangan and Senawang communities in Seremban, Negeri Sembilan, Malaysia." .
+
+# Participants
+ex:Study_002_Participants1 a ex:Participants ;
+  ex:hasEligibilityCriteria "Adults aged 18–65 years living or working in the selected communities, able to read Malay or English, with prediabetes (fasting glucose 5.6–6.9 mmol/L and/or 2-h OGTT 7.8–11.0 mmol/L), BMI 23–39 kg/m2, and no contraindications to weight management or physical activity; exclusions included known or newly diagnosed diabetes, participation in other weight programs, use of herbal weight-loss medications, recent cardiovascular disease, advanced arthritis, uncontrolled hypertension, cancers requiring treatment, pregnancy, and psychological or physical conditions interfering with participation." ;
+  ex:hasMinAge 18 ;
+  ex:hasMaxAge 65 ;
+  ex:hasAverageAge 52.7 ;
+  ex:hasAgeSD 7.6 .
+
+# Sample
+ex:Study_002_Sample1 a ex:Sample ;
+  ex:hasSampleSize 268 ;
+  ex:hasSampleDetermination "Sample size based on PREDIAS trial results, calculated in STATA for a two-group trial (80% power, alpha 0.05) to detect 2.4 kg weight loss, 6.1 mg/dL fasting glucose change and 28.7 min/week change in physical activity, allowing 30% dropout (122 participants per group)." .
+
+########################
+# Method instances
+########################
+
+# Method to assign units (non-random assignment)
+ex:Study_002_AssignmentMethod a ex:MethodToAssignUnits ;
+  ex:hasDescription "Non-random allocation by community: residents of Ampangan formed the Co-HELP intervention group and residents of Senawang the usual care control group; communities were selected for similar demographic and socioeconomic characteristics." ;
+  ex:unitOfAssignment "community" ;
+  ex:assignmentRestrictions "Two sub-urban communities (Ampangan and Senawang) with similar demographic and socioeconomic characteristics were selected; participants were assigned according to the community where they were enrolled at baseline screening." ;
+  ex:hasProvenance ex:Study_002_Snip1 .
+
+# Primary outcome analysis
+ex:Study_002_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Intention-to-treat repeated measures ANOVA comparing Co-HELP and usual care groups on fasting plasma glucose, 2-hour post-load glucose and HbA1c at baseline, 6 and 12 months." ;
+  ex:hasProvenance ex:Study_002_Snip2 .
+
+# Additional analysis – lipids and blood pressure with covariates
+ex:Study_002_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Repeated measures ANOVA for lipid profiles and blood pressure, including baseline value, co-morbidities and medication use as covariates." ;
+  ex:hasProvenance ex:Study_002_Snip3 .
+
+# Additional analysis – HRQOL by ANCOVA
+ex:Study_002_AdditionalAnalysis_2 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Analysis of covariance with Bonferroni correction comparing SF-36 health-related quality of life domain scores between intervention and usual care groups." ;
+  ex:hasProvenance ex:Study_002_Snip4 .
+
+# Missing data handling
+ex:Study_002_MissingDataHandling_1 a ex:MissingDataHandling ;
+  ex:hasDescription "Intention-to-treat analysis with missing follow-up measurements imputed using last observation carried forward." ;
+  ex:hasProvenance ex:Study_002_Snip5 .
+
+# Statistical software
+ex:Study_002_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were conducted using SPSS software version 19." ;
+  ex:hasProvenance ex:Study_002_Snip6 .
+
+# Recruitment method
+ex:Study_002_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Recruited adults from the general population via healthcare providers, talks at community halls and mosques, and media exposure including radio, Malaysian Diabetes Association website, brochures, banners and posters." ;
+  ex:hasProvenance ex:Study_002_Snip7 .
+
+# Sampling method
+ex:Study_002_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Screened community members attending eight health affairs held between October 2011 and January 2012 in the two communities to identify eligible participants with prediabetes." ;
+  ex:hasProvenance ex:Study_002_Snip8 .
+
+# Data collection – anthropometry and blood pressure
+ex:Study_002_DataCollectionMethod_AnthroBP a ex:DataCollectionMethod ;
+  ex:hasDescription "Trained personnel measured weight, height, waist circumference and blood pressure using calibrated stadiometer, SECA digital scale, measuring tape and an automatic OMRON HEM-907 monitor." ;
+  ex:hasProvenance ex:Study_002_Snip9 .
+
+# Data collection – biochemical measures
+ex:Study_002_DataCollectionMethod_Biochem a ex:DataCollectionMethod ;
+  ex:hasDescription "Overnight fasting venous blood samples were taken for fasting and 2-hour post-load glucose and lipid assays using the GLUC method on the Dimension Clinical Chemistry System and HbA1c on the Bio-Rad D-10 system." ;
+  ex:hasProvenance ex:Study_002_Snip10 .
+
+# Data collection – questionnaires (physical activity, diet, HRQOL)
+ex:Study_002_DataCollectionMethod_SelfReport a ex:DataCollectionMethod ;
+  ex:hasDescription "Self-reported physical activity was measured with the short-form IPAQ, dietary intake with 3-day 24-hour diet recalls, and health-related quality of life with the SF-36 questionnaire." ;
+  ex:hasProvenance ex:Study_002_Snip11 .
+
+# Intervention delivery method
+ex:Study_002_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Lifestyle intervention delivered as twelve 90-minute group-based sessions and at least two individual counselling sessions, held mainly on weekends in community venues and facilitated by trained community volunteers under researcher supervision." ;
+  ex:hasProvenance ex:Study_002_Snip12 .
+
+########################
+# Evidence snippets
+########################
+
+ex:Study_002_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Based on the 2010 reports, two communities, Ampangan and Senawang, with similar demographic and socioeconomic characteristics were selected. The study participants were allocated to the intervention or control group depending on which community they were enrolled at baseline." .
+
+ex:Study_002_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Repeated measures ANOVA was conducted to examine the changes overtime within and between-groups." .
+
+ex:Study_002_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "The baseline value of lipid profiles, blood pressure, co-morbidities, and medication used were used as covariates in the analysis for lipid profiles and blood pressure measurements." .
+
+ex:Study_002_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Comparison of intervention groups across domains of HRQOL scores was carried out using the analysis of covariance (ANCOVA) with Bonferroni correction." .
+
+ex:Study_002_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "The analysis was performed according to the intention-to-treat (ITT) principle. The missing values were replaced by carrying forward the last readings." .
+
+ex:Study_002_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Statistical package for the social sciences (SPSS) software version 19 was used for all analyses." .
+
+ex:Study_002_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "The participants were recruited from the general population through healthcare providers and presentations at community-halls, mosques, as well as through media exposure like radio and Malaysian Diabetes Association’s website, brochures, banners and posters." .
+
+ex:Study_002_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "Between October 2011 and January 2012, eight health affairs were conducted in the community to screen for eligible participants." .
+
+ex:Study_002_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "Anthropometric measurements, which included weight, height and waist circumference, and blood pressure, were taken by trained personnel, using calibrated measuring tools." .
+
+ex:Study_002_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "All participants were required to fast overnight for a minimum of eight hours prior to each blood test. Plasma levels of fasting glucose and 2-hour post 75 g glucose load were assayed using the GLUC method for the Dimension Clinical Chemistry System." .
+
+ex:Study_002_Snip11 a ex:EvidenceSnippet ;
+  ex:evidenceText "Physical activity (PA) was measured using the short form of the International Physical Activity Questionnaire (IPAQ). The HRQOL of our participants was assessed using a bilingual version of short-form health survey (SF-36) questionnaire." .
+
+ex:Study_002_Snip12 a ex:EvidenceSnippet ;
+  ex:evidenceText "In total, participants in the intervention group received twelve group-based sessions of 90 minutes each and minimum of two individual counselling sessions with the dietician and researcher to reinforce behavioural change." .

@@ -1,0 +1,221 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study and basic metadata
+#################################################################
+
+ex:Study_003 a ex:Study ;
+  ex:hasStudyName "Evaluation of the Effects of Skin-to-Skin Contact on Newborn Sucking, and Breastfeeding Abilities: A Quasi-Experimental Study Design" ;
+  ex:hasDOI "10.3390/nu14091846" ;
+  ex:hasPublisher "MDPI" ;
+  ex:hasPublicationYear "2022"^^xsd:gYear ;
+  ex:hasPublicationMonth "--04"^^xsd:gMonth ;
+  ex:hasObjective "Evaluate whether different onset times and durations of mother–infant skin-to-skin contact affect newborn sucking and breastfeeding ability and maternal breastfeeding self-efficacy in Taiwan." ;
+  ex:hasHypothesis "Immediate onset and longer duration of skin-to-skin contact after birth would promote later breastfeeding ability in neonates." ;
+  ex:hasStudyDesign "single-centre quasi-experimental intervention design" ;
+  ex:hasAuthor ex:Study_003_Author1 ,
+               ex:Study_003_Author2 ,
+               ex:Study_003_Author3 ,
+               ex:Study_003_Author4 ,
+               ex:Study_003_Author5 ,
+               ex:Study_003_Author6 ;
+  ex:hasOutcome ex:Study_003_Outcome1 ;
+  ex:hasIntervention ex:Study_003_Intervention1 ;
+  ex:hasParticipants ex:Study_003_Participants1 ;
+  ex:hasSample ex:Study_003_Sample1 ;
+  ex:hasRecruitment ex:Study_003_Recruitment1 ;
+  ex:hasAnalysis ex:Study_003_Analysis1 ;
+  ex:hasMethod ex:Study_003_AssignmentMethod_1 ,
+               ex:Study_003_RecruitmentMethod_1 ,
+               ex:Study_003_SamplingMethod_1 ,
+               ex:Study_003_DataCollectionMethod_1 ,
+               ex:Study_003_InterventionDeliveryMethod_1 ,
+               ex:Study_003_QualityEnhancingMethod_1 ,
+               ex:Study_003_PrimaryOutcomeAnalysis_1 ,
+               ex:Study_003_AdditionalAnalysis_1 ,
+               ex:Study_003_MethodsToAccountVariance_1 ,
+               ex:Study_003_StatisticalSoftware_1 .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_003_Author1 a ex:Author ;
+  ex:authorName "Jia-Zhen Huang" .
+
+ex:Study_003_Author2 a ex:Author ;
+  ex:authorName "Chi-Nien Chen" .
+
+ex:Study_003_Author3 a ex:Author ;
+  ex:authorName "Chih-Ping Lee" .
+
+ex:Study_003_Author4 a ex:Author ;
+  ex:authorName "Chien-Huei Kao" .
+
+ex:Study_003_Author5 a ex:Author ;
+  ex:authorName "Heng-Cheng Hsu" .
+
+ex:Study_003_Author6 a ex:Author ;
+  ex:authorName "An-Kuo Chou" .
+
+#################################################################
+# Outcome and instruments
+#################################################################
+
+ex:Study_003_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Newborn sucking ability during and after skin-to-skin contact, assessed repeatedly with the Infant Breastfeeding Assessment Tool (IBFAT)." ;
+  ex:hasPrimaryOutcome "Newborn breastfeeding ability at multiple time points up to discharge, assessed with the IBFAT." ;
+  ex:hasPrimaryOutcome "Maternal breastfeeding self-efficacy at discharge, assessed using the Breastfeeding Self-Efficacy Scale-Short Form (BSES-SF)." ;
+  ex:hasSecondaryOutcome "Success rate of breastfeeding after skin-to-skin contact." ;
+  ex:usesInstrument ex:Study_003_Instrument_IBFAT ,
+                   ex:Study_003_Instrument_BSES_SF .
+
+ex:Study_003_Instrument_IBFAT a ex:Instrument ;
+  ex:instrumentName "Infant Breastfeeding Assessment Tool (IBFAT)" .
+
+ex:Study_003_Instrument_BSES_SF a ex:Instrument ;
+  ex:instrumentName "Breastfeeding Self-Efficacy Scale-Short Form (BSES-SF)" .
+
+#################################################################
+# Intervention
+#################################################################
+
+ex:Study_003_Intervention1 a ex:Intervention ;
+  ex:hasContent "Immediate uninterrupted mother–infant skin-to-skin contact for 60 minutes after birth in the intervention group compared with routine care with about 20 minutes of early skin-to-skin contact in the control group." ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasActivitiesToIncreaseCompliance "Training program and skin-contact health education for neonatal nurses to optimize skin-to-skin contact practices." ;
+  ex:hasUnitOfDelivery "mother–infant dyad" ;
+  ex:hasSetting "Delivery room and postpartum ward of National Taiwan University Hospital Hsin-Chu Branch, Taiwan." .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_003_Participants1 a ex:Participants ;
+  ex:hasEligibilityCriteria "Vaginal delivery with singleton pregnancy at 37–42 gestational weeks, infant birth weight 2500–4000 g, and mother able to listen, speak, read, and write in Chinese; excluded high-risk pregnancies, mothers refusing breastfeeding or choosing formula, interruptions of skin contact for medical reasons, breast structural abnormalities such as flat or inverted nipples, newborns requiring observation room or NICU admission, first Apgar score less than 7, and congenital malformations such as cleft lip." ;
+  ex:hasAverageAge 33.6 ;
+  ex:hasAverageAge 32.0 ;
+  ex:hasAgeSD 5.3 ;
+  ex:hasAgeSD 4.8 .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_003_Recruitment1 a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Delivery room of the National Taiwan University Hospital Hsin-Chu Branch, a regional teaching hospital with approximately 700 births annually." ;
+  ex:hasRecruitmentLocation "Hsin-Chu, Taiwan." .
+
+#################################################################
+# Analysis
+#################################################################
+
+ex:Study_003_Analysis1 a ex:Analysis ;
+  ex:hasUnitOfAnalysis "mother–infant dyad" .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_003_Sample1 a ex:Sample ;
+  ex:hasSampleSize 104 ;
+  ex:hasSampleDetermination "Sample size estimated for a moderate effect size of 0.25, α = 0.05, and 80% power, yielding 52 mother–infant dyads per group (total 104)." .
+
+#################################################################
+# Methods: assignment of units
+#################################################################
+
+ex:Study_003_AssignmentMethod_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Mother–infant dyads were non-randomly assigned to control or intervention group according to birth date in two sequential phases separated by a 2-week pause." ;
+  ex:unitOfAssignment "mother–infant dyad" ;
+  ex:assignmentRestrictions "Control group births occurred from 1 January to 28 March 2019 and intervention group births from 11 April to 30 July 2019, with no overlap in recruitment periods." ;
+  ex:hasProvenance ex:Study_003_Snip1 .
+
+#################################################################
+# Methods: recruitment & sampling
+#################################################################
+
+ex:Study_003_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Eligible women awaiting vaginal delivery at the hospital were approached and enrolled as mother–infant dyads after providing informed consent for postpartum skin-to-skin contact." ;
+  ex:hasProvenance ex:Study_003_Snip2 .
+
+ex:Study_003_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "A convenience sample of mother–infant dyads with natural vaginal births at the National Taiwan University Hospital Hsin-Chu Branch between 1 January and 30 July 2019 was used." ;
+  ex:hasProvenance ex:Study_003_Snip3 .
+
+#################################################################
+# Methods: data collection & intervention delivery
+#################################################################
+
+ex:Study_003_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Trained nursing staff used questionnaires, IBFAT, and BSES-SF instruments to collect maternal and neonatal data and assess breastfeeding ability at specified postpartum time points." ;
+  ex:hasProvenance ex:Study_003_Snip4 .
+
+ex:Study_003_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Control dyads received routine care with about 20 minutes of early skin-to-skin contact after initial neonatal assessments, whereas intervention dyads received 60 minutes of uninterrupted immediate skin-to-skin contact after birth." ;
+  ex:hasProvenance ex:Study_003_Snip5 .
+
+#################################################################
+# Methods: quality enhancement
+#################################################################
+
+ex:Study_003_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Sixteen obstetric-postpartum nurses attended consensus meetings with standardized training in skin-contact education and IBFAT scoring, including video-based evaluation and nipple assessment, achieving high consistency before data collection." ;
+  ex:hasProvenance ex:Study_003_Snip6 .
+
+#################################################################
+# Methods: statistical analyses
+#################################################################
+
+ex:Study_003_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Generalized estimating equation models assessed differences in newborn sucking ability and breastfeeding self-efficacy between intervention and control groups across the repeated IBFAT measurement times." ;
+  ex:hasProvenance ex:Study_003_Snip7 .
+
+ex:Study_003_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Descriptive statistics were computed and group differences in baseline characteristics and breastfeeding outcomes were tested using Student’s t-tests and chi-squared tests." ;
+  ex:hasProvenance ex:Study_003_Snip8 .
+
+ex:Study_003_MethodsToAccountVariance_1 a ex:MethodsToAccountVariance ;
+  ex:hasDescription "Generalized estimating equations were chosen to model longitudinal IBFAT data with repeated measurements on the same newborns over time, accounting for within-subject correlation." ;
+  ex:hasProvenance ex:Study_003_Snip9 .
+
+ex:Study_003_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All analyses, including GEE modeling and descriptive tests, were performed using SPSS version 23.0." ;
+  ex:hasProvenance ex:Study_003_Snip10 .
+
+#################################################################
+# Evidence snippets (provenance for methods)
+#################################################################
+
+ex:Study_003_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "From 1 January to 30 July 2019, the following two phases were performed with 2 weeks suspended between these two phases." .
+
+ex:Study_003_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Patients who fit the inclusion criteria were recruited after they had provided consent. Data collection did not commence until the consent form was signed by the patient or her spouse." .
+
+ex:Study_003_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Women who had undergone natural childbirth in the delivery room in the National Taiwan University Hospital Hsin-Chu Branch, a regional teaching hospital with approximately 700 births annually and their newborns were recruited as the study participants." .
+
+ex:Study_003_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "The research tools used consisted of (1) a questionnaire for collecting basic information about the mother and neonate, (2) the infant breastfeeding assessment tool (IBFAT) [17], and (3) the Breastfeeding Self-Efficacy Scale-Short Form (BSES-SF) [18]." .
+
+ex:Study_003_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "The mother–newborn pairs in the control group had continuous skin contact for 20 min according to original routine neonatal care (for about five to ten minutes) at the institution. In contrast, those in the intervention group had uninterrupted skin contact for 60 min immediately after birth." .
+
+ex:Study_003_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Consensus meetings were held before data collection to ensure consistency between data collectors when using tools for infant breastfeeding evaluation." .
+
+ex:Study_003_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "Generalized estimating equation (GEE) modeling was used to determine factors related to the primary outcome, such as the sucking ability and breastfeeding self-efficacy scales [21]." .
+
+ex:Study_003_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "Continuous variables were summarized and presented as the means (standard deviation, SD); categorical variables were summarized and are presented as frequencies and percentages." .
+
+ex:Study_003_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "GEE modeling is widely used for the analysis of longitudinal data with repeated measurements on the same subjects over time." .
+
+ex:Study_003_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "A p-value less than 0.05 was considered statistically significant, and the statistical analyses were performed using SPSS version 23.0 (IBM Corp., Armonk, NY, USA)." .

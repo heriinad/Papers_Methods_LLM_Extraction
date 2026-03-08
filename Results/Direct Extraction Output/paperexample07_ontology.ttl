@@ -1,0 +1,225 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study and basic metadata
+#################################################################
+
+ex:Study_007 a ex:Study ;
+  ex:hasStudyName "Impact of an exergame intervention on cognitive-motor functions and training experience in young team sports athletes: a non-randomized controlled trial" ;
+  ex:hasDOI "10.3389/fspor.2023.1170783" ;
+  ex:hasPublicationYear "2023"^^xsd:gYear ;
+  ex:hasPublicationMonth "--11"^^xsd:gMonth ;
+  ex:hasObjective "To gain preliminary insights into the effects of an ExerCube exergame training intervention on cognitive-motor functions in young team sports athletes and to investigate training experience and mental well-being." ;
+  ex:hasStudyDesign "non-randomized controlled trial" ;
+  ex:hasAuthor ex:Study_007_Author1 ,
+              ex:Study_007_Author2 ,
+              ex:Study_007_Author3 ,
+              ex:Study_007_Author4 ,
+              ex:Study_007_Author5 ;
+  ex:hasOutcome ex:Study_007_Outcome1 ;
+  ex:hasIntervention ex:Study_007_Intervention ;
+  ex:hasRecruitment ex:Study_007_Recruitment ;
+  ex:hasParticipants ex:Study_007_Participants ;
+  ex:hasSample ex:Study_007_Sample ;
+  ex:hasMethod ex:Study_007_AssignmentMethod ,
+               ex:Study_007_RecruitmentMethod_1 ,
+               ex:Study_007_SamplingMethod_1 ,
+               ex:Study_007_InterventionDeliveryMethod_1 ,
+               ex:Study_007_DataCollectionMethod_Cog ,
+               ex:Study_007_DataCollectionMethod_Questionnaires ,
+               ex:Study_007_PrimaryOutcomeAnalysis_1 ,
+               ex:Study_007_StatisticalSoftware_1 ,
+               ex:Study_007_QualityEnhancingMethod_1 .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_007_Author1 a ex:Author ;
+  ex:authorName "Anna Lisa Martin-Niedecken" .
+
+ex:Study_007_Author2 a ex:Author ;
+  ex:authorName "Valentin Bucher" .
+
+ex:Study_007_Author3 a ex:Author ;
+  ex:authorName "Manuela Adcock" .
+
+ex:Study_007_Author4 a ex:Author ;
+  ex:authorName "Eling D. de Bruin" .
+
+ex:Study_007_Author5 a ex:Author ;
+  ex:authorName "Alexandra Schättin" .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_007_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Young team sports athletes from top-level sports promotion (ice hockey, floorball, soccer, handball), aged 14–20 years, healthy, able to provide written informed consent and understand German; excluded if cardiovascular or musculoskeletal issues limiting training, pain worsened by sport, uncontrollable asthma, epilepsy, or pregnancy." ;
+  ex:hasMinAge 14 ;
+  ex:hasMaxAge 20 ;
+  ex:hasAverageAge "15.0"^^xsd:decimal ;
+  ex:hasAgeSD "0.7"^^xsd:decimal .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_007_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Top-level team sports promotion programmes at Win4 Campus, Winterthur" ;
+  ex:hasRecruitmentLocation "Winterthur, Canton Zurich, Switzerland" .
+
+#################################################################
+# Intervention
+#################################################################
+
+ex:Study_007_Intervention a ex:Intervention ;
+  ex:hasContent "ExerCube mixed reality exergame ('Sphery Racer') providing functional whole-body training via five intervals of movements (touch, squat, jumping, punch, lunge, skipping, burpee)." ;
+  ex:hasDuration "PT25M"^^xsd:duration ;
+  ex:hasTimeSpan "P8W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "First two ExerCube sessions supervised by an investigator educated in the ExerCube; subsequent sessions performed independently with an ExerCube-trained person available on site." ;
+  ex:hasSetting "Win4 Campus training facility, Winterthur, Switzerland" .
+
+#################################################################
+# Outcome and instruments
+#################################################################
+
+ex:Study_007_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Cognitive-motor performance (simple reaction, flexibility, divided attention, inhibition) measured with FitLight Trainer reaction-time tests." ;
+  ex:hasPrimaryOutcome "Alertness (median and variability of reaction time) measured with the Test for Attentional Performance (TAP) alertness subtest." ;
+  ex:hasSecondaryOutcome "Training experience (enjoyment, motivation, flow) assessed using the Situational Motivation Scale (SIMS), Flow Short Scale (FSS), and Physical Activity Enjoyment Scale (PACES)." ;
+  ex:hasSecondaryOutcome "Mental well-being assessed using the Warwick-Edinburgh Mental Well-being Scale (WEMWBS)." ;
+  ex:usesInstrument ex:Study_007_Instrument_TAP ,
+                   ex:Study_007_Instrument_FitLight ,
+                   ex:Study_007_Instrument_SIMS ,
+                   ex:Study_007_Instrument_FSS ,
+                   ex:Study_007_Instrument_PACES ,
+                   ex:Study_007_Instrument_WEMWBS .
+
+ex:Study_007_Instrument_TAP a ex:Instrument ;
+  ex:instrumentName "Test for Attentional Performance (TAP), D-TAP 2.3 VL alertness test" .
+
+ex:Study_007_Instrument_FitLight a ex:Instrument ;
+  ex:instrumentName "FitLight Trainer (FitLight Sports Corp., Ontario, Canada) cognitive-motor test battery" .
+
+ex:Study_007_Instrument_SIMS a ex:Instrument ;
+  ex:instrumentName "Situational Motivation Scale (SIMS)" .
+
+ex:Study_007_Instrument_FSS a ex:Instrument ;
+  ex:instrumentName "Flow Short Scale (FSS)" .
+
+ex:Study_007_Instrument_PACES a ex:Instrument ;
+  ex:instrumentName "Physical Activity Enjoyment Scale (PACES)" .
+
+ex:Study_007_Instrument_WEMWBS a ex:Instrument ;
+  ex:instrumentName "Warwick-Edinburgh Mental Well-being Scale (WEMWBS)" .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_007_Sample a ex:Sample ;
+  ex:hasSampleSize "24"^^xsd:integer ;
+  ex:hasSampleDetermination "Intended sample size was 30 participants based on estimated availability for convenience sampling in this exploratory study." ;
+  ex:hasExplanationInterimAnalyses "Training intervention was planned for 10 weeks but had to be terminated 2 weeks early due to COVID-19 restrictions, with post-intervention measurements brought forward." .
+
+#################################################################
+# Methods – Assignment of units
+#################################################################
+
+ex:Study_007_AssignmentMethod a ex:MethodToAssignUnits ;
+  ex:hasDescription "Non-random allocation of individual athletes to intervention or control groups by coaches or investigators, aiming to balance physical and cognitive team-sport skills, and secondarily age and gender." ;
+  ex:unitOfAssignment "individual athlete" ;
+  ex:assignmentRestrictions "Coaches were advised to allocate athletes equally to the two groups according to physical and cognitive team-sport skills, with secondary balance for age and gender; random allocation was not used." ;
+  ex:hasProvenance ex:Study_007_Snip1 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "The allocation of the participants to the study groups was non-randomized as the decision was done by the coaches who were advised to equally allocate their athletes to the two groups regarding their physical and cognitive team sports skills." .
+
+#################################################################
+# Methods – Recruitment and sampling
+#################################################################
+
+ex:Study_007_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Coaches from local sports clubs at Win4 Campus Winterthur were briefed about the study and then informed eligible young team sports athletes by word of mouth." ;
+  ex:hasProvenance ex:Study_007_Snip2 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Team sports athletes (Win4 Campus Winterthur, Zurich, Switzerland) were informed by word of mouth by their coaches. Coaches were informed by the study investigators about the study aim, procedures, risks, benefits, and in- and exclusion criteria." .
+
+ex:Study_007_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Convenience sampling of highly skilled young team sports athletes in top-level sports promotion at Win4 Campus, with an intended sample size of 30 based on estimated availability." ;
+  ex:hasProvenance ex:Study_007_Snip3 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "The intended sample size was set at 30 participants and based on an estimation of availability for convenience sampling as this is an explorative study that provides initial insights into the impact of exergaming in highly skilled young team sports athletes." .
+
+#################################################################
+# Methods – Intervention delivery
+#################################################################
+
+ex:Study_007_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "ExerCube 'Sphery Racer' mixed reality exergame sessions twice per week for 25 min, structured into five progressively intense intervals of functional whole-body exercises, with physical challenge set to 80% of age-predicted maximal heart rate." ;
+  ex:hasProvenance ex:Study_007_Snip4 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Participants in the intervention group performed an ExerCube training twice per week for 25 min. Each participant was challenged at the individual fitness and performance level over the intervention period. The physical challenge was set at 80% of their maximal heart rate (HRmax)." .
+
+#################################################################
+# Methods – Data collection
+#################################################################
+
+ex:Study_007_DataCollectionMethod_Cog a ex:DataCollectionMethod ;
+  ex:hasDescription "At pre- and post-intervention, participants completed the TAP alertness test on a computer and a FitLight Trainer cognitive-motor test battery (simple reaction, flexibility, divided attention, inhibition) using predefined light and audio sequences." ;
+  ex:hasProvenance ex:Study_007_Snip5 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "On a personal computer, participants performed the alertness test (approx. 4.5 min): Participants had to push the reaction button as fast as possible when a cross appeared on the screen. For the cognitive-motor tests, the FitLight Trainer was used ... specific predefined light and audio sequences were used to test different cognitive functions." .
+
+ex:Study_007_DataCollectionMethod_Questionnaires a ex:DataCollectionMethod ;
+  ex:hasDescription "Training experience (intrinsic and extrinsic motivation, flow, enjoyment) was assessed in the intervention group after the first training session and at post-intervention using SIMS, FSS and PACES; mental well-being was measured with WEMWBS at pre- and post-intervention." ;
+  ex:hasProvenance ex:Study_007_Snip6 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "The Situational Motivation Scale (SIMS) assessed participants’ intrinsic and extrinsic motivation by 16 items. The Flow Short Scale (FSS) was used to evaluate participants’ flow experience. Further, participants’ training enjoyment was assessed via the Physical Activity Enjoyment Scale (PACES)." .
+
+#################################################################
+# Methods – Statistical analysis and software
+#################################################################
+
+ex:Study_007_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Non-parametric longitudinal analyses of pre- and post-intervention outcomes, with baseline and between-group comparisons by Mann–Whitney U tests, nparLD for time × group effects, and Wilcoxon signed-rank tests for within-group changes at α = 0.05." ;
+  ex:hasProvenance ex:Study_007_Snip7 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "As the assumptions for parametric statistics were not met, non-parametric tests were used to analyse the data. Baseline data were compared using the Mann-Whitney-U test. Pre- and post-intervention measurement data comparison between the groups was analysed using the R package nparLD; post hoc analyses used Wilcoxon signed-rank and Mann-Whitney-U tests (p ≤ 0.05)." .
+
+ex:Study_007_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "Statistical analyses were conducted using SPSS 26.0 for Windows and RStudio (version 1.2.5042) together with the nparLD package." ;
+  ex:hasProvenance ex:Study_007_Snip8 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "For statistical analysis, SPSS 26.0 for Windows (SPSS Inc, Chicago, IL, United States) and RStudio (version 1.2.5042) were used. Pre- and post-intervention measurement data comparison between the groups was analysed using the R package nparLD." .
+
+#################################################################
+# Methods – Quality-enhancing procedures
+#################################################################
+
+ex:Study_007_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Study quality was enhanced by registering the trial at ClinicalTrials.gov (NCT04296708), using the TREND checklist for reporting, and preceding each test with a short pre-test to familiarise participants and minimise learning effects." ;
+  ex:hasProvenance ex:Study_007_Snip9 ;
+  ex:isMethodOf ex:Study_007 .
+
+ex:Study_007_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "The study was registered at ClinicTrials.gov (NCT04296708). TREND checklist was used for the reporting of this trial. Each test was preceded by a short pre-test to familiarise and to avoid learning effects." .

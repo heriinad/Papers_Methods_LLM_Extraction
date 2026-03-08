@@ -1,0 +1,148 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study and basic metadata
+ex:Study_014 a ex:Study ;
+  ex:hasStudyName "A Comparative Analysis of Safety and Efficacy of Different Methods of Tube Placement for Enteral Feeding Following Major Pancreatic Resection. A Non-Randomized Study" ;
+  ex:hasPublisher "JOP. Journal of the Pancreas (Online)" ;
+  ex:hasPublicationYear "2010"^^xsd:gYear ;
+  ex:hasPublicationMonth "--01"^^xsd:gMonth ;
+  ex:hasObjective "To compare morbidity, efficiency, and safety of percutaneous transperitoneal jejunostomy, percutaneous transgastric jejunal, and nasojejunal routes for enteral nutrition following major pancreatic resection." ;
+  ex:hasStudyDesign "non-randomized retrospective comparative study" ;
+  ex:hasAuthor ex:Study_014_Author1 ,
+               ex:Study_014_Author2 ,
+               ex:Study_014_Author3 ,
+               ex:Study_014_Author4 ,
+               ex:Study_014_Author5 ,
+               ex:Study_014_Author6 ,
+               ex:Study_014_Author7 ,
+               ex:Study_014_Author8 ;
+  ex:hasOutcome ex:Study_014_Outcome1 ;
+  ex:hasAnalysis ex:Study_014_Analysis ;
+  ex:hasIntervention ex:Study_014_Intervention ;
+  ex:hasRecruitment ex:Study_014_Recruitment ;
+  ex:hasParticipants ex:Study_014_Participants ;
+  ex:hasSample ex:Study_014_Sample ;
+  ex:hasMethod ex:Study_014_MethodToAssignUnits_1 ,
+               ex:Study_014_PrimaryOutcomeAnalysis_1 ,
+               ex:Study_014_StatisticalSoftware_1 ,
+               ex:Study_014_SamplingMethod_1 ,
+               ex:Study_014_DataCollectionMethod_1 ,
+               ex:Study_014_InterventionDeliveryMethod_1 .
+
+# Authors
+ex:Study_014_Author1 a ex:Author ;
+  ex:authorName "Mohammad Abu-Hilal" .
+
+ex:Study_014_Author2 a ex:Author ;
+  ex:authorName "Anil K Hemandas" .
+
+ex:Study_014_Author3 a ex:Author ;
+  ex:authorName "Mark McPhail" .
+
+ex:Study_014_Author4 a ex:Author ;
+  ex:authorName "Gaurav Jain" .
+
+ex:Study_014_Author5 a ex:Author ;
+  ex:authorName "Ioanna Panagiotopoulou" .
+
+ex:Study_014_Author6 a ex:Author ;
+  ex:authorName "Tina Scibelli" .
+
+ex:Study_014_Author7 a ex:Author ;
+  ex:authorName "Colin D Johnson" .
+
+ex:Study_014_Author8 a ex:Author ;
+  ex:authorName "Neil W Pearce" .
+
+# Outcome
+ex:Study_014_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Tube-related complications leading to ineffectual feeding or increased morbidity/patient discomfort." ;
+  ex:hasSecondaryOutcome "Postoperative surgical complications." ;
+  ex:hasSecondaryOutcome "Postoperative general (medical) complications." ;
+  ex:hasSecondaryOutcome "Time to full establishment of enteral nutrition." ;
+  ex:hasSecondaryOutcome "Time to full establishment of oral intake." ;
+  ex:hasSecondaryOutcome "Duration of tube feeding." ;
+  ex:hasSecondaryOutcome "Time to removal of the feeding tube." ;
+  ex:hasSecondaryOutcome "Length of hospital stay." .
+
+# Analysis
+ex:Study_014_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient" .
+
+# Intervention
+ex:Study_014_Intervention a ex:Intervention ;
+  ex:hasContent "Postoperative enteral nutrition via percutaneous transperitoneal jejunostomy, percutaneous transgastric jejunal, or nasojejunal tubes, starting within 24 h of operation using Nutrison standard formula (1 kcal/mL) at 10 mL/h and increased as tolerated to a maximum of 80 mL/h." ;
+  ex:hasUnitOfDelivery "individual patient" ;
+  ex:hasSetting "Postoperative inpatient care after major pancreatic resection at Southampton University Hospital." ;
+  ex:hasInterventionDeliverer "Surgeons and anaesthetists at the Hepato-Biliary-Pancreatic and Laparoscopic Surgical Unit." .
+
+# Recruitment
+ex:Study_014_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Hepato-Biliary-Pancreatic and Laparoscopic Surgical Unit, Southampton University Hospital." ;
+  ex:hasRecruitmentLocation "Southampton, United Kingdom" .
+
+# Participants
+ex:Study_014_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "All patients undergoing pancreatic resection (Whipple’s pancreaticoduodenectomy or total pancreatectomy) between January 2007 and June 2008 who received postoperative enteral nutrition." .
+
+# Sample
+ex:Study_014_Sample a ex:Sample ;
+  ex:hasSampleSize 100 ;
+  ex:hasSampleDetermination "Retrospective inclusion of all 100 pancreatic resections recorded in the unit’s prospectively maintained database between January 2007 and June 2008." .
+
+########################################################
+# Method instances with provenance
+########################################################
+
+# Method to assign units (non-random allocation)
+ex:Study_014_MethodToAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Patients were non-randomly assigned to percutaneous jejunostomy, percutaneous transgastric jejunal, or nasojejunal feeding tubes according to surgeon preference and intraoperative judgment." ;
+  ex:unitOfAssignment "individual patient" ;
+  ex:assignmentRestrictions "Allocation to feeding tube type was based on surgeon’s preference and intraoperative judgment; all three surgeons had used more than one technique." ;
+  ex:hasProvenance ex:Study_014_Snip1 .
+
+ex:Study_014_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Three techniques of feeding tube placement were employed... All three surgeons had used more than one technique, the choice was based on surgeon’s preference and intraoperative judgment." .
+
+# Primary outcome analysis (statistical tests)
+ex:Study_014_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Group differences in complications and other outcomes were analysed using Kruskal–Wallis tests for continuous variables and chi-squared tests for categorical variables, with significance at the two-tailed 95% level." ;
+  ex:hasProvenance ex:Study_014_Snip2 .
+
+ex:Study_014_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Measures of central tendency for continuous variables were compared using the Kruskal-Wallis test and categorical data were compared using the chi-squared test. Statistical significance was defined at the two-tailed 95% level." .
+
+# Statistical software
+ex:Study_014_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "Statistical analyses were performed using SPSS version 15.0 and MedCalc version 9.3.9." ;
+  ex:hasProvenance ex:Study_014_Snip3 .
+
+ex:Study_014_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Statistical analysis was performed using the Statistical Package for the Social Sciences (SPSS v. 15.0) and MedCalc v9.3.9." .
+
+# Sampling method
+ex:Study_014_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Retrospective analysis of all 100 pancreatic resection cases recorded in the prospectively maintained unit database between January 2007 and June 2008." ;
+  ex:hasProvenance ex:Study_014_Snip4 .
+
+ex:Study_014_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Data were retrospectively reviewed from a prospectively maintained database for all patients undergoing pancreatic resection (n=100: 93 Whipple’s pancreaticoduodenectomy and 7 total pancreatectomy) between January 2007 and June 2008." .
+
+# Data collection method
+ex:Study_014_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Clinical data on pancreatic resections and outcomes were obtained by retrospective review of a prospectively maintained database, with clinical records consulted when clarification was needed." ;
+  ex:hasProvenance ex:Study_014_Snip5 .
+
+ex:Study_014_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Data were retrospectively reviewed from a prospectively maintained database for all patients undergoing pancreatic resection... Clinical records were consulted when any clarifications were needed." .
+
+# Intervention delivery method (tube placement techniques)
+ex:Study_014_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "PJ tubes were placed using the needle catheter jejunostomy technique, PTGJ tubes were passed through the anterior gastric wall and buried in the gastric wall with the Witzel technique, and NJ tubes were inserted nasally and advanced into the efferent jejunal loop beyond all anastomoses." ;
+  ex:hasProvenance ex:Study_014_Snip6 .
+
+ex:Study_014_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "The PJ was performed with the needle catheter jejunostomy technique as originally described. PTGJ was performed through the anterior gastric wall and the extragastric part of the tube was buried in the gastric wall with the Witzel technique. The NJ tube was inserted nasally by the anaesthetist and manipulated past the anastomosis to lie well into the jejunum." .

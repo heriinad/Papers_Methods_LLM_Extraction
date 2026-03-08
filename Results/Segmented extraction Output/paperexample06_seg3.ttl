@@ -1,0 +1,38 @@
+ex:Study_006
+  ex:hasOutcome ex:Study_006_Outcome1 ;
+  ex:hasAnalysis ex:Study_006_Analysis ;
+  ex:hasIntervention ex:Study_006_Intervention ;
+  ex:hasRecruitment ex:Study_006_Recruitment ;
+  ex:hasParticipants ex:Study_006_Participants ;
+  ex:hasSample ex:Study_006_Sample .
+
+ex:Study_006_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Concordance between measurements from a telemedicine physical examination using the TytoPro mobile medical device and measurements from a conventional in-person physical examination." ;
+  ex:hasSecondaryOutcome "Sensitivity and specificity of the mobile medical device for each clinical variable, using the conventional in-person consultation as the gold standard." ;
+  ex:usesInstrument ex:Study_006_Instrument1,
+                   ex:Study_006_Instrument2 .
+
+ex:Study_006_Instrument1 a ex:Instrument ;
+  ex:instrumentName "TytoPro mobile medical device (TytoCare)" .
+
+ex:Study_006_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Standard examination equipment: digital thermometer, conventional stethoscope, and otoscope." .
+
+ex:Study_006_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual pediatric patient" .
+
+ex:Study_006_Intervention a ex:Intervention ;
+  ex:hasContent "Synchronous teleinterconsultation physical examination using the TytoPro mobile medical device, followed by a conventional in-person physical examination assessing the same clinical parameters." ;
+  ex:hasInterventionDeliverer "First-year pediatric resident performing the remote examination with the mobile device under guidance of a pediatrician in a remote room, followed by a different pediatrician performing the in-person examination." ;
+  ex:hasSetting "Emergency departments of 2 Brazilian pediatric hospitals." .
+
+ex:Study_006_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Emergency departments of 2 Brazilian pediatric hospitals after nurse triage classified patients as having nonurgent symptoms." ;
+  ex:hasRecruitmentLocation "Curitiba, Paraná, and São Paulo, Brazil (Pequeno Príncipe Hospital and Sabará Hospital Infantil)." .
+
+ex:Study_006_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Pediatric patients with clinical stability and low-complexity (nonurgent) symptoms, classified as green (standard) on the adapted Manchester Triage System, seen in the emergency departments of 2 Brazilian pediatric hospitals between January 1 and December 31, 2020." .
+
+ex:Study_006_Sample a ex:Sample ;
+  ex:hasSampleSize 690 ;
+  ex:hasSampleDetermination "Sample size calculated based on comparison of paired proportions and measurement concordance between examination methods (mobile device vs conventional in-person physical examination), as detailed in the trial protocol and statistical analysis plan." .

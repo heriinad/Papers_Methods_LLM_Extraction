@@ -1,0 +1,34 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_002 a ex:Study ;
+  ex:hasStudyName "Effects of a Community-Based Healthy Lifestyle Intervention Program (Co-HELP) among Adults with Prediabetes in a Developing Country: A Quasi-Experimental Study" ;
+  ex:hasDOI "10.1371/journal.pone.0167123" ;
+  ex:hasPublisher "PLOS ONE" ;
+  ex:hasPublicationYear "2016"^^xsd:gYear ;
+  ex:hasPublicationMonth "--12"^^xsd:gMonth ;
+  ex:hasStudyDesign "quasi-experimental study with repeated measures" ;
+  ex:hasObjective "To determine the effects of community-based lifestyle interventions delivered to adults with prediabetes and their health-related quality of life as compared to the usual care group." ;
+  ex:hasHypothesis "A community-based approach to lifestyle modification is more effective than usual care for patients with prediabetes." ;
+  ex:hasAuthor ex:Study_002_Author1 ,
+              ex:Study_002_Author2 ,
+              ex:Study_002_Author3 ,
+              ex:Study_002_Author4 ,
+              ex:Study_002_Author5 .
+
+ex:Study_002_Author1 a ex:Author ;
+  ex:authorName "Norliza Ibrahim" .
+
+ex:Study_002_Author2 a ex:Author ;
+  ex:authorName "Foong Ming Moy" .
+
+ex:Study_002_Author3 a ex:Author ;
+  ex:authorName "Intan Attikah Nur Awalludin" .
+
+ex:Study_002_Author4 a ex:Author ;
+  ex:authorName "Zainudin Mohd Ali" .
+
+ex:Study_002_Author5 a ex:Author ;
+  ex:authorName "Ikram Shah Ismail" .

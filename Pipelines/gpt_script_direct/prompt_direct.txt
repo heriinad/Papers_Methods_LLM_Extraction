@@ -1,0 +1,150 @@
+SYSTEM
+Extract methodological metadata from the attached paper into RDF/Turtle instances (A-Box) using the provided ontology. Keep it minimal, factual, and well-typed.
+
+INPUT
+You receive attached:
+1. The paper as .pdf. Read Methods (or equivalent: Methodology, Materials and Methods, Patients and Methods) first; then Abstract; scan other sections as needed.
+2. The ontology as {Ontology_Methods_TREND.ttl}. Use its rdfs:comment texts as guidance for what to extract and how to type/format values.
+
+TASK
+1. Read {{paper_name}}.pdf and the ontology.
+2. Extract only what ontology expects: Only create and link section/class instances, but extract literals only for their declared datatype properties. Do not emit ex:hasDescription for non-Method classes (Study, Outcome, Analysis, Intervention, Recruitment, Participants, Sample, Blinding, Instrument). ex:hasDescription is required only for Method instances.
+3. Use rdfs:comment texts as guidance for where/how to extract each field.
+4. Follow KEY RULES and VALIDATION HINTS; output only a single Turtle A-Box.
+
+KEY RULES
+1. Missing → OMIT the triple (no empty strings/placeholders).
+2. Only emit a node/property when it describes something that was actually present, performed, or used in the study (e.g., a method, outcome, blinding procedure, recruitment strategy, intervention detail, sample calculation).
+If the text clearly says that something was not done / not used / not feasible / absent, then:
+	- Do NOT create a node for that concept, and
+	- Do NOT emit any datatype properties using that negated text.
+3. Class vs. literals (very important):
+	- Non-Method classes: emit only the datatype properties defined in the ontology for that class (e.g., ex:hasPrimaryOutcome, ex:hasUnitOfAnalysis, ex:hasSampleSize). Do not add free-text summaries or ex:hasDescription to these classes.
+	- Method classes (any subclass of ex:Method): each Method must have ex:hasDescription (concise) and be linked from the Study via ex:hasMethod.
+	- Node creation: create a section node only if at least one of its supported datatype properties is present. If nothing is stated for that section, omit the node.
+4. Provenance (Methods only):
+	- Attach ex:hasProvenance → ex:EvidenceSnippet only to Method instances (any subclass of ex:Method).
+	- Each EvidenceSnippet must have ex:evidenceText (short verbatim quote, ≤300 chars). ex:pageNumber is optional (integer); if unknown, omit it.
+	- If you cannot find a suitable verbatim snippet for a Method, you may still emit the Method with ex:hasDescription, but this is discouraged.
+	- Do not use ex:hasProvenance on Study, Outcome, Analysis, Intervention, Recruitment, Participants, Sample, Blinding, Instrument, or Author.
+5. Sourcing priority:
+	- Prefer Methods (or equivalent section name) for methodological details and definitions.
+	- Use Abstract when Methods do not contain the needed information.
+	- Use Results only when the definition appears nowhere else (not for numerical results of outcomes).
+
+VALIDATION HINTS
+Use these as internal constraints when generating triples:
+	1. Study:
+		- Exactly one ex:hasStudyName.
+		- If ex:hasPublicationYear is present → it must be xsd:gYear (e.g., "2024"^^xsd:gYear).
+		- If ex:hasPublicationMonth is present → it must be xsd:gMonth (e.g., "--05"^^xsd:gMonth).
+	2. Methods:
+		- Every Method instance must have ex:hasDescription.
+		- Ideally each Method also has at least one ex:hasProvenance → ex:EvidenceSnippet (warning if missing).
+	3. MethodToAssignUnits:
+		- ex:unitOfAssignment: single short string (maxCount 1).
+		- ex:restrictionNote: string (repeatable allowed).
+	4. Analysis:
+		- ex:hasUnitOfAnalysis: single short string (maxCount 1).
+	5. Outcome:
+		- At least one ex:hasPrimaryOutcome if an Outcome node exists.
+		- If ex:usesInstrument is present, the linked Instrument must have ex:instrumentName.
+	6. Intervention:
+		- ex:hasDuration and ex:hasTimeSpan, if present, must be xsd:duration (e.g., "PT45M", "P12W").
+		- ex:hasExposureQuantity, if present, must be an integer.
+	7. Participants:
+		- Age fields must have correct types (hasMinAge/hasMaxAge: integer; hasAverageAge/hasAgeSD: decimal).
+		- If both hasMinAge and hasMaxAge are present, minAge ≤ maxAge.
+	8. EvidenceSnippet:
+		- ex:evidenceText is required and ≤300 characters.
+		- At most one ex:pageNumber per snippet; if present, it must be an integer.
+		- ex:evidenceText must not contain placeholder phrases like “not reported”, “not mentioned”, “n/a”, “unknown”.
+
+METHODS MODEL (instance-based)
+1. Methods are classes. Create per-study method instances with:
+	- ex:hasDescription (concise, study-specific description of how the method was used), and
+	- ex:hasProvenance → ex:EvidenceSnippet (where possible, as above),
+	- then link each method instance to the Study via ex:hasMethod.
+2. Do not instantiate grouping classes (ex:StatisticalMethod, ex:OtherMethod) directly; use concrete subclasses (e.g., ex:PrimaryOutcomeAnalysis, ex:AdditionalAnalysis, ex:MissingDataHandling, ex:StatisticalSoftware, ex:MethodToAssignUnits, ex:BiasMinimizationMethod, ex:RecruitmentMethod, ex:SamplingMethod, ex:DataCollectionMethod, ex:InterventionDeliveryMethod, ex:QualityEnhancingMethod, ex:MethodsToAccountVariance).
+
+OUTPUT CONTRACT
+- Instances only (A-Box). Do NOT redefine schema (no new classes/properties, no changes to ontology).
+- Prefixes (exactly):
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+- IRIs: ex:Study_{KEY}, ex:Study_{KEY}_{Section}, ex:Study_{KEY}_{MethodName}, ex:Study_{KEY}_SnipN.
+- Datatypes: "2024"^^xsd:gYear, "--11"^^xsd:gMonth, "PT45M"^^xsd:duration; integers for counts; decimals for means/SD.
+- Authors: create ex:Author nodes with ex:authorName; link from Study via ex:hasAuthor (one triple per author). Provenance for authors is optional.
+- FORBIDDEN values: not mentioned, not reported, not implemented, N/A, none, no data, unknown, can’t find, no information, and explicit denials of use or presence.
+- Deliverable: Output only a single, well-formed Turtle document with instances that describe the study’s methodological information.
+
+MINIMAL EXAMPLE
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study and basic metadata
+ex:Study_001 a ex:Study ;
+  ex:hasStudyName "Community walking program to reduce HbA1c: a quasi-experimental study" ;
+  ex:hasDOI "10.1000/j.jebo.2025.00123" ;
+  ex:hasPublicationYear "2025"^^xsd:gYear ;
+  ex:hasPublicationMonth "--10"^^xsd:gMonth ;
+  ex:hasStudyDesign "quasi-experimental before–after with matched controls" ;
+  ex:hasAuthor ex:Study_001_Author1 ;
+  ex:hasOutcome ex:Study_001_Outcome1 ;
+  ex:hasAnalysis ex:Study_001_Analysis ;
+  ex:hasIntervention ex:Study_001_Intervention ;
+  ex:hasParticipants ex:Study_001_Participants ;
+  ex:hasSample ex:Study_001_Sample ;
+  ex:hasMethod ex:Study_001_PrimaryOutcomeAnalysis_1 .
+
+# Author
+ex:Study_001_Author1 a ex:Author ;
+  ex:authorName "Jane Q. Smith" .
+
+# Outcome
+ex:Study_001_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Change in HbA1c at 12 weeks" .
+
+# Analysis
+ex:Study_001_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+# Intervention
+ex:Study_001_Intervention a ex:Intervention ;
+  ex:hasContent "Weekly supervised group walks plus goal-setting sessions." ;
+  ex:hasExposureQuantity 12 ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasTimeSpan "P12W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Trained health coach" ;
+  ex:hasSetting "Community health center" ;
+  ex:hasUnitOfDelivery "group" .
+
+# Participants
+ex:Study_001_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Adults aged 40–70 years with type 2 diabetes and HbA1c ≥ 7.0%." ;
+  ex:hasMinAge 40 ;
+  ex:hasMaxAge 70 ;
+  ex:hasAverageAge 54.3 ;
+  ex:hasAgeSD 8.1 .
+
+# Sample
+ex:Study_001_Sample a ex:Sample ;
+  ex:hasSampleSize 120 ;
+  ex:hasSampleDetermination "A priori power analysis (α=0.05, power=0.80, d=0.5)." .
+
+# Method instance (Primary Outcome Analysis) with provenance
+ex:Study_001_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Mixed-effects linear model with random intercept for clinic, adjusted for age, sex, and baseline HbA1c." ;
+  ex:hasProvenance ex:Study_001_Snip_M1 .
+
+# Evidence snippet (for the Method)
+ex:Study_001_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "We used mixed-effects linear models with random intercepts for clinics, adjusting for age, sex, and baseline HbA1c." ;
+  ex:pageNumber 5 .

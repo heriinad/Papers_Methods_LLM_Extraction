@@ -1,0 +1,100 @@
+ex:Study_006_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Percentage concordance between mobile-device and in-person examinations, using McNemar test for equal positive-result proportions and κ coefficients with 95% CIs interpreted by Landis and Koch criteria." ;
+  ex:hasProvenance ex:Study_006_Snip_M1 .
+
+ex:Study_006 hasMethod ex:Study_006_PrimaryOutcomeAnalysis_1 .
+
+ex:Study_006_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Calculated sensitivity and specificity of the mobile medical device for each clinical variable, treating the conventional in-person consultation as the gold standard." ;
+  ex:hasProvenance ex:Study_006_Snip_M2 .
+
+ex:Study_006 hasMethod ex:Study_006_AdditionalAnalysis_1 .
+
+ex:Study_006_AdditionalAnalysis_2 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Conducted a sensitivity analysis restricted to patients with diagnoses associated with a skin condition to reassess sensitivity and concordance." ;
+  ex:hasProvenance ex:Study_006_Snip_M11 .
+
+ex:Study_006 hasMethod ex:Study_006_AdditionalAnalysis_2 .
+
+ex:Study_006_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "Analyses were performed using IBM SPSS Statistics software version 20.0." ;
+  ex:hasProvenance ex:Study_006_Snip_M3 .
+
+ex:Study_006 hasMethod ex:Study_006_StatisticalSoftware_1 .
+
+ex:Study_006_MethodAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Nonrandomized single-arm design in which individual pediatric patients underwent both remote mobile-device teleinterconsultation and conventional in-person physical examination." ;
+  ex:unitOfAssignment "individual" ;
+  ex:assignmentRestrictions "Single-arm nonrandomized trial; each patient received both teleinterconsultation and in-person examination." ;
+  ex:hasProvenance ex:Study_006_Snip_M4 .
+
+ex:Study_006 hasMethod ex:Study_006_MethodAssignUnits_1 .
+
+ex:Study_006_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Recruited pediatric patients with stable, low-complexity nonurgent symptoms attending the emergency departments of two Brazilian pediatric hospitals between January and December 2020 after nurse triage." ;
+  ex:hasProvenance ex:Study_006_Snip_M5 .
+
+ex:Study_006 hasMethod ex:Study_006_RecruitmentMethod_1 .
+
+ex:Study_006_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Nonprobability sample including all eligible emergency-department pediatric patients with stable nonurgent symptoms seen at the two hospitals during the 2020 study period." ;
+  ex:hasProvenance ex:Study_006_Snip_M6 .
+
+ex:Study_006 hasMethod ex:Study_006_SamplingMethod_1 .
+
+ex:Study_006_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "During teleinterconsultation, the remote pediatrician recorded examination data in the device dashboard in real time and then transferred them to the electronic health record using a study-specific data collection sheet; the second pediatrician completed the same sheet after the in-person exam." ;
+  ex:hasProvenance ex:Study_006_Snip_M7 .
+
+ex:Study_006 hasMethod ex:Study_006_DataCollectionMethod_1 .
+
+ex:Study_006_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Teleinterconsultation was delivered by a first-year pediatric resident using the mobile device in the emergency department while a pediatrician in a remote room guided the examination in real time." ;
+  ex:hasProvenance ex:Study_006_Snip_M8 .
+
+ex:Study_006 hasMethod ex:Study_006_InterventionDeliveryMethod_1 .
+
+ex:Study_006_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "All participating physicians were trained in data collection and required to complete all examination items on the standardized data collection sheet to minimize data loss." ;
+  ex:hasProvenance ex:Study_006_Snip_M9 .
+
+ex:Study_006 hasMethod ex:Study_006_QualityEnhancingMethod_1 .
+
+ex:Study_006_QualityEnhancingMethod_2 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Study conduct followed the TREND guideline for nonrandomized evaluations and reporting adhered to the CONSORT guideline." ;
+  ex:hasProvenance ex:Study_006_Snip_M10 .
+
+ex:Study_006 hasMethod ex:Study_006_QualityEnhancingMethod_2 .
+
+ex:Study_006_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "The primary outcome was concordance between measurements from the mobile device vs measurements from the in-person clinical assessment.18 The McNemar test was used to check for equal proportions of positive results in the tests." .
+
+ex:Study_006_Snip_M2 a ex:EvidenceSnippet ;
+  ex:evidenceText "The secondary outcome was the sensitivity and specificity of the mobile medical device. Sensitivity and specificity were calculated for each variable considering the results of the conventional consultation as the gold standard." .
+
+ex:Study_006_Snip_M3 a ex:EvidenceSnippet ;
+  ex:evidenceText "All analyses were performed using IBM SPSS Statistics software, version 20.0 (IBM Corporation)." .
+
+ex:Study_006_Snip_M4 a ex:EvidenceSnippet ;
+  ex:evidenceText "This prospective multicenter single-arm nonrandomized controlled trial was conducted to assess the ability of a mobile device to accurately perform remote physical examinations as part of a telemedicine consultation." .
+
+ex:Study_006_Snip_M5 a ex:EvidenceSnippet ;
+  ex:evidenceText "A total of 690 pediatric patients seen in the emergency department of 2 Brazilian pediatric hospitals between January 1 and December 31, 2020, were included (eFigure in Supplement 2). Eligible patients had stable conditions and low-complexity (nonurgent) symptoms" .
+
+ex:Study_006_Snip_M6 a ex:EvidenceSnippet ;
+  ex:evidenceText "A total of 690 pediatric patients seen in the emergency department of 2 Brazilian pediatric hospitals between January 1 and December 31, 2020, were included (eFigure in Supplement 2)." .
+
+ex:Study_006_Snip_M7 a ex:EvidenceSnippet ;
+  ex:evidenceText "As the resident performed the examination, the data were viewed in real time and recorded by the pediatrician in the device’s dashboard, then transferred to the patient’s electronic health record using a data collection sheet specifically designed for the study." .
+
+ex:Study_006_Snip_M8 a ex:EvidenceSnippet ;
+  ex:evidenceText "After patients had been screened by a nurse and classified as having nonurgent symptoms, they were first assessed by a first-year pediatric resident using the device and a pediatrician located in a remote room who guided the resident through the teleinterconsultation." .
+
+ex:Study_006_Snip_M9 a ex:EvidenceSnippet ;
+  ex:evidenceText "All physicians who participated in the study were trained to perform data collection. Because all of the data from the examinations were required to be collected, data loss was minimized." .
+
+ex:Study_006_Snip_M10 a ex:EvidenceSnippet ;
+  ex:evidenceText "This study was conducted according to the Transparent Reporting of Evaluations with Nonrandomized Designs (TREND) guideline,13 and results were reported according to the Consolidated Standards of Reporting Trials (CONSORT) guideline.14" .
+
+ex:Study_006_Snip_M11 a ex:EvidenceSnippet ;
+  ex:evidenceText "When a sensitivity analysis was performed including only patients with a diagnosis associated with a skin condition, there were improvements in sensitivity and concordance (eTable 2 in Supplement 2)." .

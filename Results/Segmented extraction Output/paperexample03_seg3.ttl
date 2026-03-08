@@ -1,0 +1,44 @@
+ex:Study_003
+  ex:hasOutcome ex:Study_003_Outcome1 ;
+  ex:hasAnalysis ex:Study_003_Analysis ;
+  ex:hasIntervention ex:Study_003_Intervention ;
+  ex:hasRecruitment ex:Study_003_Recruitment ;
+  ex:hasParticipants ex:Study_003_Participants ;
+  ex:hasSample ex:Study_003_Sample .
+
+ex:Study_003_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Newborn sucking ability." ;
+  ex:hasPrimaryOutcome "Newborn breastfeeding ability." ;
+  ex:hasPrimaryOutcome "Maternal breastfeeding self-efficacy." ;
+  ex:hasSecondaryOutcome "Success rate of breastfeeding after skin-to-skin contact (SSC)." ;
+  ex:usesInstrument ex:Study_003_Instrument1 ,
+                   ex:Study_003_Instrument2 .
+
+ex:Study_003_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Infant Breastfeeding Assessment Tool (IBFAT)" ;
+  ex:hasReliabilityMeasure "Chinese version previously used in Taiwan studies with good reliability." .
+
+ex:Study_003_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Breastfeeding Self-Efficacy Scale-Short Form (BSES-SF)" ;
+  ex:hasReliabilityMeasure "Chinese version with good reliability and validity among Mandarin-speaking Chinese mothers." .
+
+ex:Study_003_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "mother–infant dyad" .
+
+ex:Study_003_Intervention a ex:Intervention ;
+  ex:hasContent "Intervention group received uninterrupted maternal–infant skin-to-skin contact for 60 minutes immediately after birth, compared with routine care including early SSC of 20 minutes in the control group after initial neonatal assessments." ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasUnitOfDelivery "mother–infant dyad" ;
+  ex:hasSetting "Delivery room and obstetrics–postpartum ward of National Taiwan University Hospital Hsin-Chu Branch, Hsin-Chu, Taiwan." ;
+  ex:hasInterventionDeliverer "Obstetrics–postpartum ward nurses." .
+
+ex:Study_003_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Delivery room of the National Taiwan University Hospital Hsin-Chu Branch, a regional teaching hospital with approximately 700 births annually." ;
+  ex:hasRecruitmentLocation "Hsin-Chu, Taiwan." .
+
+ex:Study_003_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Inclusion: women with vaginal delivery of singleton pregnancies at 37–42 gestational weeks, infant birth weight 2500–4000 g, and ability of the mother to listen, speak, read, and write in Chinese, who agreed to postpartum mother–infant skin contact. Exclusion: high-risk pregnancy or obstetric complications; refusal to breastfeed or plan for formula feeding before delivery; medically necessary interruption of skin contact (e.g., postpartum hemorrhage, severe perineal laceration); breast structural abnormalities affecting neonatal sucking (flat or inverted nipples); newborn requiring immediate admission to infant observation room or neonatal intensive care unit; 1-minute Apgar score < 7; congenital malformations such as cleft lip." .
+
+ex:Study_003_Sample a ex:Sample ;
+  ex:hasSampleSize 104 ;
+  ex:hasSampleDetermination "Sample size estimated for a moderate effect size of 0.25, α error 0.05, and 80% power, yielding 52 mother–infant dyads per group (total 104 participants)." .

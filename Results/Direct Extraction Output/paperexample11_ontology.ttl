@@ -1,0 +1,126 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study and basic metadata
+ex:Study_011 a ex:Study ;
+  ex:hasStudyName "Kyphoplasty for treatment of osteoporotic vertebral fractures: a prospective non-randomized study" ;
+  ex:hasDOI "10.1007/s00586-004-0691-7" ;
+  ex:hasPublisher "Springer-Verlag" ;
+  ex:hasPublicationYear "2004"^^xsd:gYear ;
+  ex:hasPublicationMonth "--04"^^xsd:gMonth ;
+  ex:hasObjective "Assess pain relief and deformity reduction over one year after kyphoplasty for osteoporotic vertebral body compression fractures." ;
+  ex:hasStudyDesign "prospective non-randomized study" ;
+  ex:hasAuthor ex:Study_011_Author1 ,
+              ex:Study_011_Author2 ,
+              ex:Study_011_Author3 ,
+              ex:Study_011_Author4 ;
+  ex:hasOutcome ex:Study_011_Outcome1 ;
+  ex:hasAnalysis ex:Study_011_Analysis ;
+  ex:hasIntervention ex:Study_011_Intervention ;
+  ex:hasParticipants ex:Study_011_Participants ;
+  ex:hasSample ex:Study_011_Sample ;
+  ex:hasMethod ex:Study_011_AdditionalAnalysis_1 ,
+               ex:Study_011_StatisticalSoftware_1 ,
+               ex:Study_011_DataCollectionMethod_1 ,
+               ex:Study_011_InterventionDeliveryMethod_1 ,
+               ex:Study_011_QualityEnhancingMethod_1 .
+
+# Authors
+ex:Study_011_Author1 a ex:Author ;
+  ex:authorName "Ulrich Berlemann" .
+
+ex:Study_011_Author2 a ex:Author ;
+  ex:authorName "Torsten Franz" .
+
+ex:Study_011_Author3 a ex:Author ;
+  ex:authorName "Rene Orler" .
+
+ex:Study_011_Author4 a ex:Author ;
+  ex:authorName "Paul F. Heini" .
+
+# Outcome
+ex:Study_011_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Change in focal back pain measured by a 0–10 visual analogue scale (VAS) from pre-operative baseline to one-year follow-up after kyphoplasty." ;
+  ex:hasSecondaryOutcome "Radiographic change in local vertebral kyphosis angle (degrees) from baseline to one-year follow-up." ;
+  ex:hasSecondaryOutcome "Safety outcomes: cement leakage from treated vertebrae and occurrence of new vertebral fractures, including adjacent levels, during follow-up." ;
+  ex:usesInstrument ex:Study_011_Instrument1 ,
+                   ex:Study_011_Instrument2 .
+
+# Instruments
+ex:Study_011_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Visual analogue scale (VAS) 0–10 for focal back pain" .
+
+ex:Study_011_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Standing or supine spinal radiographs measuring vertebral kyphosis angle between endplates" ;
+  ex:hasReliabilityMeasure "Interobserver agreement Kappa = 0.81" .
+
+# Analysis
+ex:Study_011_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "vertebral body" .
+
+# Intervention
+ex:Study_011_Intervention a ex:Intervention ;
+  ex:hasContent "Percutaneous balloon kyphoplasty of osteoporotic vertebral body compression fractures using bilateral transpedicular inflatable bone tamps and PMMA cement; in some patients combined with adjacent-level vertebroplasty." ;
+  ex:hasSetting "Hospital operating room with radiolucent table and fluoroscopic (image intensifier) guidance." .
+
+# Participants
+ex:Study_011_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Patients with osteoporotic vertebral body compression fractures causing focal back pain and at least 10° kyphosis or increasing deformity on initial mobilisation." ;
+  ex:hasMinAge 34 ;
+  ex:hasMaxAge 79 ;
+  ex:hasAverageAge 65.5 .
+
+# Sample
+ex:Study_011_Sample a ex:Sample ;
+  ex:hasSampleSize 24 .
+
+#################################################################
+# Methods (study-specific) with provenance
+#################################################################
+
+# Additional statistical analysis: multiple regression
+ex:Study_011_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Stepwise forward multiple regression with fracture correction (degrees) as dependent variable and age, gender, treated level, fracture age, and pre-operative kyphosis as predictors (α = 0.05)." ;
+  ex:isMethodOf ex:Study_011 ;
+  ex:hasProvenance ex:Study_011_Snip1 .
+
+ex:Study_011_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Multiple regression analysis was conducted to determine the relative importance of the possible independent factors (age, gender, treated level, fracture age and pre-operative kyphosis) as predictors of the final achieved fracture reduction." .
+
+# Statistical software
+ex:Study_011_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "Statistical analyses were performed using Statistica 6.0 software (StatSoft, Tulsa, OK, USA)." ;
+  ex:isMethodOf ex:Study_011 ;
+  ex:hasProvenance ex:Study_011_Snip2 .
+
+ex:Study_011_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "A stepwise, forward-selection, multiple regression analysis was computed with fracture correction as the dependent variable, using Statistica 6.0 software (StatSoft, Tulsa, OK, USA), with a significance level set at p =0.05." .
+
+# Data collection method
+ex:Study_011_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Vertebral kyphosis was measured on standing or, when necessary, supine radiographs at baseline and 2–3, 5–6, and 12 months; focal back pain was recorded pre-operatively and at follow-up using a 0–10 VAS." ;
+  ex:isMethodOf ex:Study_011 ;
+  ex:hasProvenance ex:Study_011_Snip3 .
+
+ex:Study_011_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "The focal back pain in all patients was determined by VAS scores (from 0 no pain to 10 worst imaginable pain) pre-operatively and at the follow-up investigations." .
+
+# Intervention delivery method
+ex:Study_011_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Percutaneous bilateral transpedicular kyphoplasty under image intensifier control using bone biopsy needles exchanged for working cannulas, inflatable bone tamps, and PMMA cement; patients were mobilised without external bracing after anaesthesia." ;
+  ex:isMethodOf ex:Study_011 ;
+  ex:hasProvenance ex:Study_011_Snip4 .
+
+ex:Study_011_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Under image intensifier control, eight-gauge 6-inch bone marrow biopsy needles were percutaneously placed through stab incisions into the fractured vertebral body. Inflatable bone tamps were then placed into the vertebral bodies bilaterally." .
+
+# Quality-enhancing method: reliability of measurements
+ex:Study_011_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Kyphosis measurements were made independently by two observers using predefined anatomic landmarks; their average was used, and interobserver reliability was assessed with Kappa = 0.81." ;
+  ex:isMethodOf ex:Study_011 ;
+  ex:hasProvenance ex:Study_011_Snip5 .
+
+ex:Study_011_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "After defining the anatomic landmarks in collaboration, the measurements were taken independently by two different observers (their average serving as the final result). The interobserver reliability was assessed using the Kappa test with a 0.81 agreement." .

@@ -1,0 +1,64 @@
+ex:Study_01457
+  ex:hasOutcome ex:Study_01457_Outcome1 ;
+  ex:hasAnalysis ex:Study_01457_Analysis ;
+  ex:hasIntervention ex:Study_01457_Intervention ;
+  ex:hasRecruitment ex:Study_01457_Recruitment ;
+  ex:hasParticipants ex:Study_01457_Participants ;
+  ex:hasSample ex:Study_01457_Sample .
+
+ex:Study_01457_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Change in health-related quality of life between CBT and TAU groups at 6-month follow-up, measured by the 12-item Short Form Health Survey (SF-12)." ;
+  ex:hasSecondaryOutcome "Changes in anxiety symptoms over time measured with the Generalized Anxiety Disorder Questionnaire (GAD-7)." ;
+  ex:hasSecondaryOutcome "Changes in depressive symptoms over time measured with the Patient Health Questionnaire-9 (PHQ-9)." ;
+  ex:hasSecondaryOutcome "Changes in atrial fibrillation symptom severity over time measured with the symptom component of the University of Toronto Atrial Fibrillation Severity Scale (AFSS)." ;
+  ex:hasSecondaryOutcome "Changes in illness perception over time measured with the Brief Illness Perception Questionnaire (BIPQ)." ;
+  ex:usesInstrument ex:Study_01457_Instrument1 ,
+                   ex:Study_01457_Instrument2 ,
+                   ex:Study_01457_Instrument3 ,
+                   ex:Study_01457_Instrument4 ,
+                   ex:Study_01457_Instrument5 .
+
+ex:Study_01457_Instrument1 a ex:Instrument ;
+  ex:instrumentName "12-item Short Form Health Survey (SF-12)" .
+
+ex:Study_01457_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Patient Health Questionnaire-9 (PHQ-9)" ;
+  ex:hasReliabilityMeasure "Chinese version: internal consistency Cronbach’s α = 0.82; 2-week test–retest reliability r = 0.76." .
+
+ex:Study_01457_Instrument3 a ex:Instrument ;
+  ex:instrumentName "Generalized Anxiety Disorder Questionnaire (GAD-7)" ;
+  ex:hasReliabilityMeasure "Internal consistency Cronbach’s α = 0.92; test–retest reliability intraclass correlation coefficient = 0.83." .
+
+ex:Study_01457_Instrument4 a ex:Instrument ;
+  ex:instrumentName "Brief Illness Perception Questionnaire (BIPQ)" ;
+  ex:hasReliabilityMeasure "Chinese version: Cronbach’s α = 0.77." .
+
+ex:Study_01457_Instrument5 a ex:Instrument ;
+  ex:instrumentName "University of Toronto Atrial Fibrillation Severity Scale (AFSS) symptom component" ;
+  ex:hasReliabilityMeasure "Internal consistency Cronbach’s α = 0.67 for health care usage, 0.94 for AF burden, and 0.72 for AF severity; 3‑month test–retest reliability r = 0.71, 0.75, and 0.64 respectively." .
+
+ex:Study_01457_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient" .
+
+ex:Study_01457_Intervention a ex:Intervention ;
+  ex:hasContent "Cognitive behavioral therapy focused on anxiety symptoms delivered in ten face-to-face sessions over 10 weeks, including psychoeducation about paroxysmal atrial fibrillation and CBT principles, self-awareness training, interoceptive and activity-based exposure, habitual reversal, cognitive restructuring, behavioral activation, anxiety management, relapse prevention, and review, supported by a patient handbook and weekly therapist-guided homework." ;
+  ex:hasExposureQuantity 10 ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasTimeSpan "P10W"^^xsd:duration ;
+  ex:hasActivitiesToIncreaseCompliance "Therapist-guided weekly homework assignments and telephone notification (approximately 10–15 minutes per person) before or during the course of treatment." ;
+  ex:hasUnitOfDelivery "individual (one-to-one) sessions" ;
+  ex:hasSetting "Face-to-face sessions conducted at the Department of Cardiology and Psychiatry of a comprehensive tertiary hospital in China." ;
+  ex:hasInterventionDeliverer "Two trained psychologists with at least two years of CBT clinical experience." .
+
+ex:Study_01457_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Department of Cardiology and Psychiatry at a comprehensive tertiary hospital." ;
+  ex:hasRecruitmentLocation "Peking University People’s Hospital, Beijing, China." .
+
+ex:Study_01457_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Inclusion: adults aged 18–75 years; atrial fibrillation diagnosed per 2020 ESC Guidelines, confirmed by 12-lead ECG and cardiologist examination; paroxysmal atrial fibrillation with spontaneous return to sinus rhythm within one week; ability to read and write Chinese. Exclusion: severe complications such as unstable coronary artery disease, severe systolic dysfunction with heart failure (ejection fraction ≤35%), recent thoracic surgery, terminal or malignant disease with 1‑year survival limitation, psychiatric conditions inhibiting participation, regular psychological therapy, participation in another study, or cognitive impairment impeding involvement." ;
+  ex:hasMinAge 18 ;
+  ex:hasMaxAge 75 .
+
+ex:Study_01457_Sample a ex:Sample ;
+  ex:hasSampleSize 90 ;
+  ex:hasSampleDetermination "Determined a required sample size of 60 patients to detect a significant difference in the primary HRQoL outcome between control and intervention groups; anticipating a 10% dropout rate, this was increased to 67 participants (34 per group), and 90 patients were ultimately enrolled and allocated (45 per group)." .

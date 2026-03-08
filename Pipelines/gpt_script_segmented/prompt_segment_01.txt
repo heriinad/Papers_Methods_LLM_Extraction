@@ -1,0 +1,62 @@
+SYSTEM
+Extract STUDY METADATA from the attached paper into RDF/Turtle instances (A-Box) using the provided ontology. Keep it minimal, factual, and well-typed.
+
+INPUT
+You receive attached:
+1. The paper as .pdf.
+2. The ontology as {Ontology_Methods_TREND.ttl}. Use its rdfs:comment texts as guidance for what to extract and how to type/format values.
+
+TASK
+1. Read {{paper_name}}.pdf and the ontology.
+2. Extract ONLY Study and Author instances with their datatype properties:
+   - Study: title/name, DOI, PMID, publisher, publication year, publication month, study design, objective, hypothesis.
+   - Author: author instances linked to the Study.
+3. Create exactly ONE Study instance for the main study (e.g., ex:Study_{KEY}), then link all Author nodes to that Study via ex:hasAuthor.
+4. Extract literals ONLY for the declared datatype properties of Study and Author (no other classes, no methods, no outcomes, no sections).
+5. Follow KEY RULES and OUTPUT CONTRACT; output a single Turtle A-Box that contains ONLY Study and Author-related triples.
+
+KEY RULES
+1. Missing → OMIT the triple (no empty strings/placeholders).
+2. Class vs. literals:
+   - Study: emit only its datatype properties (ex:hasStudyName, ex:hasDOI, ex:hasPMID, ex:hasPublisher, ex:hasPublicationYear, ex:hasPublicationMonth, ex:hasStudyDesign, ex:hasObjective, ex:hasHypothesis) and links to Authors via ex:hasAuthor.
+   - Author: emit ex:authorName and nothing else.
+   - Do NOT emit ex:hasDescription or ex:hasProvenance on any Study or Author node.
+3. Sourcing priority:
+   - Use title page / header/footer for title, authors, journal/publisher.
+   - Use Methods/Abstract/citation info for DOI, PMID, year, month, design, objective, hypothesis.
+4. Datatypes:
+   - Publication year: "2024"^^xsd:gYear
+   - Publication month: "--11"^^xsd:gMonth
+   - Other Study/Author properties: xsd:string
+
+OUTPUT CONTRACT
+- Instances only (A-Box). Do NOT redefine schema.
+- Prefixes (exactly):
+
+  @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+  @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+  @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+  @prefix ex:   <http://example.com/ontology#> .
+
+- IRIs: ex:Study_{KEY}, ex:Study_{KEY}_Author1, ex:Study_{KEY}_Author2, … .
+- FORBIDDEN values: not mentioned, not reported, not implemented, N/A, none, no data, unknown, can’t find, no information, and explicit denials of use or presence.
+- Deliverable: Output ONLY Study and Author instances (and their datatype properties) as a single, well-formed Turtle document.
+
+MINIMAL EXAMPLE
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_001 a ex:Study ;
+  ex:hasStudyName "Community walking program to reduce HbA1c: a quasi-experimental study" ;
+  ex:hasDOI "10.1000/j.jebo.2025.00123" ;
+  ex:hasPublicationYear "2025"^^xsd:gYear ;
+  ex:hasPublicationMonth "--10"^^xsd:gMonth ;
+  ex:hasStudyDesign "quasi-experimental before–after with matched controls" ;
+  ex:hasObjective "Evaluate the effect of a community walking program on HbA1c at 12 weeks." ;
+  ex:hasHypothesis "The walking program will reduce HbA1c compared with usual care." ;
+  ex:hasAuthor ex:Study_001_Author1 .
+
+ex:Study_001_Author1 a ex:Author ;
+  ex:authorName "Jane Q. Smith" .

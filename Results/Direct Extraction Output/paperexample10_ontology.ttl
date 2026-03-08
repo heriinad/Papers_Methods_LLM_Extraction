@@ -1,0 +1,256 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study
+#################################################################
+
+ex:Study_010 a ex:Study ;
+  ex:hasStudyName "Long-Term Cardiac Outcomes of Treating Chronic Chagas Disease with Benznidazole versus No Treatment: A Nonrandomized Trial" ;
+  ex:hasDOI "10.7326/0003-4819-144-10-200605160-00006" ;
+  ex:hasPublisher "American College of Physicians" ;
+  ex:hasPublicationYear "2006"^^xsd:gYear ;
+  ex:hasPublicationMonth "--05"^^xsd:gMonth ;
+  ex:hasObjective "To compare long-term outcomes of patients with nonacute Chagas disease treated with benznidazole versus outcomes of those who did not receive treatment." ;
+  ex:hasStudyDesign "clinical trial with unblinded, nonrandom assignment of patients to intervention or control groups" ;
+  ex:hasAuthor ex:Study_010_Author1 ,
+              ex:Study_010_Author2 ,
+              ex:Study_010_Author3 ,
+              ex:Study_010_Author4 ,
+              ex:Study_010_Author5 ,
+              ex:Study_010_Author6 ,
+              ex:Study_010_Author7 ,
+              ex:Study_010_Author8 ;
+  ex:hasOutcome ex:Study_010_Outcome ;
+  ex:hasAnalysis ex:Study_010_Analysis ;
+  ex:hasIntervention ex:Study_010_Intervention ;
+  ex:hasRecruitment ex:Study_010_Recruitment ;
+  ex:hasParticipants ex:Study_010_Participants ;
+  ex:hasSample ex:Study_010_Sample ;
+  ex:hasBlinding ex:Study_010_Blinding ;
+  ex:hasMethod ex:Study_010_AssignmentMethod ,
+              ex:Study_010_RecruitmentMethod1 ,
+              ex:Study_010_SamplingMethod1 ,
+              ex:Study_010_DataCollectionMethod1 ,
+              ex:Study_010_InterventionDeliveryMethod1 ,
+              ex:Study_010_PrimaryOutcomeAnalysis1 ,
+              ex:Study_010_AdditionalAnalysis1 ,
+              ex:Study_010_MissingDataHandling1 ,
+              ex:Study_010_StatisticalSoftware1 ,
+              ex:Study_010_BiasMinimizationMethod1 ,
+              ex:Study_010_QualityEnhancingMethod1 .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_010_Author1 a ex:Author ;
+  ex:authorName "Rodolfo Viotti" .
+
+ex:Study_010_Author2 a ex:Author ;
+  ex:authorName "Carlos Vigliano" .
+
+ex:Study_010_Author3 a ex:Author ;
+  ex:authorName "Bruno Lococo" .
+
+ex:Study_010_Author4 a ex:Author ;
+  ex:authorName "Graciela Bertocchi" .
+
+ex:Study_010_Author5 a ex:Author ;
+  ex:authorName "Marcos Petti" .
+
+ex:Study_010_Author6 a ex:Author ;
+  ex:authorName "Maria Gabriela Alvarez" .
+
+ex:Study_010_Author7 a ex:Author ;
+  ex:authorName "Miriam Postan" .
+
+ex:Study_010_Author8 a ex:Author ;
+  ex:authorName "Alejandro Armenti" .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_010_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Thirty- to 50-year-old patients with 3 positive serologic test results for Trypanosoma cruzi infection and no clinical signs of heart failure (Kuschnir groups 0, I, or II) at admission; excluded were patients <30 or >50 years, Kuschnir group III, prior T. cruzi treatment, only 2 positive serologic tests, or major concomitant systemic or cardiac disorders." ;
+  ex:hasMinAge 30 ;
+  ex:hasMaxAge 50 ;
+  ex:hasAverageAge 39.4 ;
+  ex:hasAgeSD 5.59 .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_010_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Chagas Disease Section at Hospital Eva Perón" ;
+  ex:hasRecruitmentLocation "Buenos Aires, Argentina" .
+
+#################################################################
+# Intervention
+#################################################################
+
+ex:Study_010_Intervention a ex:Intervention ;
+  ex:hasContent "Oral, self-administered benznidazole twice per day at a maximum dosage of 5 mg/kg of body weight per day for 30 consecutive days." ;
+  ex:hasExposureQuantity 30 ;
+  ex:hasTimeSpan "P30D"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Self-administered oral benznidazole prescribed by study physicians." ;
+  ex:hasSetting "Chagas disease center in Buenos Aires, Argentina" .
+
+#################################################################
+# Outcome and Instruments
+#################################################################
+
+ex:Study_010_Outcome a ex:Outcome ;
+  ex:hasPrimaryOutcome "Disease progression defined as change from a lower to a more advanced Kuschnir clinical group or cardiac death (change of clinical group)." ;
+  ex:hasSecondaryOutcome "Appearance of new electrocardiographic abnormalities." ;
+  ex:hasSecondaryOutcome "Persistence of 3 positive results on serologic evaluation for Trypanosoma cruzi." ;
+  ex:hasSecondaryOutcome "Complete negative seroconversion on conventional serologic tests at last follow-up." ;
+  ex:usesInstrument ex:Study_010_Instrument_ECG ,
+                   ex:Study_010_Instrument_ChestXray ,
+                   ex:Study_010_Instrument_Echo ,
+                   ex:Study_010_Instrument_Serology .
+
+ex:Study_010_Instrument_ECG a ex:Instrument ;
+  ex:instrumentName "Electrocardiography" .
+
+ex:Study_010_Instrument_ChestXray a ex:Instrument ;
+  ex:instrumentName "Chest radiography" .
+
+ex:Study_010_Instrument_Echo a ex:Instrument ;
+  ex:instrumentName "Bidimensional echocardiography" .
+
+ex:Study_010_Instrument_Serology a ex:Instrument ;
+  ex:instrumentName "Enzyme-linked immunosorbent assay, indirect hemagglutination, and immunofluorescence serologic tests for Trypanosoma cruzi" .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_010_Sample a ex:Sample ;
+  ex:hasSampleSize 566 ;
+  ex:hasSampleDetermination "Sample size was based on a prior study with 17% change of clinical group in untreated patients, expecting a 40% reduction with benznidazole; with α = 0.05 and power = 0.90, the target was 319 patients per group." ;
+  ex:hasExplanationInterimAnalyses "Two interim analyses were performed about every 5 years; the study was to stop once the target sample size was achieved or a statistically significant difference in time to change of clinical group was found, with no formal stopping rules or multiple-testing adjustment." .
+
+#################################################################
+# Analysis
+#################################################################
+
+ex:Study_010_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+#################################################################
+# Blinding
+#################################################################
+
+ex:Study_010_Blinding a ex:Blinding ;
+  ex:hasAssignmentOfBlinding "Physical examinations were performed by cardiologists who were not aware of patients’ treatment assignments, and two cardiologists reviewing electrocardiograms, chest radiographs, and echocardiograms were blinded to treatment." ;
+  ex:hasAccomplishmentOfBlinding "Two cardiologists blinded to treatment assignment independently reviewed electrocardiogram tracings, chest radiographs, and echocardiograms, resolving disagreements by discussion." .
+
+#################################################################
+# Methods and Provenance
+#################################################################
+
+# Method to assign units (nonrandom assignment)
+
+ex:Study_010_AssignmentMethod a ex:MethodToAssignUnits ;
+  ex:hasDescription "Nonrandom, unblinded alternating assignment of individual eligible patients to benznidazole or no-treatment groups in a 1:1 sequence, with allocation performed by a pathologist not involved in clinical evaluation." ;
+  ex:unitOfAssignment "individual" ;
+  ex:assignmentRestrictions "Alternating sequence (every other enrolled patient) maintained to preserve a 1:1 ratio when patients withdrew or declined, with assignment performed by an independent pathologist." ;
+  ex:hasProvenance ex:Study_010_Snip1 .
+
+ex:Study_010_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Patients were assigned by using an alternating sequence wherein every other individual enrolled was assigned to treatment and the alternate individuals were assigned to the control group. A pathologist who was not involved in the clinical evaluation assigned patients." .
+
+# Recruitment method
+
+ex:Study_010_RecruitmentMethod1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Patients with chronic Chagas disease attending the Chagas Disease Section at Hospital Eva Perón between 1984 and 2001 were evaluated and screened within 30 days of their first hospital visit." ;
+  ex:hasProvenance ex:Study_010_Snip2 .
+
+ex:Study_010_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "A total of 1968 patients with chronic Chagas disease were evaluated in the Chagas Disease Section at Hospital Eva Perón, Buenos Aires, Argentina, between 1984 and 2001. Patients were screened within 30 days of their first hospital visit to determine their eligibility for inclusion in the study." .
+
+# Sampling method
+
+ex:Study_010_SamplingMethod1 a ex:SamplingMethod ;
+  ex:hasDescription "Single-center clinical sample of 30- to 50-year-old patients with 3 positive serologic tests for T. cruzi infection and no heart failure (Kuschnir groups 0–II), after exclusion of patients outside the age range, with group III heart failure, prior treatment, or major comorbidities." ;
+  ex:hasProvenance ex:Study_010_Snip3 .
+
+ex:Study_010_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Thirty- to 50-year-old patients with 3 positive results on serologic tests for T. cruzi infection and no clinical signs of heart failure (Kuschnir groups 0, I, or II) at admission were considered for inclusion in the study. Patients older than 50 years of age were excluded to avoid misinterpretation of electrocardiographic changes; patients younger than 30 years of age were excluded because patients in this age group rarely present to our center." .
+
+# Data collection method
+
+ex:Study_010_DataCollectionMethod1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Clinical status was monitored by serial electrocardiography every 6, 4, or 3 months by Kuschnir group, annual chest radiography, echocardiography for patients with cardiac enlargement, and three serologic tests repeated at 3-year intervals." ;
+  ex:hasProvenance ex:Study_010_Snip4 .
+
+ex:Study_010_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "The clinical status of enrolled patients was evaluated by serial electrocardiography, chest radiography, and serologic testing for T. cruzi infection. Follow-up visits and results of electrocardiography were recorded every 6, 4, and 3 months in patients in Kuschnir groups 0, I, and II, respectively. Chest radiographs were obtained annually for all patients... Three serologic tests for T. cruzi infection... were used for follow-up, which was done at 3-year intervals." .
+
+# Intervention delivery method
+
+ex:Study_010_InterventionDeliveryMethod1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Eligible patients received self-administered oral benznidazole twice daily for 30 consecutive days at up to 5 mg/kg/day; patients were informed about possible side effects and adverse events were assessed on days 10 and 30 after treatment initiation." ;
+  ex:hasProvenance ex:Study_010_Snip5 .
+
+ex:Study_010_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Eligible patients were assigned to receive either oral, self-administered benznidazole twice per day, at a maximum dosage of 5 mg/kg of body weight per day for 30 consecutive days, or no treatment. Patients were informed about possible side effects of benznidazole therapy and were advised to consult the study physician immediately if a symptom occurred. Information on adverse events was obtained on days 10 and 30 after treatment initiation." .
+
+# Primary outcome analysis
+
+ex:Study_010_PrimaryOutcomeAnalysis1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Time-to-event analysis for change of clinical group using Kaplan–Meier survival curves with log-rank tests and multivariate Cox proportional hazards models adjusted for age, sex, admission clinical group, left ventricular ejection fraction, and left ventricular diastolic diameter." ;
+  ex:hasProvenance ex:Study_010_Snip6 .
+
+ex:Study_010_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Survival curves for change of clinical group were generated by using the Kaplan–Meier method and were compared by using the log-rank test. Multivariate Cox proportional hazards regression analyses were used to calculate the hazard ratios with 95% CIs for treatment with benznidazole versus no treatment, adjusted for age, sex, clinical group at admission, left ventricular ejection fraction, and left ventricular diastolic diameter." .
+
+# Additional analysis (sensitivity to unmeasured confounder)
+
+ex:Study_010_AdditionalAnalysis1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Sensitivity analysis examined the potential impact of an unmeasured binary confounder on the treatment hazard ratio by varying its prevalence in treated and control groups and its associated hazard for change of clinical group." ;
+  ex:hasProvenance ex:Study_010_Snip7 .
+
+ex:Study_010_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "Thus, we investigated the effects of an unmeasured binary confounder on the hazard ratio for benznidazole treatment, varying the prevalence of the unknown confounder (in treatment and control groups) and the relative hazard of changes of clinical group associated with the unmeasured confounder." .
+
+# Missing data handling / worst-case sensitivity
+
+ex:Study_010_MissingDataHandling1 a ex:MissingDataHandling ;
+  ex:hasDescription "Analyses followed an intention-to-treat principle including all patients as assigned, and a worst-case sensitivity analysis assumed that none of the untreated patients lost to follow-up changed clinical group while 20% to 40% of treated patients lost to follow-up did so." ;
+  ex:hasProvenance ex:Study_010_Snip8 .
+
+ex:Study_010_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "The primary analysis was intention-to-treat and included all patients as assigned to treated and untreated groups, including those who discontinued treatment because of side effects. A worst-case sensitivity analysis was applied to address differential withdrawal between treated and untreated groups." .
+
+# Statistical software
+
+ex:Study_010_StatisticalSoftware1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were conducted using SPSS version 6.1." ;
+  ex:hasProvenance ex:Study_010_Snip9 .
+
+ex:Study_010_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "We used SPSS, version 6.1 (SPSS Inc., Chicago, Illinois) for all analyses." .
+
+# Bias minimization methods
+
+ex:Study_010_BiasMinimizationMethod1 a ex:BiasMinimizationMethod ;
+  ex:hasDescription "Bias was addressed by one-to-one alternating assignment by an independent pathologist, blinding of examining cardiologists and imaging reviewers to treatment, and use of sensitivity, lost-to-follow-up, and worst-case analyses with standardized diagnostic and reporting procedures." ;
+  ex:hasProvenance ex:Study_010_Snip10 .
+
+ex:Study_010_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "To avoid bias in our nonrandomized approach, we took extensive precautions, including one-to-one placement of incoming patients in either group, sensitivity analysis, lost to follow-up analysis, worst-case sensitivity analysis, and standardized approaches for diagnosis of the disease and reporting of the data." .
+
+# Quality-enhancing method (model checking)
+
+ex:Study_010_QualityEnhancingMethod1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Proportional hazards models were checked by testing model assumptions and interactions, and no violations were detected." ;
+  ex:hasProvenance ex:Study_010_Snip11 .
+
+ex:Study_010_Snip11 a ex:EvidenceSnippet ;
+  ex:evidenceText "We tested assumptions of the proportional hazards models and interactions and observed no violation." .

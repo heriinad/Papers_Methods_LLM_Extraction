@@ -1,0 +1,261 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+# Study and basic metadata
+ex:Study_017 a ex:Study ;
+  ex:hasStudyName "Effectiveness of a ‘Global Postural Reeducation’ program for persistent Low Back Pain: a non-randomized controlled trial" ;
+  ex:hasDOI "10.1186/1471-2474-11-285" ;
+  ex:hasPublisher "BioMed Central Ltd." ;
+  ex:hasPublicationYear "2010"^^xsd:gYear ;
+  ex:hasPublicationMonth "--12"^^xsd:gMonth ;
+  ex:hasStudyDesign "non-randomized controlled trial" ;
+  ex:hasObjective "Evaluate the effectiveness of a Global Postural Reeducation (GPR) program compared with a Stabilization Exercise (SE) program in subjects with persistent low back pain at 3- and 6-month follow-up." ;
+  ex:hasHypothesis "A Global Postural Reeducation intervention is more effective than a stabilization exercise program for treating persistent low back pain with low disability levels." ;
+  ex:hasAuthor ex:Study_017_Author1 ,
+              ex:Study_017_Author2 ,
+              ex:Study_017_Author3 ,
+              ex:Study_017_Author4 ,
+              ex:Study_017_Author5 ,
+              ex:Study_017_Author6 ,
+              ex:Study_017_Author7 ;
+  ex:hasOutcome ex:Study_017_Outcome1 ;
+  ex:hasIntervention ex:Study_017_Intervention_GPR ,
+                    ex:Study_017_Intervention_SE ;
+  ex:hasParticipants ex:Study_017_Participants ;
+  ex:hasRecruitment ex:Study_017_Recruitment ;
+  ex:hasSample ex:Study_017_Sample ;
+  ex:hasBlinding ex:Study_017_Blinding ;
+  ex:hasAnalysis ex:Study_017_Analysis ;
+  ex:hasMethod ex:Study_017_MethodToAssignUnits ,
+              ex:Study_017_PrimaryOutcomeAnalysis_1 ,
+              ex:Study_017_AdditionalAnalysis_1 ,
+              ex:Study_017_AdditionalAnalysis_2 ,
+              ex:Study_017_AdditionalAnalysis_3 ,
+              ex:Study_017_MissingDataHandling_1 ,
+              ex:Study_017_StatisticalSoftware_1 ,
+              ex:Study_017_MethodsToAccountVariance_1 ,
+              ex:Study_017_RecruitmentMethod_1 ,
+              ex:Study_017_SamplingMethod_1 ,
+              ex:Study_017_DataCollectionMethod_1 ,
+              ex:Study_017_InterventionDelivery_GPR ,
+              ex:Study_017_InterventionDelivery_SE ,
+              ex:Study_017_BiasMinimizationMethod_1 ,
+              ex:Study_017_QualityEnhancingMethod_1 .
+
+# Authors
+ex:Study_017_Author1 a ex:Author ;
+  ex:authorName "Francesca Bonetti" .
+
+ex:Study_017_Author2 a ex:Author ;
+  ex:authorName "Stefania Curti" .
+
+ex:Study_017_Author3 a ex:Author ;
+  ex:authorName "Stefano Mattioli" .
+
+ex:Study_017_Author4 a ex:Author ;
+  ex:authorName "Raffaele Mugnai" .
+
+ex:Study_017_Author5 a ex:Author ;
+  ex:authorName "Carla Vanti" .
+
+ex:Study_017_Author6 a ex:Author ;
+  ex:authorName "Francesco S Violante" .
+
+ex:Study_017_Author7 a ex:Author ;
+  ex:authorName "Paolo Pillastrini" .
+
+# Participants
+ex:Study_017_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Inclusion: non-specific low back pain in its chronic phase (pain lasting more than 12 weeks), adult age (18 or older). Exclusion: acute or sub-acute LBP; specific causes of LBP (disc herniation, lumbar stenosis, spinal deformity, fracture, spondylolisthesis); central or peripheral neurologic signs; systemic illnesses; psychiatric or mental deficits; physiotherapeutic interventions or surgical operations within 6 months prior to baseline." ;
+  ex:hasMinAge 18 .
+
+# Recruitment
+ex:Study_017_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Five rehabilitation centres where outpatients with a diagnosis of low back pain were consulted and screened by physical therapists." .
+
+# Sample
+ex:Study_017_Sample a ex:Sample ;
+  ex:hasSampleSize 100 ;
+  ex:hasSampleDetermination "All 100 outpatients with low back pain who met the inclusion and exclusion criteria between March 2008 and September 2009 at the five rehabilitation centres were enrolled." .
+
+# Blinding
+ex:Study_017_Blinding a ex:Blinding ;
+  ex:hasAssignmentOfBlinding "Outcome measurements at baseline and at 3- and 6-month follow-up were collected by health care professionals who were unaware of the study." ;
+  ex:hasAccomplishmentOfBlinding "Blinding of outcome assessors was achieved by using health care professionals not informed about the study aims." .
+
+# Analysis
+ex:Study_017_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient" .
+
+# Interventions
+ex:Study_017_Intervention_GPR a ex:Intervention ;
+  ex:hasContent "Global Postural Reeducation program using 2–3 standardized therapeutic postures to stretch shortened muscle chains, realign joints and enhance antagonist muscle contraction, plus brief integration of static and dynamic functions." ;
+  ex:hasExposureQuantity 10 ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasTimeSpan "P5W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Physical therapists with an average 15 years of experience in the GPR approach" ;
+  ex:hasSetting "Outpatient rehabilitation centres; sessions performed in the morning with one-to-one supervision" ;
+  ex:hasUnitOfDelivery "individual" ;
+  ex:hasActivitiesToIncreaseCompliance "Patients were asked to repeat the prescribed GPR postures at home every day for 15 minutes." .
+
+ex:Study_017_Intervention_SE a ex:Intervention ;
+  ex:hasContent "Motor control stabilization exercise program progressing from low-load isometric activation of local stabilizing muscles in minimally loading positions to incorporation into functional tasks, then heavier-load functional tasks and high-speed phasic exercises." ;
+  ex:hasExposureQuantity 10 ;
+  ex:hasDuration "PT60M"^^xsd:duration ;
+  ex:hasTimeSpan "P5W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Physical therapists with an average 27 years of experience in low back pain treatment" ;
+  ex:hasSetting "Outpatient rehabilitation centre; sessions performed in the morning with one-to-one supervision" ;
+  ex:hasUnitOfDelivery "individual" ;
+  ex:hasActivitiesToIncreaseCompliance "Patients were advised to continue the stabilization exercises at home every day for 15 minutes." .
+
+# Outcome and instruments
+ex:Study_017_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Disability due to low back pain measured by the Roland and Morris Disability Questionnaire (RMDQ)." ;
+  ex:hasPrimaryOutcome "Disability due to low back pain measured by the Oswestry Disability Index (ODI)." ;
+  ex:hasSecondaryOutcome "Low back pain intensity measured on a 100 mm Visual Analogue Scale (VAS)." ;
+  ex:hasSecondaryOutcome "Spine and pelvic mobility measured by the Fingertip-to-floor test (FFT)." ;
+  ex:usesInstrument ex:Study_017_Instrument_RMDQ ,
+                   ex:Study_017_Instrument_ODI ,
+                   ex:Study_017_Instrument_VAS ,
+                   ex:Study_017_Instrument_FFT .
+
+ex:Study_017_Instrument_RMDQ a ex:Instrument ;
+  ex:instrumentName "Roland and Morris Disability Questionnaire (RMDQ)" .
+
+ex:Study_017_Instrument_ODI a ex:Instrument ;
+  ex:instrumentName "Oswestry Disability Index (ODI), Italian version" .
+
+ex:Study_017_Instrument_VAS a ex:Instrument ;
+  ex:instrumentName "100 mm Visual Analogue Scale (VAS) for lumbar pain" .
+
+ex:Study_017_Instrument_FFT a ex:Instrument ;
+  ex:instrumentName "Fingertip-to-floor test (FFT)" .
+
+############################################################
+# Method instances with provenance
+############################################################
+
+# Method to assign units
+ex:Study_017_MethodToAssignUnits a ex:MethodToAssignUnits ;
+  ex:hasDescription "Non-random cluster assignment by rehabilitation centre: four smaller centres delivered the GPR program and the largest centre delivered the SE program; patients received the program of their centre." ;
+  ex:unitOfAssignment "rehabilitation centre" ;
+  ex:assignmentRestrictions "Centre allocation was based on size, with four smaller centres assigned to GPR and the largest centre to SE." ;
+  ex:hasProvenance ex:Study_017_Snip1 .
+
+# Primary outcome analysis
+ex:Study_017_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Primary outcomes (RMDQ, ODI) and secondary outcomes (FFT, VAS) were analysed using 2-way repeated-measures ANOVA with factors group (GPR vs SE) and time (baseline, 3, 6 months)." ;
+  ex:hasProvenance ex:Study_017_Snip2 .
+
+# Additional analyses – one-way ANOVA on change scores
+ex:Study_017_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "One-way ANOVA compared between-group differences in change from baseline at 3- and 6-month follow-up for each outcome measure." ;
+  ex:hasProvenance ex:Study_017_Snip3 .
+
+# Additional analyses – ordered logistic regression
+ex:Study_017_AdditionalAnalysis_2 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Ordered logistic regression, adjusted for age, gender, BMI and occupational status, modelled three ordered categories of improvement in RMDQ and VAS to compare GPR with SE." ;
+  ex:hasProvenance ex:Study_017_Snip4 .
+
+# Additional analyses – multiple linear regression
+ex:Study_017_AdditionalAnalysis_3 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Multiple linear regression models, adjusted for age, gender, BMI and occupational status, estimated differences in continuous improvement (6-month minus baseline values) between GPR and SE for each outcome." ;
+  ex:hasProvenance ex:Study_017_Snip5 .
+
+# Missing data handling
+ex:Study_017_MissingDataHandling_1 a ex:MissingDataHandling ;
+  ex:hasDescription "Missing 3- and 6-month outcome data were imputed using group-specific means of non-improved (GPR) or non-worsened (SE) subjects; if 3-month data were available, the 3-month value was carried forward to 6 months." ;
+  ex:hasProvenance ex:Study_017_Snip6 .
+
+# Statistical software
+ex:Study_017_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were performed using Stata 9.0 SE software with significance set at P < 0.05." ;
+  ex:hasProvenance ex:Study_017_Snip7 .
+
+# Methods to account for variance (clustering)
+ex:Study_017_MethodsToAccountVariance_1 a ex:MethodsToAccountVariance ;
+  ex:hasDescription "Regression models used a robust cluster estimator of variance to account for clustering of data by centre." ;
+  ex:hasProvenance ex:Study_017_Snip8 .
+
+# Recruitment method
+ex:Study_017_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Outpatients with a diagnosis of low back pain consulting at the five rehabilitation centres between March 2008 and September 2009 were screened for eligibility by a designated physical therapist at each centre." ;
+  ex:hasProvenance ex:Study_017_Snip9 .
+
+# Sampling method
+ex:Study_017_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "Consecutive sample of 100 eligible outpatients with low back pain: all patients meeting inclusion and exclusion criteria during the recruitment period were enrolled and allocated to GPR or SE according to centre." ;
+  ex:hasProvenance ex:Study_017_Snip10 .
+
+# Data collection method
+ex:Study_017_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Self-administered RMDQ and ODI questionnaires, a 100 mm VAS for lumbar pain, and the Fingertip-to-floor test were collected at baseline and at 3 and 6 months by health care professionals blinded to the study." ;
+  ex:hasProvenance ex:Study_017_Snip11 .
+
+# Intervention delivery – GPR
+ex:Study_017_InterventionDelivery_GPR a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "GPR was delivered as ten one-hour individual sessions in the morning, twice weekly for five weeks at outpatient rehabilitation centres." ;
+  ex:hasProvenance ex:Study_017_Snip12 .
+
+# Intervention delivery – SE
+ex:Study_017_InterventionDelivery_SE a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "The stabilization exercise program was delivered as ten one-hour individual sessions in the morning, twice weekly for five weeks, with instructions to continue exercises at home daily for 15 minutes." ;
+  ex:hasProvenance ex:Study_017_Snip13 .
+
+# Bias minimization (confounder adjustment)
+ex:Study_017_BiasMinimizationMethod_1 a ex:BiasMinimizationMethod ;
+  ex:hasDescription "Regression analyses adjusted for potential confounders including age, gender, body mass index and white-/blue-collar occupational status when comparing improvement between GPR and SE." ;
+  ex:hasProvenance ex:Study_017_Snip4 .
+
+# Quality-enhancing method (registration and ethics)
+ex:Study_017_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Study protocol was prospectively registered, approved by an independent ethics committee, and conducted according to the Declaration of Helsinki." ;
+  ex:hasProvenance ex:Study_017_Snip14 .
+
+############################################################
+# Evidence snippets
+############################################################
+
+ex:Study_017_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Five rehabilitation centres were selected for the study. The four smaller centres were assigned to the GPR program and the largest one to the SE program." .
+
+ex:Study_017_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "The four outcome measures (RMDQ, ODI, FFT and VAS) were analyzed by a 2-way repeated-measures ANOVA with group (GPR and ST) and time (6-/3-month follow-up and baseline) as factors." .
+
+ex:Study_017_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "One-way ANOVA was used to evaluate differences between groups at short- and mid-term follow-up for each outcome measure (differences were calculated as changes since baseline)." .
+
+ex:Study_017_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "To evaluate the likelihood of improvement for the GPR group compared to the SE group, an ordered logistic regression model (adjusted for age, gender, BMI and white/blue-collar status) was performed using the classification into 3 ordered categories of improvement." .
+
+ex:Study_017_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Moreover, a multiple regression model (adjusted for age, gender, BMI and white/blue-collar status) of improvement (defined as the difference between the 2nd follow-up and baseline) in the GPR group as compared to the SE group was performed for each outcome measure." .
+
+ex:Study_017_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "If data were missing at 1st and 2nd follow-up (i.e. at 3 and 6 months), the way of dealing with missing data was substitution with the mean of the non-improved subjects in the GPR group and of the non-worsened subjects in the SE group." .
+
+ex:Study_017_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "Stata 9.0 SE software (Stata Corporation, Texas, TX) was used for all analyses, with significance set at P < 0.05." .
+
+ex:Study_017_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "To take into account the clustering of data, the robust cluster estimator of variance was used for all the regression models cited above." .
+
+ex:Study_017_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "From March 2008 to September 2009, all the outpatients with diagnosis of LBP who underwent consultation in one of the five centres were selected by a referent physical therapist, specific for each centre, who was in charge of including or excluding patients." .
+
+ex:Study_017_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "Then, according to inclusion and exclusion criteria, 100 of them were enrolled in the study. Namely, 50 patients from the four smaller rehabilitation centres were assigned to the GPR program, while 50 patients from the largest rehabilitation centre were assigned to the SE program." .
+
+ex:Study_017_Snip11 a ex:EvidenceSnippet ;
+  ex:evidenceText "Outcome measurements were collected at baseline and at two follow-up examinations after 3 and 6 months from baseline by health care professionals who were unaware of the study." .
+
+ex:Study_017_Snip12 a ex:EvidenceSnippet ;
+  ex:evidenceText "Both the GPR and the SE intervention lasted 10 sessions. All sessions were performed in the morning (AM), had a duration of one hour per session, and were conducted with a one-to-one supervision. The frequency was twice weekly for five weeks." .
+
+ex:Study_017_Snip13 a ex:EvidenceSnippet ;
+  ex:evidenceText "Ten physical therapists, with an average experience of 15 years in the GPR approach, were involved in the GPR treatment, whereas 6 physical therapists, with an average experience of 27 years in LBP treatment, carried out the SE program. Each patient of both groups was suggested to repeat the exercises proposed in the last physical therapy session at home every day for 15 minutes." .
+
+ex:Study_017_Snip14 a ex:EvidenceSnippet ;
+  ex:evidenceText "The study protocol was registered in the Clinical Trial Registry of the U.S. National Institute of Health (NCT00791596) and was approved by the Independent Ethics Committee in Clinical Research of the University of Bologna." .

@@ -1,0 +1,242 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study and core metadata
+#################################################################
+
+ex:Study_012 a ex:Study ;
+  ex:hasStudyName "Effectiveness of a mindfulness-based intervention on oncology nurses’ burnout and compassion fatigue symptoms: A non-randomized study" ;
+  ex:hasDOI "10.1016/j.ijnurstu.2016.10.002" ;
+  ex:hasPublisher "Elsevier Ltd." ;
+  ex:hasPublicationYear "2016"^^xsd:gYear ;
+  ex:hasObjective "Explore the effectiveness of an on-site, abbreviated mindfulness-based intervention for oncology nurses using a nonrandomized wait-list comparison design." ;
+  ex:hasHypothesis "Compared to a wait-list comparison group, nurses receiving the mindfulness-based intervention would show decreases in burnout, compassion fatigue, depression, anxiety and stress, increases in satisfaction with life, and increases in trait mindfulness and self-compassion with decreases in rumination and experiential avoidance." ;
+  ex:hasStudyDesign "Non-randomized wait-list comparison study with self-selected groups of oncology nurses." ;
+  ex:hasAuthor ex:Study_012_Author1 , ex:Study_012_Author2 ;
+  ex:hasOutcome ex:Study_012_Outcome1 ;
+  ex:hasAnalysis ex:Study_012_Analysis ;
+  ex:hasIntervention ex:Study_012_Intervention ;
+  ex:hasRecruitment ex:Study_012_Recruitment ;
+  ex:hasParticipants ex:Study_012_Participants ;
+  ex:hasSample ex:Study_012_Sample ;
+  ex:hasMethod
+    ex:Study_012_AssignmentMethod ,
+    ex:Study_012_RecruitmentMethod ,
+    ex:Study_012_SamplingMethod ,
+    ex:Study_012_DataCollectionMethod ,
+    ex:Study_012_InterventionDeliveryMethod ,
+    ex:Study_012_PrimaryOutcomeAnalysis_1 ,
+    ex:Study_012_AdditionalAnalysis_1 ,
+    ex:Study_012_AdditionalAnalysis_2 ,
+    ex:Study_012_MissingDataHandling ,
+    ex:Study_012_StatisticalSoftware ,
+    ex:Study_012_QualityEnhancingMethod
+  .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_012_Author1 a ex:Author ;
+  ex:authorName "Joana Duarte" .
+
+ex:Study_012_Author2 a ex:Author ;
+  ex:authorName "José Pinto-Gouveia" .
+
+#################################################################
+# Outcome and instruments
+#################################################################
+
+ex:Study_012_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Compassion fatigue (secondary traumatic stress) in oncology nurses measured with the compassion fatigue subscale of the ProQOL-5." ;
+  ex:hasPrimaryOutcome "Burnout symptoms in oncology nurses measured with the burnout subscale of the ProQOL-5." ;
+  ex:hasSecondaryOutcome "Compassion satisfaction measured with the compassion satisfaction subscale of the ProQOL-5." ;
+  ex:hasSecondaryOutcome "Depression symptoms measured with the Depression subscale of the DASS-21." ;
+  ex:hasSecondaryOutcome "Anxiety symptoms measured with the Anxiety subscale of the DASS-21." ;
+  ex:hasSecondaryOutcome "Stress symptoms measured with the Stress subscale of the DASS-21." ;
+  ex:hasSecondaryOutcome "Experiential avoidance (psychological inflexibility) measured with the AAQ-II." ;
+  ex:hasSecondaryOutcome "Rumination (brooding and reflection) measured with the Ruminative Responses Scale-Short." ;
+  ex:hasSecondaryOutcome "Dispositional mindfulness facets (observing, describing, acting with awareness, non-judging, non-reacting) measured with the Five Facets of Mindfulness Questionnaire." ;
+  ex:hasSecondaryOutcome "Self-compassion and its components measured with the Self-Compassion Scale." ;
+  ex:hasSecondaryOutcome "Global life satisfaction measured with the Satisfaction with Life Scale." ;
+  ex:usesInstrument
+    ex:Study_012_Instrument_ProQOL5 ,
+    ex:Study_012_Instrument_DASS21 ,
+    ex:Study_012_Instrument_AAQII ,
+    ex:Study_012_Instrument_RRS ,
+    ex:Study_012_Instrument_FFMQ ,
+    ex:Study_012_Instrument_SCS ,
+    ex:Study_012_Instrument_SWLS
+  .
+
+# Instruments
+
+ex:Study_012_Instrument_ProQOL5 a ex:Instrument ;
+  ex:instrumentName "Professional Quality of Life Scale, version 5 (ProQOL-5)" ;
+  ex:hasReliabilityMeasure "Cronbach’s α in this study: 0.91 (compassion satisfaction), 0.78 (burnout), 0.61 (compassion fatigue)." .
+
+ex:Study_012_Instrument_DASS21 a ex:Instrument ;
+  ex:instrumentName "Depression, Anxiety, Stress Scale – 21 items (DASS-21)" ;
+  ex:hasReliabilityMeasure "Cronbach’s α in this study: 0.88 (depression), 0.83 (anxiety), 0.89 (stress)." .
+
+ex:Study_012_Instrument_AAQII a ex:Instrument ;
+  ex:instrumentName "Acceptance and Action Questionnaire – II (AAQ-II)" ;
+  ex:hasReliabilityMeasure "Cronbach’s α = 0.91 in this study." .
+
+ex:Study_012_Instrument_RRS a ex:Instrument ;
+  ex:instrumentName "Ruminative Responses Scale – Short (RRS-10)" ;
+  ex:hasReliabilityMeasure "Cronbach’s α in this study: 0.70 (brooding), 0.77 (reflection)." .
+
+ex:Study_012_Instrument_FFMQ a ex:Instrument ;
+  ex:instrumentName "Five Facets of Mindfulness Questionnaire (FFMQ)" ;
+  ex:hasReliabilityMeasure "Cronbach’s α in this study: 0.83 (observe), 0.90 (describe), 0.90 (acting with awareness), 0.84 (non-judging), 0.72 (non-reacting)." .
+
+ex:Study_012_Instrument_SCS a ex:Instrument ;
+  ex:instrumentName "Self-Compassion Scale (SCS)" ;
+  ex:hasReliabilityMeasure "Cronbach’s α in this study: 0.92 (total), 0.87 (self-kindness), 0.69 (self-judgment), 0.79 (common humanity), 0.83 (isolation), 0.82 (mindfulness), 0.75 (over-identification)." .
+
+ex:Study_012_Instrument_SWLS a ex:Instrument ;
+  ex:instrumentName "Satisfaction with Life Scale (SWLS)" ;
+  ex:hasReliabilityMeasure "Cronbach’s α = 0.90 in this study." .
+
+#################################################################
+# Analysis
+#################################################################
+
+ex:Study_012_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual nurse" .
+
+#################################################################
+# Intervention
+#################################################################
+
+ex:Study_012_Intervention a ex:Intervention ;
+  ex:hasContent "Six-week mindfulness-based group program adapted from Mindfulness-Based Stress Reduction, with sessions on mindfulness of breath, body, difficult emotions and thoughts, loving-kindness, interpersonal relationships and mindful communication." ;
+  ex:hasExposureQuantity 6 ;
+  ex:hasDuration "PT2H"^^xsd:duration ;
+  ex:hasTimeSpan "P6W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Clinical psychologist author in training in Mindfulness-Based Stress Reduction." ;
+  ex:hasSetting "On-site at the participating oncology hospitals during nurses’ working schedule." ;
+  ex:hasUnitOfDelivery "group" ;
+  ex:hasActivitiesToIncreaseCompliance "Participants received a CD with guided meditations, a manual summarizing key session points and homework, daily practice logs, and a certificate of attendance for completing at least 50% of sessions." .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_012_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Two major oncology hospitals." ;
+  ex:hasRecruitmentLocation "North and centre regions of Portugal." .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_012_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Oncology nurses working in direct contact with patients in two major oncology hospitals in the north and centre regions of Portugal, recruited between 2013 and 2015." ;
+  ex:hasMinAge 25 ;
+  ex:hasMaxAge 56 ;
+  ex:hasAverageAge 41.0 ;
+  ex:hasAgeSD 8.43 .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_012_Sample a ex:Sample ;
+  ex:hasSampleSize 48 ;
+  ex:hasSampleDetermination "A priori power analyses using G*Power 3.1 (medium effect size f = 0.25; α = 0.05, Bonferroni-adjusted α = 0.002) indicated 24–44 participants; a larger sample was recruited to allow for potential attrition." .
+
+#################################################################
+# Methods – assignment and recruitment/sampling/data collection
+#################################################################
+
+ex:Study_012_AssignmentMethod a ex:MethodToAssignUnits ;
+  ex:hasDescription "Non-random allocation at the individual nurse level; nurses self-selected into the intervention or wait-list comparison group based on rotating shift constraints and schedule convenience." ;
+  ex:unitOfAssignment "individual nurse" ;
+  ex:assignmentRestrictions "Self-selection into experimental or wait-list comparison condition according to rotating shift schedules and personal convenience; randomization was not feasible." ;
+  ex:hasProvenance ex:Study_012_Snip1 .
+
+ex:Study_012_RecruitmentMethod a ex:RecruitmentMethod ;
+  ex:hasDescription "Recruitment coordinated by the hospitals’ training offices, which advertised the study to nurses via intranet and managed enrollment and questionnaire distribution and collection." ;
+  ex:hasProvenance ex:Study_012_Snip2 .
+
+ex:Study_012_SamplingMethod a ex:SamplingMethod ;
+  ex:hasDescription "Volunteer convenience sample of oncology nurses from two major oncology hospitals in northern and central Portugal who worked in direct contact with patients." ;
+  ex:hasProvenance ex:Study_012_Snip3 .
+
+ex:Study_012_DataCollectionMethod a ex:DataCollectionMethod ;
+  ex:hasDescription "Self-administered paper questionnaires completed by nurses at baseline (one week before session one), immediately after the 6-week program, and at 3-month follow-up for the intervention group, and returned via the hospitals’ training offices." ;
+  ex:hasProvenance ex:Study_012_Snip4 .
+
+ex:Study_012_InterventionDeliveryMethod a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Mindfulness program delivered as six on-site 2-hour group sessions during nurses’ working hours, each combining didactic teaching and experiential exercises, led by a clinical psychologist trained in MBSR." ;
+  ex:hasProvenance ex:Study_012_Snip5 .
+
+#################################################################
+# Methods – statistical analyses and related procedures
+#################################################################
+
+ex:Study_012_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Series of 2 (condition: intervention vs wait-list) × 2 (time: pre vs post) repeated-measures ANOVAs to test changes in professional quality of life outcomes, psychological symptoms, mindfulness, self-compassion and related mechanisms." ;
+  ex:hasProvenance ex:Study_012_Snip6 .
+
+ex:Study_012_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "ANCOVAs comparing post-intervention scores between intervention and comparison groups while controlling for baseline scores of the same measure as sensitivity analyses." ;
+  ex:hasProvenance ex:Study_012_Snip7 .
+
+ex:Study_012_AdditionalAnalysis_2 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Repeated-measures ANOVAs within the intervention group with time (pre vs post) and meditation practice frequency (low vs high) as factors to explore dose–response effects." ;
+  ex:hasProvenance ex:Study_012_Snip8 .
+
+ex:Study_012_MissingDataHandling a ex:MissingDataHandling ;
+  ex:hasDescription "Complete-case analysis including only 48 nurses with both pre- and post-intervention data; 3-month follow-up data were collected but not analysed due to only six completed questionnaires." ;
+  ex:hasProvenance ex:Study_012_Snip9 .
+
+ex:Study_012_StatisticalSoftware a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical procedures were performed using IBM SPSS software, version 20." ;
+  ex:hasProvenance ex:Study_012_Snip10 .
+
+ex:Study_012_QualityEnhancingMethod a ex:QualityEnhancingMethod ;
+  ex:hasDescription "A priori power analysis with G*Power 3.1 to determine required sample size; normality assessed via skewness and kurtosis; Sidak correction applied to simple main effects; effect sizes reported as partial η² and Cohen’s d with α set at 0.05." ;
+  ex:hasProvenance ex:Study_012_Snip11 .
+
+#################################################################
+# Evidence snippets (provenance for methods)
+#################################################################
+
+ex:Study_012_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "As a result of rotating shifts constrains, participants could not be randomly assigned to the groups, but rather self-selected according to their convenience." .
+
+ex:Study_012_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "The training office was responsible for advertising the study among the nurses by intranet, for managing the allocation of each participant to the experimental and wait-list comparison group, and for delivering and collecting the questionnaires." .
+
+ex:Study_012_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Participants were recruited from two major oncology hospitals, located in the north and centre regions of Portugal, between 2013 and 2015. Individuals in this study were nurses who worked in direct contact with patients in their services." .
+
+ex:Study_012_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Participants in the experimental group completed a battery of questionnaires before and immediately after the 6-week training program, and at 3-month follow-up. Participants in the comparison group completed the questionnaires during the same period, but not the 3-month follow-up measurement." .
+
+ex:Study_012_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "The final intervention consisted of six, two-hour group sessions, each of which included a didactic section and experiential exercises. The intervention took place on site, during nurses’ working schedule." .
+
+ex:Study_012_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "To directly test the prediction related to change in the outcomes and mechanisms, a series of 2 (condition) by 2 (time) repeated measures Analysis of Variance (ANOVA) were conducted." .
+
+ex:Study_012_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "In addition, we conducted a series of Analyses of Covariance (ANCOVAs) to examine the differences between the experimental and comparison groups on post-intervention scores, while controlling for baseline scores of the same measure." .
+
+ex:Study_012_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "To explore the possible effect of frequency of practice, we conducted repeated measures ANOVAs, with time (pre and post) as the within-subjects factor and practice (low and high) as the between-subjects factor." .
+
+ex:Study_012_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "Full data were obtained from 48 of these initial 93, representing 52% of participants initially recruited. Only six participants completed the 3-month follow-up questionnaires, and thus these data were not analysed." .
+
+ex:Study_012_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "The statistical procedures were computed with the software IBM SPSS (v. 20)." .
+
+ex:Study_012_Snip11 a ex:EvidenceSnippet ;
+  ex:evidenceText "A priori power analyses conducted using G*Power 3.1 revealed that a sample of 24 participants in total would yield 80% power to detect significant interaction effects of condition and time, with a medium effect size (f = 0.25) and a two-tailed a of 0.05." .

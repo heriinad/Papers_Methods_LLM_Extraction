@@ -1,0 +1,258 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study and core metadata
+#################################################################
+
+ex:Study_008 a ex:Study ;
+  ex:hasStudyName "Evaluation of a Patient-Centered Fall-Prevention Tool Kit to Reduce Falls and Injuries: A Nonrandomized Controlled Trial" ;
+  ex:hasDOI "10.1001/jamanetworkopen.2020.25889" ;
+  ex:hasPublisher "JAMA Network Open" ;
+  ex:hasPublicationYear "2020"^^xsd:gYear ;
+  ex:hasPublicationMonth "--11"^^xsd:gMonth ;
+  ex:hasObjective "Assess whether a patient-centered fall-prevention tool kit that engages patients and families throughout hospitalization is associated with reduced falls and injurious falls." ;
+  ex:hasStudyDesign "nonrandomized stepped-wedge controlled trial" ;
+  ex:hasAuthor ex:Study_008_Author1 ,
+               ex:Study_008_Author2 ,
+               ex:Study_008_Author3 ,
+               ex:Study_008_Author4 ,
+               ex:Study_008_Author5 ,
+               ex:Study_008_Author6 ,
+               ex:Study_008_Author7 ,
+               ex:Study_008_Author8 ,
+               ex:Study_008_Author9 ,
+               ex:Study_008_Author10 ,
+               ex:Study_008_Author11 ,
+               ex:Study_008_Author12 ;
+  ex:hasOutcome ex:Study_008_Outcome1 ;
+  ex:hasAnalysis ex:Study_008_Analysis ;
+  ex:hasIntervention ex:Study_008_Intervention ;
+  ex:hasParticipants ex:Study_008_Participants ;
+  ex:hasSample ex:Study_008_Sample ;
+  ex:hasRecruitment ex:Study_008_Recruitment ;
+  ex:hasMethod ex:Study_008_MethodToAssignUnits_1 ,
+               ex:Study_008_PrimaryOutcomeAnalysis_1 ,
+               ex:Study_008_AdditionalAnalysis_1 ,
+               ex:Study_008_MethodsToAccountVariance_1 ,
+               ex:Study_008_StatisticalSoftware_1 ,
+               ex:Study_008_SamplingMethod_1 ,
+               ex:Study_008_DataCollectionMethod_1 ,
+               ex:Study_008_InterventionDeliveryMethod_1 ,
+               ex:Study_008_QualityEnhancingMethod_1 ,
+               ex:Study_008_BiasMinimizationMethod_1 .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_008_Author1 a ex:Author ;
+  ex:authorName "Patricia C. Dykes" .
+
+ex:Study_008_Author2 a ex:Author ;
+  ex:authorName "Zoe Burns" .
+
+ex:Study_008_Author3 a ex:Author ;
+  ex:authorName "Jason Adelman" .
+
+ex:Study_008_Author4 a ex:Author ;
+  ex:authorName "James Benneyan" .
+
+ex:Study_008_Author5 a ex:Author ;
+  ex:authorName "Michael Bogaisky" .
+
+ex:Study_008_Author6 a ex:Author ;
+  ex:authorName "Eileen Carter" .
+
+ex:Study_008_Author7 a ex:Author ;
+  ex:authorName "Awatef Ergai" .
+
+ex:Study_008_Author8 a ex:Author ;
+  ex:authorName "Mary Ellen Lindros" .
+
+ex:Study_008_Author9 a ex:Author ;
+  ex:authorName "Stuart R. Lipsitz" .
+
+ex:Study_008_Author10 a ex:Author ;
+  ex:authorName "Maureen Scanlan" .
+
+ex:Study_008_Author11 a ex:Author ;
+  ex:authorName "Shimon Shaykevich" .
+
+ex:Study_008_Author12 a ex:Author ;
+  ex:authorName "David Westfall Bates" .
+
+#################################################################
+# Outcome and Instrument
+#################################################################
+
+ex:Study_008_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Rate of patient falls per 1000 patient-days in study units during the study period." ;
+  ex:hasSecondaryOutcome "Rate of falls with injury per 1000 patient-days in study units during the study period." ;
+  ex:usesInstrument ex:Study_008_Instrument1 .
+
+ex:Study_008_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Hospital event reporting system capturing falls and injury levels." .
+
+#################################################################
+# Analysis
+#################################################################
+
+ex:Study_008_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "patient-days within unit (patients clustered by unit)" .
+
+#################################################################
+# Intervention
+#################################################################
+
+ex:Study_008_Intervention a ex:Intervention ;
+  ex:hasContent "Nurse-led Fall TIPS tool kit linking Morse Fall Scale risk factors to evidence-based fall-prevention interventions, delivered via laminated bedside posters, EHR-integrated tool kit, or e-bedside display to engage patients and families." ;
+  ex:hasActivitiesToIncreaseCompliance "Unit-based nurse champions conducted staff education, monitored fidelity with monthly Fall TIPS audits, and provided peer feedback to integrate the tool kit into routine practice." ;
+  ex:hasUnitOfDelivery "Individual hospitalized patients at the bedside." ;
+  ex:hasSetting "Fourteen adult medical units in three academic medical centers in Boston and New York City." ;
+  ex:hasInterventionDeliverer "Bedside nursing staff and unit-based nurse champions." .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_008_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "All adult inpatients hospitalized in participating units were included in the analysis." ;
+  ex:hasAverageAge 60.56 ;
+  ex:hasAgeSD 18.30 .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_008_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Fourteen adult medical units within three academic medical centers." ;
+  ex:hasRecruitmentLocation "Boston, Massachusetts; Bronx, New York; New York, New York." .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_008_Sample a ex:Sample ;
+  ex:hasSampleSize 37231 ;
+  ex:hasSampleDetermination "All adult inpatients admitted to the 14 participating medical units during the study periods were included as a pragmatic census sample." .
+
+#################################################################
+# Methods – Assignment of units
+#################################################################
+
+ex:Study_008_MethodToAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Nonrandomized stepped-wedge assignment in which each of 14 medical units served as its own control and intervention start dates were pragmatically scheduled based on selected Fall TIPS modality and EHR go-live constraints." ;
+  ex:unitOfAssignment "medical unit" ;
+  ex:assignmentRestrictions "Start dates were not randomized and were assigned by the research team according to Fall TIPS modality selection and EHR system go-live dates." ;
+  ex:hasProvenance ex:Study_008_Snip1 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "This nonrandomized controlled trial (NCT02969343) used a stepped-wedge design (Figure 2). Randomization of unit start dates was not done for practical reasons, including constraints in unit operations." .
+
+#################################################################
+# Methods – Primary and additional analyses
+#################################################################
+
+ex:Study_008_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Interrupted time-series Poisson regression with overdispersion, estimated via generalized estimating equations, modeled fall and injurious fall rates per 1000 patient-days with segmented pre- and postintervention periods, adjusting for sex, race/ethnicity, insurance, age, and Charlson comorbidity, using unit length of stay as an offset." ;
+  ex:hasProvenance ex:Study_008_Snip2 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "The association between the intervention and the rate of patient falls and falls with injury per 1000 patient-days on the unit was analyzed using Poisson regression... In the Poisson regression model for rates with clustering by unit, we adjusted for the following patient-level characteristics: sex, race/ethnicity, insurance, age at admission, and binary Charlson Comorbidity Index score." .
+
+ex:Study_008_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Secondary Poisson regression analyses assessed effect modification by age group (<65 vs ≥65 years) and by site by including interactions between period and age group and between period and site." ;
+  ex:hasProvenance ex:Study_008_Snip3 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "In a secondary analysis to assess whether the changes before vs after intervention differed by age group... we fit the adjusted Poisson regression model for rates with an interaction between age group and period. In another secondary analysis... we fit the adjusted Poisson regression model for rates with an interaction between site and period." .
+
+#################################################################
+# Methods – Accounting for clustering/variance
+#################################################################
+
+ex:Study_008_MethodsToAccountVariance_1 a ex:MethodsToAccountVariance ;
+  ex:hasDescription "Generalized estimating equations with an exchangeable correlation structure were used to account for clustering of patients within units when modeling fall and injurious fall rates." ;
+  ex:hasProvenance ex:Study_008_Snip4 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "The association between the intervention and the rate of patient falls and falls with injury per 1000 patient-days on the unit was analyzed using Poisson regression (for rates) estimated with overdispersion via generalized estimating equations to account for clustering within a unit using an exchangeable correlation for patients within the same unit." .
+
+#################################################################
+# Methods – Statistical software
+#################################################################
+
+ex:Study_008_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were conducted using SAS statistical software, version 9.4 (SAS Institute)." ;
+  ex:hasProvenance ex:Study_008_Snip5 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "We used SAS statistical software, version 9.4 (SAS Institute), for the analyses." .
+
+#################################################################
+# Methods – Sampling approach
+#################################################################
+
+ex:Study_008_SamplingMethod_1 a ex:SamplingMethod ;
+  ex:hasDescription "All adult inpatients hospitalized in the participating medical units during the study periods were included, yielding a census sample of eligible patients." ;
+  ex:hasProvenance ex:Study_008_Snip6 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "All adult inpatients hospitalized in participating units were included in the analysis." .
+
+#################################################################
+# Methods – Data collection
+#################################################################
+
+ex:Study_008_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Fall events and injury severity were ascertained from routinely collected data in hospital event reporting systems at all participating sites." ;
+  ex:hasProvenance ex:Study_008_Snip7 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "Data on falls and resulting injury levels are routinely recorded in an event reporting system at all participating hospitals and were used in the analysis." .
+
+#################################################################
+# Methods – Intervention delivery
+#################################################################
+
+ex:Study_008_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Fall TIPS was delivered by nurses using bedside laminated posters, EHR-integrated tool kit–generated posters, or e-bedside screen displays that were completed with patients and families at admission and each shift and posted at the bedside." ;
+  ex:hasProvenance ex:Study_008_Snip8 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "An 11-by-17-inch laminated Fall TIPS poster was displayed at the bedside and used color-coded clinical decision support to link the Morse Fall Scale9 risk factors to evidence-based interventions. Nurses completed the poster with a dry-erase marker at admission and during each shift with the patient and family (if available) and posted it at the bedside." .
+
+#################################################################
+# Methods – Quality-enhancing procedures
+#################################################################
+
+ex:Study_008_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Analyses followed the intention-to-treat principle, with two-sided tests and statistical significance set at P < .05." ;
+  ex:hasProvenance ex:Study_008_Snip9 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "All analyses used the intention-to-treat principle. Statistical significance was set at P < .05 using a 2-sided test." .
+
+#################################################################
+# Methods – Bias minimization (confounding control)
+#################################################################
+
+ex:Study_008_BiasMinimizationMethod_1 a ex:BiasMinimizationMethod ;
+  ex:hasDescription "Interrupted time-series Poisson models adjusted for patient demographics and Charlson Comorbidity Index to protect against possible confounding between pre- and postintervention periods." ;
+  ex:hasProvenance ex:Study_008_Snip10 ;
+  ex:isMethodOf ex:Study_008 .
+
+ex:Study_008_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "All standardized differences comparing demographics across periods were less than 10%... Nevertheless, to protect against possible confounding, we adjusted for all demographics in the interrupted time-series analyses." .

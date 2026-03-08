@@ -1,0 +1,312 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study
+#################################################################
+
+ex:Study_018 a ex:Study ;
+  ex:hasStudyName "Mortality, Morbidity, and Quality of Life After Circumferential Pulmonary Vein Ablation for Atrial Fibrillation: Outcomes From a Controlled Nonrandomized Long-Term Study" ;
+  ex:hasDOI "10.1016/S0735-1097(03)00577-1" ;
+  ex:hasPublisher "Elsevier Inc." ;
+  ex:hasPublicationYear "2003"^^xsd:gYear ;
+  ex:hasPublicationMonth "--07"^^xsd:gMonth ;
+  ex:hasObjective "Investigate whether circumferential pulmonary vein ablation for atrial fibrillation can maintain sinus rhythm over time, thereby reducing mortality and morbidity and improving quality of life compared with medical therapy." ;
+  ex:hasStudyDesign "controlled nonrandomized long-term study" ;
+  ex:hasAuthor
+    ex:Study_018_Author1 ,
+    ex:Study_018_Author2 ,
+    ex:Study_018_Author3 ,
+    ex:Study_018_Author4 ,
+    ex:Study_018_Author5 ,
+    ex:Study_018_Author6 ,
+    ex:Study_018_Author7 ,
+    ex:Study_018_Author8 ,
+    ex:Study_018_Author9 ,
+    ex:Study_018_Author10 ,
+    ex:Study_018_Author11 ,
+    ex:Study_018_Author12 ,
+    ex:Study_018_Author13 ,
+    ex:Study_018_Author14 ,
+    ex:Study_018_Author15 ,
+    ex:Study_018_Author16 ;
+  ex:hasOutcome ex:Study_018_Outcome ;
+  ex:hasAnalysis ex:Study_018_Analysis ;
+  ex:hasIntervention ex:Study_018_Intervention ;
+  ex:hasRecruitment ex:Study_018_Recruitment ;
+  ex:hasParticipants ex:Study_018_Participants ;
+  ex:hasSample ex:Study_018_Sample ;
+  ex:hasBlinding ex:Study_018_Blinding ;
+  ex:hasMethod
+    ex:Study_018_AssignmentMethod ,
+    ex:Study_018_RecruitmentMethod ,
+    ex:Study_018_SamplingMethod ,
+    ex:Study_018_DataCollectionMethod ,
+    ex:Study_018_InterventionDeliveryMethod ,
+    ex:Study_018_QualityEnhancingMethod ,
+    ex:Study_018_PrimaryOutcomeAnalysis ,
+    ex:Study_018_AdditionalAnalysis_BaselineComparisons ,
+    ex:Study_018_AdditionalAnalysis_PoissonAFBurden ,
+    ex:Study_018_AdditionalAnalysis_QoLGLM ,
+    ex:Study_018_MissingDataHandling_SF36 ,
+    ex:Study_018_StatisticalSoftware .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_018_Author1 a ex:Author ;
+  ex:authorName "Carlo Pappone" .
+
+ex:Study_018_Author2 a ex:Author ;
+  ex:authorName "Salvatore Rosanio" .
+
+ex:Study_018_Author3 a ex:Author ;
+  ex:authorName "Giuseppe Augello" .
+
+ex:Study_018_Author4 a ex:Author ;
+  ex:authorName "Giuseppe Gallus" .
+
+ex:Study_018_Author5 a ex:Author ;
+  ex:authorName "Gabriele Vicedomini" .
+
+ex:Study_018_Author6 a ex:Author ;
+  ex:authorName "Patrizio Mazzone" .
+
+ex:Study_018_Author7 a ex:Author ;
+  ex:authorName "Simone Gulletta" .
+
+ex:Study_018_Author8 a ex:Author ;
+  ex:authorName "Filippo Gugliotta" .
+
+ex:Study_018_Author9 a ex:Author ;
+  ex:authorName "Alessia Pappone" .
+
+ex:Study_018_Author10 a ex:Author ;
+  ex:authorName "Vincenzo Santinelli" .
+
+ex:Study_018_Author11 a ex:Author ;
+  ex:authorName "Valter Tortoriello" .
+
+ex:Study_018_Author12 a ex:Author ;
+  ex:authorName "Simone Sala" .
+
+ex:Study_018_Author13 a ex:Author ;
+  ex:authorName "Alberto Zangrillo" .
+
+ex:Study_018_Author14 a ex:Author ;
+  ex:authorName "Giuseppe Crescenzi" .
+
+ex:Study_018_Author15 a ex:Author ;
+  ex:authorName "Stefano Benussi" .
+
+ex:Study_018_Author16 a ex:Author ;
+  ex:authorName "Ottavio Alfieri" .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_018_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Between January 1998 and March 2001, 1,171 consecutive patients from all over Italy with symptomatic atrial fibrillation referred to San Raffaele University Hospital’s cardiac electrophysiology unit; exclusions: contraindication to anticoagulation, New York Heart Association class IV, myocardial infarction or cardiac surgery within 3 months, sick sinus syndrome or atrioventricular conduction disturbances without a pacemaker, ventricular tachyarrhythmias, thyroid dysfunction, or unsuccessful cardioversion to sinus rhythm by drugs and/or electroshock." .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_018_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Clinical Cardiac Electrophysiology and Pacing Unit, Department of Cardiology, San Raffaele University Hospital" ;
+  ex:hasRecruitmentLocation "Milan, Italy; patients referred from all over Italy" .
+
+#################################################################
+# Intervention
+#################################################################
+
+ex:Study_018_Intervention a ex:Intervention ;
+  ex:hasContent "Ablation group underwent circumferential pulmonary vein radiofrequency ablation targeting the venous–atrial junction to restore and maintain sinus rhythm, while the comparison group received antiarrhythmic drug therapy for sinus rhythm control with guideline-based anticoagulation." ;
+  ex:hasDuration "PT165M"^^xsd:duration ;
+  ex:hasUnitOfDelivery "individual patient" ;
+  ex:hasSetting "San Raffaele University Hospital cardiac electrophysiology unit, Milan, Italy" ;
+  ex:hasInterventionDeliverer "Cardiac electrophysiologists at San Raffaele University Hospital" .
+
+#################################################################
+# Outcome and Instruments
+#################################################################
+
+ex:Study_018_Outcome a ex:Outcome ;
+  ex:hasPrimaryOutcome "All-cause mortality during follow-up" ;
+  ex:hasPrimaryOutcome "Major adverse events including heart failure requiring intravenous therapy, myocardial infarction, cerebrovascular accident, transient ischemic attack, and peripheral embolism" ;
+  ex:hasPrimaryOutcome "Recurrence of symptomatic atrial fibrillation episodes lasting more than 10 minutes and confirmed by electrocardiogram" ;
+  ex:hasPrimaryOutcome "Health-related quality of life assessed by SF-36 physical and mental component summary scores over one year" ;
+  ex:hasSecondaryOutcome "Atrial fibrillation burden measured as number of relapse episodes per patient-year after the first recurrence" ;
+  ex:hasSecondaryOutcome "Hospitalization rates measured as number of admissions per year before study entry and during follow-up" ;
+  ex:hasSecondaryOutcome "Changes in left atrial size and transport function (peak mitral A-wave velocity) by echocardiography between baseline and follow-up" ;
+  ex:usesInstrument
+    ex:Study_018_Instrument_SF36 ,
+    ex:Study_018_Instrument_ECG ,
+    ex:Study_018_Instrument_Holter ,
+    ex:Study_018_Instrument_Echo ,
+    ex:Study_018_Instrument_Transtelephonic .
+
+ex:Study_018_Instrument_SF36 a ex:Instrument ;
+  ex:instrumentName "36-Item Short-Form General Health Survey (SF-36)" .
+
+ex:Study_018_Instrument_ECG a ex:Instrument ;
+  ex:instrumentName "12-lead electrocardiogram (ECG)" .
+
+ex:Study_018_Instrument_Holter a ex:Instrument ;
+  ex:instrumentName "24-h Holter monitor" .
+
+ex:Study_018_Instrument_Echo a ex:Instrument ;
+  ex:instrumentName "Transthoracic echocardiography" .
+
+ex:Study_018_Instrument_Transtelephonic a ex:Instrument ;
+  ex:instrumentName "Transtelephonic monitoring system" .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_018_Sample a ex:Sample ;
+  ex:hasSampleSize 1171 ;
+  ex:hasSampleDetermination "Consecutive series of 1,171 symptomatic atrial fibrillation patients referred between January 1998 and March 2001." .
+
+#################################################################
+# Blinding
+#################################################################
+
+ex:Study_018_Blinding a ex:Blinding ;
+  ex:hasAssignmentOfBlinding "An independent committee, masked to treatment assignment, classified all deaths and adverse events." ;
+  ex:hasAccomplishmentOfBlinding "Events were reviewed in masked fashion so committee members did not know whether patients were in the ablation or medical therapy group." .
+
+#################################################################
+# Analysis
+#################################################################
+
+ex:Study_018_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual patient" .
+
+#################################################################
+# Methods – Assignment
+#################################################################
+
+ex:Study_018_AssignmentMethod a ex:MethodToAssignUnits ;
+  ex:hasDescription "Nonrandom allocation at the individual patient level, with choice of circumferential pulmonary vein ablation or medical therapy based on patient preference and electrophysiologist judgment, offering ablation after multiple failed or prolonged antiarrhythmic drug treatment and AF-related hospitalizations." ;
+  ex:unitOfAssignment "individual patient" ;
+  ex:assignmentRestrictions "Ablation generally offered after multiple ineffective antiarrhythmic drug trials, recurrent AF-related hospitalizations over 2 years, or at least 2 years of antiarrhythmic drug treatment." ;
+  ex:hasProvenance ex:Study_018_Snip1 ;
+  ex:isMethodOf ex:Study_018 .
+
+#################################################################
+# Methods – Recruitment & Sampling
+#################################################################
+
+ex:Study_018_RecruitmentMethod a ex:RecruitmentMethod ;
+  ex:hasDescription "Consecutive recruitment of symptomatic atrial fibrillation patients referred from across Italy between January 1998 and March 2001 to the San Raffaele University Hospital cardiac electrophysiology unit." ;
+  ex:hasProvenance ex:Study_018_Snip2 ;
+  ex:isMethodOf ex:Study_018 .
+
+ex:Study_018_SamplingMethod a ex:SamplingMethod ;
+  ex:hasDescription "Consecutive sampling of 1,171 referred symptomatic atrial fibrillation patients at a single tertiary cardiac electrophysiology center." ;
+  ex:hasProvenance ex:Study_018_Snip2 ;
+  ex:isMethodOf ex:Study_018 .
+
+#################################################################
+# Methods – Data collection
+#################################################################
+
+ex:Study_018_DataCollectionMethod a ex:DataCollectionMethod ;
+  ex:hasDescription "Prospective data collection with scheduled outpatient visits including serial 12-lead ECGs, echocardiograms, 24-h Holter monitoring, symptom logs, transtelephonic monitoring, and telephone or e-mail reporting of adverse events and hospitalizations." ;
+  ex:hasProvenance ex:Study_018_Snip3 ;
+  ex:isMethodOf ex:Study_018 .
+
+#################################################################
+# Methods – Intervention delivery
+#################################################################
+
+ex:Study_018_InterventionDeliveryMethod a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Circumferential pulmonary vein ablation delivered via trans-septal catheterization using electroanatomic mapping to define left atrial and pulmonary vein anatomy, with radiofrequency energy applied to create circular lines of conduction block around each vein ostium under systemic heparinization." ;
+  ex:hasProvenance ex:Study_018_Snip4 ;
+  ex:isMethodOf ex:Study_018 .
+
+#################################################################
+# Methods – Quality enhancement / bias control
+#################################################################
+
+ex:Study_018_QualityEnhancingMethod a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Deaths and major adverse events were classified by an independent committee that reviewed study data in a masked fashion to standardize endpoint adjudication and reduce assessment bias." ;
+  ex:hasProvenance ex:Study_018_Snip5 ;
+  ex:isMethodOf ex:Study_018 .
+
+#################################################################
+# Methods – Statistical analyses
+#################################################################
+
+ex:Study_018_PrimaryOutcomeAnalysis a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Kaplan–Meier survival curves with one- and two-sample log-rank tests and multivariable Cox proportional-hazards models adjusting for prognostic factors to estimate effects of ablation versus medical therapy on all-cause mortality, adverse events, and AF recurrence." ;
+  ex:hasProvenance ex:Study_018_Snip6 ;
+  ex:isMethodOf ex:Study_018 .
+
+ex:Study_018_AdditionalAnalysis_BaselineComparisons a ex:AdditionalAnalysis ;
+  ex:hasDescription "Continuous variables were examined for normality and compared using appropriate parametric or nonparametric tests for independent or related samples, while categorical variables were compared using chi-squared or Fisher exact tests." ;
+  ex:hasProvenance ex:Study_018_Snip7 ;
+  ex:isMethodOf ex:Study_018 .
+
+ex:Study_018_AdditionalAnalysis_PoissonAFBurden a ex:AdditionalAnalysis ;
+  ex:hasDescription "Atrial fibrillation burden was modeled assuming a Poisson distribution for relapse counts to calculate rate ratios and 95% confidence intervals comparing recurrence frequencies between ablation and medical therapy groups." ;
+  ex:hasProvenance ex:Study_018_Snip8 ;
+  ex:isMethodOf ex:Study_018 .
+
+ex:Study_018_AdditionalAnalysis_QoLGLM a ex:AdditionalAnalysis ;
+  ex:hasDescription "Generalized linear models for repeated measures, adjusted for relevant baseline characteristics, were used to model changes in SF-36 physical and mental summary scores over time and to assess independent effects of treatment and AF recurrence on quality of life." ;
+  ex:hasProvenance ex:Study_018_Snip9 ;
+  ex:isMethodOf ex:Study_018 .
+
+ex:Study_018_MissingDataHandling_SF36 a ex:MissingDataHandling ;
+  ex:hasDescription "SF-36 physical and mental component summary scores and associated missing item data were handled according to the scoring and missing-data procedures recommended by the SF-36 developers." ;
+  ex:hasProvenance ex:Study_018_Snip10 ;
+  ex:isMethodOf ex:Study_018 .
+
+ex:Study_018_StatisticalSoftware a ex:StatisticalSoftware ;
+  ex:hasDescription "Statistical analyses were conducted using S-PLUS for Windows (release 6) and SPSS for Windows (release 11.01)." ;
+  ex:hasProvenance ex:Study_018_Snip11 ;
+  ex:isMethodOf ex:Study_018 .
+
+#################################################################
+# Evidence snippets (provenance for Methods)
+#################################################################
+
+ex:Study_018_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "The decision to undergo catheter ablation or medical treatment was left to the patient’s own preferences or to the judgment of the electrophysiologist involved in each case," .
+
+ex:Study_018_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "Between January 1998 and March 2001, a total of 1,171 consecutive patients from all over Italy with symptomatic AF were referred to San Raffaele University Hospital’s cardiac electrophysiology unit." .
+
+ex:Study_018_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Follow-up consisted of outpatient visits with serial 12-lead electrocardiograms (ECGs), echocardiograms, and 24-h Holter monitoring performed on symptom recurrence or routinely at 1, 3, 6, 9, and 12 months in the first year, and every 6 months thereafter." .
+
+ex:Study_018_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "After characterizing PV ostia, RF energy was delivered by the distal electrode of the navigation catheter to create circular lines of conduction block around each vein ostium." .
+
+ex:Study_018_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "An independent committee classified all events after masked review of the data." .
+
+ex:Study_018_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "A Cox proportional-hazards model was used to estimate the effect of treatment on all-cause mortality and freedom from adverse events or AF recurrence, while adjusting for other prognostic factors." .
+
+ex:Study_018_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "Parametric or nonparametric tests for independent or related samples were used as appropriate, and were specifically reported in the Results section." .
+
+ex:Study_018_Snip8 a ex:EvidenceSnippet ;
+  ex:evidenceText "The AF burden was analyzed under the assumption of a Poisson distribution for the number of observed relapses to calculate the rate ratio, as the ratio of the observed frequencies of recurrence for the two groups, and the 95% confidence interval (CI)." .
+
+ex:Study_018_Snip9 a ex:EvidenceSnippet ;
+  ex:evidenceText "Generalized linear models for repeated measures were used to model change in QoL scores over time (18)." .
+
+ex:Study_018_Snip10 a ex:EvidenceSnippet ;
+  ex:evidenceText "The computation of aggregate scores for the physical (PCS, A) and mental (MCS, B) components and missing data were handled as suggested by the developers of the SF-36 (15)." .
+
+ex:Study_018_Snip11 a ex:EvidenceSnippet ;
+  ex:evidenceText "Analyses were performed by S-PLUS-for-Windows (release 6, Basingstoke, Hampshire, UK) and SPSS-for-Windows (release 11.01, SPSS Inc., Chicago, Illinois)." .

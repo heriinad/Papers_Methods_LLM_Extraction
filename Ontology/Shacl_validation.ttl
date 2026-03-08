@@ -1,0 +1,169 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex:   <http://example.com/ontology#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# Minimal SHACL subset (token-light, high-impact checks only).
+
+###########################
+# Study
+###########################
+ex:StudyShape a sh:NodeShape ;
+  sh:targetClass ex:Study ;
+
+  # Title required exactly once
+  sh:property [
+    sh:path ex:hasStudyName ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:message "Study must have exactly one title (ex:hasStudyName)." ;
+  ] ;
+
+  # At least one identifier recommended (DOI or PMID) — Warning
+  sh:or ( [ sh:property [ sh:path ex:hasDOI ;  sh:minCount 1 ] ]
+          [ sh:property [ sh:path ex:hasPMID ; sh:minCount 1 ] ] ) ;
+  sh:severity sh:Warning ;
+
+  # Datatypes for dates (optional, but if present must be correct)
+  sh:property [
+    sh:path ex:hasPublicationYear ;
+    sh:datatype xsd:gYear ;
+    sh:message "Publication year must be xsd:gYear (e.g., \"2024\"^^xsd:gYear)." ;
+  ] ;
+  sh:property [
+    sh:path ex:hasPublicationMonth ;
+    sh:datatype xsd:gMonth ;
+    sh:message "Publication month must be xsd:gMonth (e.g., \"--05\"^^xsd:gMonth for May)." ;
+  ] .
+
+###########################
+# Method (all method instances)
+###########################
+ex:MethodShape a sh:NodeShape ;
+  sh:targetClass ex:Method ;
+  sh:property [
+    sh:path ex:hasDescription ;
+    sh:minCount 1 ;
+    sh:message "Each method instance must have ex:hasDescription (concise summary)." ;
+  ] ;
+  sh:property [
+    sh:path ex:hasProvenance ;
+    sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    sh:message "Recommended: each method instance should have at least one ex:hasProvenance → ex:EvidenceSnippet. Missing provenance is a WARNING, not a hard error." .
+
+###########################
+# MethodToAssignUnits
+###########################
+ex:MethodToAssignUnitsShape a sh:NodeShape ;
+  sh:targetClass ex:MethodToAssignUnits ;
+  sh:property [
+    sh:path ex:unitOfAssignment ;
+    sh:datatype xsd:string ; sh:maxCount 1 ;
+    sh:message "unitOfAssignment should be a single short string (e.g., \"individual\", \"clinic\")." ;
+  ] .
+
+###########################
+# Analysis
+###########################
+ex:AnalysisShape a sh:NodeShape ;
+  sh:targetClass ex:Analysis ;
+  sh:property [
+    sh:path ex:hasUnitOfAnalysis ;
+    sh:datatype xsd:string ; sh:maxCount 1 ;
+    sh:message "Unit of analysis should be a single short string (e.g., \"individual\", \"clinic\")." ;
+  ] .
+
+###########################
+# Outcome
+###########################
+ex:OutcomeShape a sh:NodeShape ;
+  sh:targetClass ex:Outcome ;
+
+  # Require at least one primary outcome
+  sh:property [
+    sh:path ex:hasPrimaryOutcome ;
+    sh:minCount 1 ;
+    sh:message "At least one primary outcome (ex:hasPrimaryOutcome) is required." ;
+  ] ;
+
+  # If an instrument is linked, it must have a name
+  sh:property [
+    sh:path ex:usesInstrument ;
+    sh:node [
+      a sh:NodeShape ;
+      sh:property [
+        sh:path ex:instrumentName ;
+        sh:minCount 1 ;
+        sh:message "Linked Instrument must have ex:instrumentName." ;
+      ]
+    ] ;
+    sh:message "If Outcome uses an Instrument, that Instrument must have a name." ;
+  ] .
+
+###########################
+# Intervention
+###########################
+ex:InterventionShape a sh:NodeShape ;
+  sh:targetClass ex:Intervention ;
+  sh:property [
+    sh:path ex:hasDuration ;
+    sh:datatype xsd:duration ;
+    sh:message "Session duration must be xsd:duration (e.g., \"PT60M\")." ;
+  ] ;
+  sh:property [
+    sh:path ex:hasTimeSpan ;
+    sh:datatype xsd:duration ;
+    sh:message "Overall time span must be xsd:duration (e.g., \"P12W\")." ;
+  ] ;
+  sh:property [
+    sh:path ex:hasExposureQuantity ;
+    sh:datatype xsd:integer ;
+    sh:message "Exposure quantity must be an integer (e.g., number of sessions)." ;
+  ] .
+
+###########################
+# Participants
+###########################
+ex:ParticipantsShape a sh:NodeShape ;
+  sh:targetClass ex:Participants ;
+  sh:property [ sh:path ex:hasMinAge ; sh:datatype xsd:integer ;
+                sh:message "Min age must be an integer in years." ] ;
+  sh:property [ sh:path ex:hasMaxAge ; sh:datatype xsd:integer ;
+                sh:message "Max age must be an integer in years." ] ;
+  sh:property [ sh:path ex:hasAverageAge ; sh:datatype xsd:decimal ;
+                sh:message "Average age must be a decimal in years." ] ;
+  sh:property [ sh:path ex:hasAgeSD ; sh:datatype xsd:decimal ;
+                sh:message "Age SD must be a decimal in years." ] ;
+  # If both min and max are present: min ≤ max
+  sh:property [
+    sh:path ex:hasMinAge ;
+    sh:lessThanOrEquals ex:hasMaxAge ;
+    sh:message "Min age cannot exceed max age." ;
+  ] .
+
+###########################
+# Evidence Snippet (provenance)
+###########################
+ex:EvidenceSnippetShape a sh:NodeShape ;
+  sh:targetClass ex:EvidenceSnippet ;
+  sh:property [
+    sh:path ex:evidenceText ;
+    sh:minCount 1 ;
+    sh:maxLength 300 ;
+    sh:message "EvidenceSnippet must include ex:evidenceText and it should be concise (≤300 chars)." ;
+  ] ;
+  sh:property [
+    sh:path ex:pageNumber ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:integer ;
+    sh:message "Provide at most one ex:pageNumber per snippet; value must be an integer." ;
+  ] ;
+  # Forbid placeholder phrases (case-insensitive)
+  sh:property [
+    sh:path ex:evidenceText ;
+    sh:pattern "^(?!.*\\b(not reported|not mentioned|n/?a|unknown)\\b).*$" ;
+    sh:flags "i" ;
+    sh:message "Avoid placeholders in ex:evidenceText. Omit the method/value instead of writing 'not reported' or similar." ;
+  ] .

@@ -1,0 +1,176 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+#################################################################
+# Study and basic metadata
+#################################################################
+
+ex:Study_002 a ex:Study ;
+  ex:hasStudyName "Preterm Birth and Mortality and Morbidity: A Population-Based Quasi-experimental Study" ;
+  ex:hasDOI "10.1001/jamapsychiatry.2013.2107" ;
+  ex:hasPublicationYear "2013"^^xsd:gYear ;
+  ex:hasPublicationMonth "--09"^^xsd:gMonth ;
+  ex:hasStudyDesign "Population-based cohort study using a quasi-experimental sibling-comparison approach" ;
+  ex:hasObjective "To estimate how much the associations between early gestational age and offspring mortality and morbidity are due to confounding by using a quasi-experimental sibling-comparison design and covariate adjustment." ;
+  ex:hasAuthor ex:Study_002_Author1 ,
+               ex:Study_002_Author2 ,
+               ex:Study_002_Author3 ,
+               ex:Study_002_Author4 ,
+               ex:Study_002_Author5 ,
+               ex:Study_002_Author6 ;
+  ex:hasOutcome ex:Study_002_Outcome1 ;
+  ex:hasAnalysis ex:Study_002_Analysis ;
+  ex:hasRecruitment ex:Study_002_Recruitment ;
+  ex:hasParticipants ex:Study_002_Participants ;
+  ex:hasSample ex:Study_002_Sample ;
+  ex:hasMethod ex:Study_002_PrimaryOutcomeAnalysis ,
+               ex:Study_002_SamplingMethod ,
+               ex:Study_002_DataCollectionMethod ,
+               ex:Study_002_MissingDataHandling ,
+               ex:Study_002_MethodsToAccountVariance ,
+               ex:Study_002_BiasMinimizationMethod ,
+               ex:Study_002_AdditionalAnalysis .
+
+#################################################################
+# Authors
+#################################################################
+
+ex:Study_002_Author1 a ex:Author ;
+  ex:authorName "Brian M. D’Onofrio" .
+
+ex:Study_002_Author2 a ex:Author ;
+  ex:authorName "Quetzal A. Class" .
+
+ex:Study_002_Author3 a ex:Author ;
+  ex:authorName "Martin E. Rickert" .
+
+ex:Study_002_Author4 a ex:Author ;
+  ex:authorName "Henrik Larsson" .
+
+ex:Study_002_Author5 a ex:Author ;
+  ex:authorName "Niklas Långström" .
+
+ex:Study_002_Author6 a ex:Author ;
+  ex:authorName "Paul Lichtenstein" .
+
+#################################################################
+# Participants
+#################################################################
+
+ex:Study_002_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Singleton offspring born in Sweden between January 1, 1973, and December 31, 2008, recorded in the Swedish Medical Birth Registry, with gestational age 23 to 42 weeks 6 days, non-missing gestational age, valid maternal identification, valid sex and parity, and who had not emigrated during follow-up." .
+
+#################################################################
+# Recruitment
+#################################################################
+
+ex:Study_002_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Swedish population-based registries, primarily the Swedish Medical Birth Registry" ;
+  ex:hasRecruitmentLocation "Sweden" .
+
+#################################################################
+# Sample
+#################################################################
+
+ex:Study_002_Sample a ex:Sample ;
+  ex:hasSampleSize 3300708 ;
+  ex:hasSampleDetermination "National cohort of singleton births identified in the Swedish Medical Birth Registry from 1973 to 2008 after excluding multiple births, extreme or missing gestational age, missing maternal identification, invalid sex or parity, and offspring who emigrated." .
+
+#################################################################
+# Analysis
+#################################################################
+
+ex:Study_002_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual offspring" .
+
+#################################################################
+# Outcomes
+#################################################################
+
+ex:Study_002_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Offspring mortality during infancy (death before age 1 year) and mortality after age 1 year through young adulthood." ;
+  ex:hasSecondaryOutcome "Psychotic or bipolar disorder measured as age at first inpatient hospitalization for schizophrenia, bipolar disorder, or other nonorganic psychotic disorders using ICD-8, ICD-9, or ICD-10 diagnoses." ;
+  ex:hasSecondaryOutcome "Autism identified from inpatient and outpatient ICD-9 and ICD-10 diagnoses for individuals born between 1980 and 2001, followed up to age 19 years." ;
+  ex:hasSecondaryOutcome "Attention-deficit/hyperactivity disorder identified from inpatient and outpatient ICD-9 and ICD-10 diagnoses for individuals born between 1980 and 2001, followed up to age 19 years." ;
+  ex:hasSecondaryOutcome "Suicide attempt defined as age at first hospital contact with an ICD-8, ICD-9, or ICD-10 code for suicide attempt as a primary or secondary diagnosis from age 12 years." ;
+  ex:hasSecondaryOutcome "Substance use problem defined as age at first inpatient hospitalization with a primary or secondary diagnosis of alcohol or other nonnicotine substance use disorder from age 12 years." ;
+  ex:hasSecondaryOutcome "Criminality indexed by age at first criminal conviction from age 15 years (age of legal responsibility in Sweden) to 37 years." ;
+  ex:hasSecondaryOutcome "Failing grades in grade 9, based on mean failing grade across 16 academic subjects when offspring were approximately age 15 years." ;
+  ex:hasSecondaryOutcome "Low educational attainment defined as completing less than 10 years of education according to the Education Register." ;
+  ex:hasSecondaryOutcome "Higher educational attainment defined as completing 3 or more years of postsecondary education among individuals old enough to have achieved that level." ;
+  ex:hasSecondaryOutcome "Parenthood indexed as age at first becoming a biological parent." ;
+  ex:hasSecondaryOutcome "Ever partnered indexed as age at first civil or marital partnership recorded in the LISA register." ;
+  ex:hasSecondaryOutcome "Receipt of social welfare benefits defined as age at first receiving government social welfare subsidies during the previous year in the LISA register." .
+
+#################################################################
+# Methods (statistical and other)
+#################################################################
+
+# Primary outcome analysis
+
+ex:Study_002_PrimaryOutcomeAnalysis a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Logistic regression was used for dichotomous outcomes and Cox proportional hazards models for right-censored outcomes, modeling gestational age both as ordinal categories and as continuous linear or quadratic terms, with all models adjusted for offspring sex, birth order, and year of birth when applicable." ;
+  ex:hasProvenance ex:Study_002_Snip1 .
+
+# Sampling method
+
+ex:Study_002_SamplingMethod a ex:SamplingMethod ;
+  ex:hasDescription "Population-based cohort sampling of all singleton births recorded in the Swedish Medical Birth Registry between 1973 and 2008, after excluding multiple births, extreme or missing gestational age values, missing maternal identification, invalid sex or parity, and offspring who emigrated from Sweden." ;
+  ex:hasProvenance ex:Study_002_Snip2 .
+
+# Data collection method
+
+ex:Study_002_DataCollectionMethod a ex:DataCollectionMethod ;
+  ex:hasDescription "Data on births, family relationships, migration, causes of death, hospital and outpatient diagnoses, criminal convictions, school grades, education, income, marital status, and social welfare benefits were obtained by linkage of multiple nationwide Swedish population-based registries." ;
+  ex:hasProvenance ex:Study_002_Snip3 .
+
+# Missing data handling
+
+ex:Study_002_MissingDataHandling a ex:MissingDataHandling ;
+  ex:hasDescription "Missing values in covariates, which were less than 1.2% for each variable, were handled by creating dummy indicators that compared individuals with missing data to those with low-risk observations." ;
+  ex:hasProvenance ex:Study_002_Snip4 .
+
+# Methods to account for variance / clustering
+
+ex:Study_002_MethodsToAccountVariance a ex:MethodsToAccountVariance ;
+  ex:hasDescription "Maternal-level fixed-effects models were fitted that conditioned on all factors shared by siblings, including shared genetic and environmental influences, thereby comparing differentially exposed siblings while adjusting for offspring-specific covariates." ;
+  ex:hasProvenance ex:Study_002_Snip5 .
+
+# Bias minimization method (quasi-experimental sibling comparison)
+
+ex:Study_002_BiasMinimizationMethod a ex:BiasMinimizationMethod ;
+  ex:hasDescription "A quasi-experimental sibling-comparison design was used to minimize confounding by comparing differentially exposed siblings, accounting for all genetic and environmental factors that make siblings similar and additionally controlling for measured covariates that varied within families." ;
+  ex:hasProvenance ex:Study_002_Snip6 .
+
+# Additional / sensitivity analyses
+
+ex:Study_002_AdditionalAnalysis a ex:AdditionalAnalysis ;
+  ex:hasDescription "Sensitivity analyses included comparing population estimates in families with and without siblings, fitting fixed-effects models with ordinal gestational age, cousin-comparison analyses, bidirectional case-crossover models to test carryover effects, and analyses excluding births with extreme birthweight for gestational age." ;
+  ex:hasProvenance ex:Study_002_Snip7 .
+
+#################################################################
+# Evidence snippets for methods
+#################################################################
+
+ex:Study_002_Snip1 a ex:EvidenceSnippet ;
+  ex:evidenceText "We used Cox survival analyses for right-censored outcomes and logistic regression analyses for dichotomous outcomes. We fitted a series of models for each outcome." .
+
+ex:Study_002_Snip2 a ex:EvidenceSnippet ;
+  ex:evidenceText "The present study consisted of singleton offspring born in Sweden between January 1, 1973, and December 31, 2008. Birth-related data for 3 619 712 offspring were obtained from the Swedish Medical Birth Registry." .
+
+ex:Study_002_Snip3 a ex:EvidenceSnippet ;
+  ex:evidenceText "The data for this national cohort were obtained by linking information available in the following population-based registries: (1) the Medical Birth Registry includes data on more than 99% of pregnancies in Sweden since 1973." .
+
+ex:Study_002_Snip4 a ex:EvidenceSnippet ;
+  ex:evidenceText "Because of the coverage of the Swedish registers, there were few missing data (<1.2% of each covariate). To account for the missing values in the covariates, we created dummy codes to compare individuals with missing values with the observations with low risk." .
+
+ex:Study_002_Snip5 a ex:EvidenceSnippet ;
+  ex:evidenceText "Fourth, we fit a fixed-effects model at the maternal level that accounted for all factors that siblings share, including all genetic and environmental factors that make siblings similar, while controlling for offspring-specific covariates." .
+
+ex:Study_002_Snip6 a ex:EvidenceSnippet ;
+  ex:evidenceText "We also sought to rigorously rule out confounding factors by comparing differentially exposed siblings to account for all genetic and environmental factors that make siblings similar and controlling for measured covariates that vary within families." .
+
+ex:Study_002_Snip7 a ex:EvidenceSnippet ;
+  ex:evidenceText "We also ran several sensitivity analyses using various approaches to examine whether assumptions and limitations in the sibling comparison design accounted for the results." .

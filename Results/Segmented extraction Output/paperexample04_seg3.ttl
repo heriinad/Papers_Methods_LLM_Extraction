@@ -1,0 +1,61 @@
+ex:Study_004
+  ex:hasOutcome ex:Study_004_Outcome1 ;
+  ex:hasAnalysis ex:Study_004_Analysis ;
+  ex:hasIntervention ex:Study_004_Intervention ;
+  ex:hasRecruitment ex:Study_004_Recruitment ;
+  ex:hasParticipants ex:Study_004_Participants ;
+  ex:hasSample ex:Study_004_Sample ;
+  ex:hasBlinding ex:Study_004_Blinding .
+
+ex:Study_004_Outcome1 a ex:Outcome ;
+  ex:hasPrimaryOutcome "Mutuality (positive quality of the relationship between the carer and the care recipient) measured with the 15-item Mutuality scale." ;
+  ex:hasSecondaryOutcome "Quality of the carer–patient relationship measured with the 14-item Quality of Carer-Patient Relationship (QCPR) scale." ;
+  ex:hasSecondaryOutcome "Subjective emotional well-being measured with the 5-item World Health Organization–Five Well-Being Index (WHO-5)." ;
+  ex:usesInstrument ex:Study_004_Instrument1 ,
+                   ex:Study_004_Instrument2 ,
+                   ex:Study_004_Instrument3 .
+
+ex:Study_004_Instrument1 a ex:Instrument ;
+  ex:instrumentName "Mutuality scale" ;
+  ex:hasReliabilityMeasure "Demonstrated internal consistency and validity in previous family caregiving studies." .
+
+ex:Study_004_Instrument2 a ex:Instrument ;
+  ex:instrumentName "Quality of Carer-Patient Relationship (QCPR) scale" ;
+  ex:hasReliabilityMeasure "Reported good internal consistency and concurrent validity with other measures of relationship quality and carer stress." .
+
+ex:Study_004_Instrument3 a ex:Instrument ;
+  ex:instrumentName "World Health Organization–Five Well-Being Index (WHO-5)" ;
+  ex:hasReliabilityMeasure "Extensively tested for validity and reliability in prior studies." .
+
+ex:Study_004_Analysis a ex:Analysis ;
+  ex:hasUnitOfAnalysis "individual" .
+
+ex:Study_004_Intervention a ex:Intervention ;
+  ex:hasContent "Home-based personalized reminiscence using the InspireD iPad app, preceded by five reminiscence training sessions and three information technology training sessions, followed by 12 weeks of app-based reminiscing three days per week." ;
+  ex:hasExposureQuantity 5 ;
+  ex:hasExposureQuantity 3 ;
+  ex:hasActivitiesToIncreaseCompliance "User-friendly instruction booklet and access to telephone support from the IT trainer for technological issues." ;
+  ex:hasUnitOfDelivery "caregiving dyad (person living with dementia and family carer)" ;
+  ex:hasSetting "Participants’ homes within a large United Kingdom health and social care trust." ;
+  ex:hasTimeSpan "P19W"^^xsd:duration ;
+  ex:hasInterventionDeliverer "Reminiscence trainer employed by the Reminiscence Network Northern Ireland" ;
+  ex:hasInterventionDeliverer "Information technology assistant providing tablet and app training" .
+
+ex:Study_004_Recruitment a ex:Recruitment ;
+  ex:hasRecruitmentSetting "Recruitment through the trust’s community mental health team for older people and cognitive rehabilitation team within a large UK health and social care trust." ;
+  ex:hasRecruitmentLocation "A mixed rural and urban region in the United Kingdom served by a large health and social care trust." .
+
+ex:Study_004_Participants a ex:Participants ;
+  ex:hasEligibilityCriteria "Dyads comprising a person living with early to moderate dementia who could communicate, understand conversations, and was aware of their diagnosis, and a family carer aged 18 years or older who was aware of the relative’s diagnosis and provided care; individuals with major illness or disability hindering engagement were excluded." ;
+  ex:hasMinAge 31 ;
+  ex:hasMaxAge 94 ;
+  ex:hasAverageAge 73.0 ;
+  ex:hasAgeSD 13.0 .
+
+ex:Study_004_Sample a ex:Sample ;
+  ex:hasSampleSize 60 ;
+  ex:hasSampleDetermination "Purposive recruitment of 30 caregiving dyads (60 participants); sample size increased beyond the 40–50 cases recommended for feasibility studies to account for anticipated dropout in this predominantly older population." .
+
+ex:Study_004_Blinding a ex:Blinding ;
+  ex:hasAssignmentOfBlinding "Data analyst used anonymized identification codes rather than identifiable participant information when analyzing outcomes." ;
+  ex:hasAccomplishmentOfBlinding "Outcome data were uploaded into IBM SPSS using unique anonymized identification codes, and analyses were conducted on this anonymized dataset." .

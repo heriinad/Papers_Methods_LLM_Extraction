@@ -1,0 +1,45 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_006 a ex:Study ;
+  ex:hasStudyName "Assessment of Pediatric Telemedicine Using Remote Physical Examinations With a Mobile Medical Device" ;
+  ex:hasDOI "10.1001/jamanetworkopen.2022.52570" ;
+  ex:hasPublisher "JAMA Network Open" ;
+  ex:hasPublicationYear "2023"^^xsd:gYear ;
+  ex:hasPublicationMonth "--02"^^xsd:gMonth ;
+  ex:hasStudyDesign "prospective multicenter single-arm nonrandomized controlled trial" ;
+  ex:hasObjective "To assess the concordance between measurements from a remote physical examination using a mobile medical device and measurements from a conventional in-person physical examination." ;
+  ex:hasAuthor ex:Study_006_Author1,
+               ex:Study_006_Author2,
+               ex:Study_006_Author3,
+               ex:Study_006_Author4,
+               ex:Study_006_Author5,
+               ex:Study_006_Author6,
+               ex:Study_006_Author7,
+               ex:Study_006_Author8 .
+
+ex:Study_006_Author1 a ex:Author ;
+  ex:authorName "Rafaela Wagner, BS" .
+
+ex:Study_006_Author2 a ex:Author ;
+  ex:authorName "Thalita Cecília Lima, BS" .
+
+ex:Study_006_Author3 a ex:Author ;
+  ex:authorName "Marielen Ribeiro Tavares da Silva, BS" .
+
+ex:Study_006_Author4 a ex:Author ;
+  ex:authorName "Anna Clara Pereira Rabha, MD, MSc" .
+
+ex:Study_006_Author5 a ex:Author ;
+  ex:authorName "Marinei Campos Ricieri, MSc" .
+
+ex:Study_006_Author6 a ex:Author ;
+  ex:authorName "Mariana Millan Fachi, PhD" .
+
+ex:Study_006_Author7 a ex:Author ;
+  ex:authorName "Rogério Carballo Afonso, MSc" .
+
+ex:Study_006_Author8 a ex:Author ;
+  ex:authorName "Fábio Araújo Motta, PhD" .

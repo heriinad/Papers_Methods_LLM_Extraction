@@ -1,0 +1,92 @@
+ex:Study_003 hasMethod ex:Study_003_RecruitmentMethod_1 ,
+                       ex:Study_003_MethodAssignUnits_1 ,
+                       ex:Study_003_InterventionDeliveryMethod_1 ,
+                       ex:Study_003_DataCollectionMethod_1 ,
+                       ex:Study_003_QualityEnhancingMethod_1 ,
+                       ex:Study_003_PrimaryOutcomeAnalysis_1 ,
+                       ex:Study_003_MethodsToAccountVariance_1 ,
+                       ex:Study_003_AdditionalAnalysis_1 ,
+                       ex:Study_003_StatisticalSoftware_1 ,
+                       ex:Study_003_BiasMinimizationMethod_1 .
+
+ex:Study_003_RecruitmentMethod_1 a ex:RecruitmentMethod ;
+  ex:hasDescription "Eligible women with natural vaginal delivery and their newborns at the National Taiwan University Hospital Hsin-Chu Branch were recruited as study participants." ;
+  ex:hasProvenance ex:Study_003_Snip_M1 .
+
+ex:Study_003_MethodAssignUnits_1 a ex:MethodToAssignUnits ;
+  ex:hasDescription "Mother–infant dyads were non-randomly assigned by birth period into control and intervention groups in two sequential phases separated by a 2-week suspension." ;
+  ex:unitOfAssignment "mother–infant dyad" ;
+  ex:assignmentRestrictions "Allocation determined by delivery date in two phases with a 2-week suspension between phases." ;
+  ex:hasProvenance ex:Study_003_Snip_M2 .
+
+ex:Study_003_InterventionDeliveryMethod_1 a ex:InterventionDeliveryMethod ;
+  ex:hasDescription "Neonates in the control group received routine post-birth nursing care, while those in the intervention group received uninterrupted maternal–infant skin-to-skin contact for 60 min immediately after birth." ;
+  ex:hasProvenance ex:Study_003_Snip_M3 .
+
+ex:Study_003_DataCollectionMethod_1 a ex:DataCollectionMethod ;
+  ex:hasDescription "Breastfeeding ability was measured with IBFAT at four time points from 5 min of skin-to-skin contact to before discharge, and maternal breastfeeding self-efficacy was assessed with the BSES-SF on the day of discharge." ;
+  ex:hasProvenance ex:Study_003_Snip_M4 .
+
+ex:Study_003_QualityEnhancingMethod_1 a ex:QualityEnhancingMethod ;
+  ex:hasDescription "Sixteen obstetrics–postpartum ward nurses with at least 3 years’ experience were recruited as data collectors and took part in consensus meetings before data collection to ensure consistent breastfeeding evaluations." ;
+  ex:hasProvenance ex:Study_003_Snip_M5 .
+
+ex:Study_003_PrimaryOutcomeAnalysis_1 a ex:PrimaryOutcomeAnalysis ;
+  ex:hasDescription "Generalized estimating equation models were used to analyze the effects of the intervention versus control group on newborn sucking ability and breastfeeding self-efficacy over repeated measurements." ;
+  ex:hasProvenance ex:Study_003_Snip_M6 .
+
+ex:Study_003_MethodsToAccountVariance_1 a ex:MethodsToAccountVariance ;
+  ex:hasDescription "GEE modeling was chosen to handle longitudinal data with repeated measurements on the same subjects over time." ;
+  ex:hasProvenance ex:Study_003_Snip_M7 .
+
+ex:Study_003_AdditionalAnalysis_1 a ex:AdditionalAnalysis ;
+  ex:hasDescription "Descriptive statistics and inferential tests, including Student’s t-tests and chi-squared tests, were applied to summarize data and compare groups." ;
+  ex:hasProvenance ex:Study_003_Snip_M8 .
+
+ex:Study_003_StatisticalSoftware_1 a ex:StatisticalSoftware ;
+  ex:hasDescription "All statistical analyses were performed using SPSS version 23.0." ;
+  ex:hasProvenance ex:Study_003_Snip_M9 .
+
+ex:Study_003_BiasMinimizationMethod_1 a ex:BiasMinimizationMethod ;
+  ex:hasDescription "Breastfeeding self-efficacy scores were entered as covariates in the GEE models when evaluating the interaction between group and time." ;
+  ex:hasProvenance ex:Study_003_Snip_M10 .
+
+ex:Study_003_Snip_M1 a ex:EvidenceSnippet ;
+  ex:evidenceText "Women who had undergone natural childbirth in the delivery room in the National Taiwan University Hospital Hsin-Chu Branch, a regional teaching hospital with approximately 700 births annually and their newborns were recruited as the study participants." ;
+  ex:pageNumber 3 .
+
+ex:Study_003_Snip_M2 a ex:EvidenceSnippet ;
+  ex:evidenceText "From 1 January to 30 July 2019, the following two phases were performed with 2 weeks suspended between these two phases: (1) the first phase with the participation of mother–infant dyads born from 1 January to 28 March 2019, serving as the control group, and (2) the second phase including a training program for neonatal nurses to optimize their clinical practices and with the participation of mother–infant dyads born from 11 April to 30 July 2019," ;
+  ex:pageNumber 3 .
+
+ex:Study_003_Snip_M3 a ex:EvidenceSnippet ;
+  ex:evidenceText "Neonates who received routine nursing care after birth had a significantly longer time to initiate breastfeeding than those who received uninterrupted and immediate SSC [15]. In contrast, those in the intervention group had uninterrupted skin contact for 60 min immediately after birth." ;
+  ex:pageNumber 3 .
+
+ex:Study_003_Snip_M4 a ex:EvidenceSnippet ;
+  ex:evidenceText "To evaluate breastfeeding ability, four consecutive IBFAT scores were collected at the following times: (1) after 5 min of SSC, (2) after skin contact (about 25 to 30 min of age in the control group and 60 min of age in the intervention group), (3) 24 h after birth, and (4) before discharge (3 days of age). Maternal breastfeeding self-efficacy was assessed by the BSES-SF on the day of discharge." ;
+  ex:pageNumber 3 .
+
+ex:Study_003_Snip_M5 a ex:EvidenceSnippet ;
+  ex:evidenceText "A total of 16 nursing staff members were recruited as data collectors. The data collectors were all personnel who had at least 3 years of nursing experience in the obstetrics-postpartum ward. Consensus meetings were held before data collection to ensure consistency between data collectors." ;
+  ex:pageNumber 3 .
+
+ex:Study_003_Snip_M6 a ex:EvidenceSnippet ;
+  ex:evidenceText "Generalized estimating equation (GEE) modeling was used to determine factors related to the primary outcome, such as the sucking ability and breastfeeding self-efficacy scales [21]. We utilized GEE modeling to evaluate the effect between the intervention and control groups with different time points of IBFAT measurements." ;
+  ex:pageNumber 4 .
+
+ex:Study_003_Snip_M7 a ex:EvidenceSnippet ;
+  ex:evidenceText "GEE modeling is widely used for the analysis of longitudinal data with repeated measurements on the same subjects over time." ;
+  ex:pageNumber 4 .
+
+ex:Study_003_Snip_M8 a ex:EvidenceSnippet ;
+  ex:evidenceText "The collected data, including number distributions, percentages, average values, Student’s t-test and chi-squared test, were analyzed using descriptive and inferential statistics according to the research purpose and characteristics." ;
+  ex:pageNumber 4 .
+
+ex:Study_003_Snip_M9 a ex:EvidenceSnippet ;
+  ex:evidenceText "A p-value less than 0.05 was considered statistically significant, and the statistical analyses were performed using SPSS version 23.0 (IBM Corp., Armonk, NY, USA)." ;
+  ex:pageNumber 4 .
+
+ex:Study_003_Snip_M10 a ex:EvidenceSnippet ;
+  ex:evidenceText "Regarding the interaction effect (group*time), total scores on the breastfeeding self-efficacy scales were tested as covariates, and the interaction between groups and times was evaluated." ;
+  ex:pageNumber 7 .

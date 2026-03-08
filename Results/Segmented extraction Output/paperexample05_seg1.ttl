@@ -1,0 +1,74 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.com/ontology#> .
+
+ex:Study_005 a ex:Study ;
+  ex:hasStudyName "The Usefulness of Virtual Reality in Symptom Management during Chemotherapy in Lung Cancer Patients: A Quasi-Experimental Study"^^xsd:string ;
+  ex:hasDOI "10.3390/jcm13154374"^^xsd:string ;
+  ex:hasPublisher "MDPI"^^xsd:string ;
+  ex:hasPublicationYear "2024"^^xsd:gYear ;
+  ex:hasPublicationMonth "--07"^^xsd:gMonth ;
+  ex:hasStudyDesign "quasi-experimental study with intervention and comparison group"^^xsd:string ;
+  ex:hasObjective "Assess the effectiveness of immersive virtual reality distraction technology in managing side effects among lung cancer patients during chemotherapy."^^xsd:string ;
+  ex:hasHypothesis "We hypothesize that immersive VR has the potential to significantly alleviate common symptoms associated with cancer and enhance the overall well-being and the experience of chemotherapy for lung cancer patients, with minimal to no adverse effects."^^xsd:string ;
+  ex:hasAuthor ex:Study_005_Author1,
+              ex:Study_005_Author2,
+              ex:Study_005_Author3,
+              ex:Study_005_Author4,
+              ex:Study_005_Author5,
+              ex:Study_005_Author6,
+              ex:Study_005_Author7,
+              ex:Study_005_Author8,
+              ex:Study_005_Author9,
+              ex:Study_005_Author10,
+              ex:Study_005_Author11,
+              ex:Study_005_Author12,
+              ex:Study_005_Author13,
+              ex:Study_005_Author14,
+              ex:Study_005_Author15 .
+
+ex:Study_005_Author1 a ex:Author ;
+  ex:authorName "Lucia Mitello"^^xsd:string .
+
+ex:Study_005_Author2 a ex:Author ;
+  ex:authorName "Flavio Marti"^^xsd:string .
+
+ex:Study_005_Author3 a ex:Author ;
+  ex:authorName "Lucia Mauro"^^xsd:string .
+
+ex:Study_005_Author4 a ex:Author ;
+  ex:authorName "Ludovica Siano"^^xsd:string .
+
+ex:Study_005_Author5 a ex:Author ;
+  ex:authorName "Antonello Pucci"^^xsd:string .
+
+ex:Study_005_Author6 a ex:Author ;
+  ex:authorName "Concetta Tarantino"^^xsd:string .
+
+ex:Study_005_Author7 a ex:Author ;
+  ex:authorName "Gennaro Rocco"^^xsd:string .
+
+ex:Study_005_Author8 a ex:Author ;
+  ex:authorName "Alessandro Stievano"^^xsd:string .
+
+ex:Study_005_Author9 a ex:Author ;
+  ex:authorName "Laura Iacorossi"^^xsd:string .
+
+ex:Study_005_Author10 a ex:Author ;
+  ex:authorName "Giuliano Anastasi"^^xsd:string .
+
+ex:Study_005_Author11 a ex:Author ;
+  ex:authorName "Rosaria Ferrara"^^xsd:string .
+
+ex:Study_005_Author12 a ex:Author ;
+  ex:authorName "Anna Rita Marucci"^^xsd:string .
+
+ex:Study_005_Author13 a ex:Author ;
+  ex:authorName "Giustino Varrassi"^^xsd:string .
+
+ex:Study_005_Author14 a ex:Author ;
+  ex:authorName "Diana Giannarelli"^^xsd:string .
+
+ex:Study_005_Author15 a ex:Author ;
+  ex:authorName "Roberto Latina"^^xsd:string .
