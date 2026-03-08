@@ -4,9 +4,9 @@ This repository contains the original working files developed for the Bachelor T
 
 It includes the ontology, extraction pipelines, and evaluation results used in the thesis.
 
-======================================================================
+_____________________________________________________________________
 1. Repository Overview
-======================================================================
+_____________________________________________________________________
 
 This repository is organized into the following main folders:
 
@@ -31,9 +31,9 @@ This includes:
 - recorded measurements of model efficiency,
 - Excel files with annotated Golden Standard, evaluation annotations and result calculation sheets.
 
-======================================================================
+_____________________________________________________________________
 2. Requirements
-======================================================================
+_____________________________________________________________________
 
 To run the Python extraction scripts, the following is required:
 
@@ -43,9 +43,9 @@ To run the Python extraction scripts, the following is required:
 - A valid OpenAI API key
 - Internet connection for API access
 
-======================================================================
+_____________________________________________________________________
 3. Setup (Windows)
-======================================================================
+_____________________________________________________________________
 
 Step 1. Install Python if required
 
@@ -94,9 +94,9 @@ To verify that the variable is available in Command Prompt:
 
 echo %OPENAI_API_KEY%
 
-======================================================================
+_____________________________________________________________________
 4. How to Run a Pipeline (Windows)
-======================================================================
+_____________________________________________________________________
 
 1. Open Command Prompt.
 
